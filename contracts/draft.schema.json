@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "draft.schema.json",
+  "title": "Contact draft",
+  "description": "A message for the person to review and send themselves. There is no state in which this system sent it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "listing_id",
+    "kind",
+    "channel",
+    "to",
+    "subject",
+    "body",
+    "asks",
+    "facts_used",
+    "status",
+    "created_at",
+    "marked_sent_at",
+    "follows",
+    "follow_up_on"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "listing_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "kind": {
+      "enum": [
+        "inquiry",
+        "tour_request",
+        "follow_up",
+        "decline"
+      ]
+    },
+    "channel": {
+      "enum": [
+        "email",
+        "web_form",
+        "phone_script"
+      ]
+    },
+    "to": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/contact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "subject": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Listing fields the message asks about, usually the null ones."
+    },
+    "facts_used": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "observation_id"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        }
+      },
+      "description": "Every listing fact the message states, so it can be checked before sending."
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "ready",
+        "sent_by_user",
+        "discarded"
+      ]
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "marked_sent_at": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "When the person said they sent it."
+    },
+    "follows": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The earlier draft a follow-up refers to."
+    },
+    "follow_up_on": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,666 @@
+{
+ "schema_version": "1.0",
+ "city_id": "tideline-demo",
+ "generated_at": "2030-01-10T09:00:00-02:00",
+ "theme": "day",
+ "camera": {
+  "center": {
+   "lat": 0.010062,
+   "lng": -29.998039
+  },
+  "zoom": 15.3,
+  "pitch": 60,
+  "bearing": 32
+ },
+ "buildings": [
+  {
+   "building_id": "tern-tower",
+   "name": "Tern Tower",
+   "label": "2 from $3,480",
+   "location": {
+    "lat": 0.008121,
+    "lng": -30.001803
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -30.001937,
+       0.007889
+      ],
+      [
+       -30.00156,
+       0.00801
+      ],
+      [
+       -30.00167,
+       0.008352
+      ],
+      [
+       -30.002046,
+       0.008231
+      ],
+      [
+       -30.001937,
+       0.007889
+      ]
+     ]
+    ]
+   },
+   "height_m": 96,
+   "height_basis": "surveyed",
+   "emphasis": "interested",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "tern-tower-22d",
+     "floor": 22,
+     "floor_estimated": false
+    },
+    {
+     "listing_id": "tern-tower-9a",
+     "floor": 9,
+     "floor_estimated": true
+    }
+   ],
+   "badge": null
+  },
+  {
+   "building_id": "saltbox-lofts",
+   "name": "Saltbox Lofts",
+   "label": "$2,890",
+   "location": {
+    "lat": 0.011414,
+    "lng": -29.999651
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.999904,
+       0.011172
+      ],
+      [
+       -29.999305,
+       0.011364
+      ],
+      [
+       -29.999398,
+       0.011655
+      ],
+      [
+       -29.999997,
+       0.011463
+      ],
+      [
+       -29.999904,
+       0.011172
+      ]
+     ],
+     [
+      [
+       -29.999746,
+       0.011327
+      ],
+      [
+       -29.999779,
+       0.011429
+      ],
+      [
+       -29.999556,
+       0.0115
+      ],
+      [
+       -29.999523,
+       0.011398
+      ],
+      [
+       -29.999746,
+       0.011327
+      ]
+     ]
+    ]
+   },
+   "height_m": 31,
+   "height_basis": "surveyed",
+   "emphasis": "interested",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "saltbox-lofts-6f",
+     "floor": 6,
+     "floor_estimated": false
+    }
+   ],
+   "badge": "1"
+  },
+  {
+   "building_id": "pavilion-court",
+   "name": "Pavilion Court",
+   "label": "$3,120",
+   "location": {
+    "lat": 0.015172,
+    "lng": -29.996044
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.996232,
+       0.014905
+      ],
+      [
+       -29.995736,
+       0.015064
+      ],
+      [
+       -29.995857,
+       0.01544
+      ],
+      [
+       -29.996353,
+       0.015281
+      ],
+      [
+       -29.996232,
+       0.014905
+      ]
+     ]
+    ]
+   },
+   "height_m": 52,
+   "height_basis": "floors_estimate",
+   "emphasis": "interested",
+   "confirmed": false,
+   "homes": [
+    {
+     "listing_id": "pavilion-court-11b",
+     "floor": 11,
+     "floor_estimated": true
+    }
+   ],
+   "badge": null
+  },
+  {
+   "building_id": "kestrel-house",
+   "name": "Kestrel House",
+   "label": "$3,300",
+   "location": {
+    "lat": 0.007157,
+    "lng": -29.996684
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.9968,
+       0.006931
+      ],
+      [
+       -29.996458,
+       0.007041
+      ],
+      [
+       -29.996568,
+       0.007383
+      ],
+      [
+       -29.99691,
+       0.007273
+      ],
+      [
+       -29.9968,
+       0.006931
+      ]
+     ]
+    ]
+   },
+   "height_m": 74,
+   "height_basis": "surveyed",
+   "emphasis": "candidate",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "kestrel-house-17c",
+     "floor": 17,
+     "floor_estimated": false
+    }
+   ],
+   "badge": null
+  },
+  {
+   "building_id": "mill-and-main",
+   "name": "Mill and Main",
+   "label": "$2,640",
+   "location": {
+    "lat": 0.011703,
+    "lng": -29.993329
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.993557,
+       0.011441
+      ],
+      [
+       -29.992992,
+       0.011622
+      ],
+      [
+       -29.993102,
+       0.011964
+      ],
+      [
+       -29.993667,
+       0.011784
+      ],
+      [
+       -29.993557,
+       0.011441
+      ]
+     ]
+    ]
+   },
+   "height_m": 43,
+   "height_basis": "floors_estimate",
+   "emphasis": "candidate",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "mill-and-main-4",
+     "floor": 4,
+     "floor_estimated": false
+    }
+   ],
+   "badge": null
+  },
+  {
+   "building_id": "cooper-row",
+   "name": "Cooper Row",
+   "label": "$2,450",
+   "location": {
+    "lat": 0.009197,
+    "lng": -29.995734
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.99608,
+       0.008954
+      ],
+      [
+       -29.995311,
+       0.009201
+      ],
+      [
+       -29.995387,
+       0.00944
+      ],
+      [
+       -29.996157,
+       0.009193
+      ],
+      [
+       -29.99608,
+       0.008954
+      ]
+     ]
+    ]
+   },
+   "height_m": 17,
+   "height_basis": "surveyed",
+   "emphasis": "candidate",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "cooper-row-2",
+     "floor": 2,
+     "floor_estimated": false
+    }
+   ],
+   "badge": null
+  },
+  {
+   "building_id": "foundry-12",
+   "name": "Foundry 12",
+   "label": "$2,975",
+   "location": {
+    "lat": 0.014096,
+    "lng": -30.002114
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -30.002316,
+       0.013843
+      ],
+      [
+       -30.001802,
+       0.014007
+      ],
+      [
+       -30.001912,
+       0.014349
+      ],
+      [
+       -30.002425,
+       0.014185
+      ],
+      [
+       -30.002316,
+       0.013843
+      ]
+     ]
+    ]
+   },
+   "height_m": null,
+   "height_basis": "unknown",
+   "emphasis": "candidate",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "foundry-12-3r",
+     "floor": 3,
+     "floor_estimated": true
+    }
+   ],
+   "badge": null
+  },
+  {
+   "building_id": "lark-annex",
+   "name": "Lark Annex",
+   "label": "Ask rent",
+   "location": {
+    "lat": 0.015317,
+    "lng": -29.992884
+   },
+   "footprint": null,
+   "height_m": null,
+   "height_basis": "unknown",
+   "emphasis": "candidate",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "lark-annex-1",
+     "floor": null,
+     "floor_estimated": false
+    }
+   ],
+   "badge": null
+  },
+  {
+   "building_id": "granite-point",
+   "name": "Granite Point",
+   "label": "$4,900",
+   "location": {
+    "lat": 0.008233,
+    "lng": -29.990614
+   },
+   "footprint": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -29.990748,
+       0.007974
+      ],
+      [
+       -29.990355,
+       0.0081
+      ],
+      [
+       -29.990481,
+       0.008493
+      ],
+      [
+       -29.990874,
+       0.008367
+      ],
+      [
+       -29.990748,
+       0.007974
+      ]
+     ]
+    ]
+   },
+   "height_m": 118,
+   "height_basis": "surveyed",
+   "emphasis": "muted",
+   "confirmed": true,
+   "homes": [
+    {
+     "listing_id": "granite-point-30a",
+     "floor": 30,
+     "floor_estimated": false
+    }
+   ],
+   "badge": null
+  }
+ ],
+ "surroundings": {
+  "style": "scaled",
+  "opacity": 0.55,
+  "height_scale": 0.3,
+  "scale_note": "Other buildings are drawn at 30% of their height."
+ },
+ "routes": [
+  {
+   "id": "tern-tower-studio",
+   "building_id": "tern-tower",
+   "destination_id": "studio",
+   "parts": [
+    {
+     "mode": "walk",
+     "line": null,
+     "color": null,
+     "path": [
+      [
+       -30.001677,
+       0.007727
+      ],
+      [
+       -30.002404,
+       0.007494
+      ],
+      [
+       -30.002152,
+       0.006707
+      ],
+      [
+       -30.003051,
+       0.006419
+      ]
+     ]
+    },
+    {
+     "mode": "ferry",
+     "line": "Ferry B",
+     "color": "#1F6FB2",
+     "path": [
+      [
+       -30.003051,
+       0.006419
+      ],
+      [
+       -30.005493,
+       0.004769
+      ],
+      [
+       -30.004233,
+       0.000834
+      ],
+      [
+       -30.001157,
+       0.000951
+      ]
+     ]
+    },
+    {
+     "mode": "walk",
+     "line": null,
+     "color": null,
+     "path": [
+      [
+       -30.001157,
+       0.000951
+      ],
+      [
+       -30.000892,
+       0.002772
+      ],
+      [
+       -29.99362,
+       0.005101
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saltbox-lofts-clinic",
+   "building_id": "saltbox-lofts",
+   "destination_id": "clinic",
+   "parts": [
+    {
+     "mode": "walk",
+     "line": null,
+     "color": null,
+     "path": [
+      [
+       -29.999525,
+       0.01102
+      ],
+      [
+       -29.998798,
+       0.011253
+      ],
+      [
+       -29.998546,
+       0.010466
+      ]
+     ]
+    },
+    {
+     "mode": "subway",
+     "line": "Line 4",
+     "color": "#8A3FA0",
+     "path": [
+      [
+       -29.998546,
+       0.010466
+      ],
+      [
+       -29.991274,
+       0.012795
+      ],
+      [
+       -29.992787,
+       0.017518
+      ]
+     ]
+    },
+    {
+     "mode": "walk",
+     "line": null,
+     "color": null,
+     "path": [
+      [
+       -29.992787,
+       0.017518
+      ],
+      [
+       -29.993039,
+       0.018305
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pavilion-court-clinic",
+   "building_id": "pavilion-court",
+   "destination_id": "clinic",
+   "parts": [
+    {
+     "mode": "bike",
+     "line": null,
+     "color": null,
+     "path": [
+      [
+       -29.99617,
+       0.015566
+      ],
+      [
+       -29.992535,
+       0.01673
+      ],
+      [
+       -29.993039,
+       0.018305
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "places": [
+  {
+   "id": "studio",
+   "name": "Studio",
+   "kind": "destination",
+   "location": {
+    "lat": 0.005101,
+    "lng": -29.99362
+   }
+  },
+  {
+   "id": "clinic",
+   "name": "Clinic",
+   "kind": "destination",
+   "location": {
+    "lat": 0.018305,
+    "lng": -29.993039
+   }
+  },
+  {
+   "id": "pier",
+   "name": "South Pier",
+   "kind": "stop",
+   "location": {
+    "lat": 0.006419,
+    "lng": -30.003051
+   }
+  },
+  {
+   "id": "green",
+   "name": "Lantern Green",
+   "kind": "landmark",
+   "location": {
+    "lat": 0.013919,
+    "lng": -29.997247
+   }
+  },
+  {
+   "id": "tideline",
+   "name": "Tideline",
+   "kind": "neighborhood",
+   "location": {
+    "lat": 0.004244,
+    "lng": -29.999005
+   }
+  }
+ ],
+ "attributions": [
+  "Made-up city, synthetic data"
+ ]
+}

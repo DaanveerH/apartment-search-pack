@@ -1,0 +1,1440 @@
+[
+ {
+  "schema_version": "1.0",
+  "id": "quill-tower:12c",
+  "city_id": "port-linden",
+  "building": {
+   "id": "quill-tower",
+   "name": "Quill Tower",
+   "address": "14 Quill Street",
+   "neighborhood_id": "quill-point",
+   "location": {
+    "lat": 12.001718,
+    "lng": -45.005143
+   }
+  },
+  "unit": "12C",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 3450,
+   "net_effective": 3163,
+   "required_fees": 45,
+   "concession": "1 month free on 12",
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 690,
+   "area_unit": "sqft"
+  },
+  "floor": 12,
+  "available_from": "2027-02-10",
+  "features": {
+   "outdoor": "private",
+   "laundry": "in_unit",
+   "view": "yes",
+   "elevator": "yes",
+   "step_free": "yes",
+   "pets": "allowed",
+   "furnished": "no",
+   "cooling": "central",
+   "dishwasher": "yes",
+   "parking": "available"
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "quill-tower:12c:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/quill-tower"
+   }
+  ],
+  "flags": [],
+  "conflicts": [],
+  "first_seen_at": "2026-12-28T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2026-12-28T07:00:00+00:00",
+    "gross": 3450,
+    "net_effective": 3163,
+    "observation_id": "quill-tower:12c:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "quill-tower:12c:o1",
+    "source_id": "sample-leasing",
+    "source_key": null,
+    "method": "user_export",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/quill-tower",
+    "claims": {
+     "building.name": "Quill Tower",
+     "building.address": "14 Quill Street",
+     "building.neighborhood_id": "quill-point",
+     "building.location": {
+      "lat": 12.001718,
+      "lng": -45.005143
+     },
+     "unit": "12C",
+     "floor": 12,
+     "rent.gross": 3450,
+     "rent.net_effective": 3163,
+     "rent.required_fees": 45,
+     "rent.concession": "1 month free on 12",
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 690,
+     "available_from": "2027-02-10",
+     "features.outdoor": "private",
+     "features.laundry": "in_unit",
+     "features.view": "yes",
+     "features.elevator": "yes",
+     "features.step_free": "yes",
+     "features.pets": "allowed",
+     "features.furnished": "no",
+     "features.cooling": "central",
+     "features.dishwasher": "yes",
+     "features.parking": "available"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "quill-tower:12c:o1",
+   "building.address": "quill-tower:12c:o1",
+   "building.neighborhood_id": "quill-tower:12c:o1",
+   "building.location": "quill-tower:12c:o1",
+   "unit": "quill-tower:12c:o1",
+   "floor": "quill-tower:12c:o1",
+   "rent.gross": "quill-tower:12c:o1",
+   "rent.net_effective": "quill-tower:12c:o1",
+   "rent.required_fees": "quill-tower:12c:o1",
+   "rent.concession": "quill-tower:12c:o1",
+   "rent.lease_months": "quill-tower:12c:o1",
+   "size.bedrooms": "quill-tower:12c:o1",
+   "size.bathrooms": "quill-tower:12c:o1",
+   "size.area": "quill-tower:12c:o1",
+   "available_from": "quill-tower:12c:o1",
+   "features.outdoor": "quill-tower:12c:o1",
+   "features.laundry": "quill-tower:12c:o1",
+   "features.view": "quill-tower:12c:o1",
+   "features.elevator": "quill-tower:12c:o1",
+   "features.step_free": "quill-tower:12c:o1",
+   "features.pets": "quill-tower:12c:o1",
+   "features.furnished": "quill-tower:12c:o1",
+   "features.cooling": "quill-tower:12c:o1",
+   "features.dishwasher": "quill-tower:12c:o1",
+   "features.parking": "quill-tower:12c:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "quill-tower:5a",
+  "city_id": "port-linden",
+  "building": {
+   "id": "quill-tower",
+   "name": "Quill Tower",
+   "address": "14 Quill Street",
+   "neighborhood_id": "quill-point",
+   "location": {
+    "lat": 12.001718,
+    "lng": -45.005143
+   }
+  },
+  "unit": "5A",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 3180,
+   "net_effective": null,
+   "required_fees": 45,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 610,
+   "area_unit": "sqft"
+  },
+  "floor": 5,
+  "available_from": "2027-02-01",
+  "features": {
+   "outdoor": "none",
+   "laundry": "in_unit",
+   "view": "no",
+   "elevator": "yes",
+   "step_free": "yes",
+   "pets": "allowed",
+   "furnished": "no",
+   "cooling": "central",
+   "dishwasher": "yes",
+   "parking": "available"
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "quill-tower:5a:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/quill-tower"
+   }
+  ],
+  "flags": [],
+  "conflicts": [],
+  "first_seen_at": "2026-12-22T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2026-12-22T07:00:00+00:00",
+    "gross": 3350,
+    "net_effective": null,
+    "observation_id": "quill-tower:5a:o1"
+   },
+   {
+    "at": "2027-01-05T07:00:00+00:00",
+    "gross": 3180,
+    "net_effective": null,
+    "observation_id": "quill-tower:5a:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "quill-tower:5a:o1",
+    "source_id": "sample-leasing",
+    "source_key": null,
+    "method": "user_export",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/quill-tower",
+    "claims": {
+     "building.name": "Quill Tower",
+     "building.address": "14 Quill Street",
+     "building.neighborhood_id": "quill-point",
+     "building.location": {
+      "lat": 12.001718,
+      "lng": -45.005143
+     },
+     "unit": "5A",
+     "floor": 5,
+     "rent.gross": 3180,
+     "rent.required_fees": 45,
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 610,
+     "available_from": "2027-02-01",
+     "features.outdoor": "none",
+     "features.laundry": "in_unit",
+     "features.view": "no",
+     "features.elevator": "yes",
+     "features.step_free": "yes",
+     "features.pets": "allowed",
+     "features.furnished": "no",
+     "features.cooling": "central",
+     "features.dishwasher": "yes",
+     "features.parking": "available"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "quill-tower:5a:o1",
+   "building.address": "quill-tower:5a:o1",
+   "building.neighborhood_id": "quill-tower:5a:o1",
+   "building.location": "quill-tower:5a:o1",
+   "unit": "quill-tower:5a:o1",
+   "floor": "quill-tower:5a:o1",
+   "rent.gross": "quill-tower:5a:o1",
+   "rent.required_fees": "quill-tower:5a:o1",
+   "rent.lease_months": "quill-tower:5a:o1",
+   "size.bedrooms": "quill-tower:5a:o1",
+   "size.bathrooms": "quill-tower:5a:o1",
+   "size.area": "quill-tower:5a:o1",
+   "available_from": "quill-tower:5a:o1",
+   "features.outdoor": "quill-tower:5a:o1",
+   "features.laundry": "quill-tower:5a:o1",
+   "features.view": "quill-tower:5a:o1",
+   "features.elevator": "quill-tower:5a:o1",
+   "features.step_free": "quill-tower:5a:o1",
+   "features.pets": "quill-tower:5a:o1",
+   "features.furnished": "quill-tower:5a:o1",
+   "features.cooling": "quill-tower:5a:o1",
+   "features.dishwasher": "quill-tower:5a:o1",
+   "features.parking": "quill-tower:5a:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "canal-house:2b",
+  "city_id": "port-linden",
+  "building": {
+   "id": "canal-house",
+   "name": "Canal House",
+   "address": "3 Canal Walk",
+   "neighborhood_id": "quill-point",
+   "location": {
+    "lat": 11.998915,
+    "lng": -45.007898
+   }
+  },
+  "unit": "2B",
+  "status": "unconfirmed",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 2890,
+   "net_effective": null,
+   "required_fees": 0,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 640,
+   "area_unit": "sqft"
+  },
+  "floor": 2,
+  "available_from": "2027-02-15",
+  "features": {
+   "outdoor": "shared",
+   "laundry": "building",
+   "view": null,
+   "elevator": "yes",
+   "step_free": null,
+   "pets": "limited",
+   "furnished": null,
+   "cooling": null,
+   "dishwasher": "yes",
+   "parking": null
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "canal-house:2b:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/canal-house"
+   }
+  ],
+  "flags": [
+   {
+    "level": "warn",
+    "text": "Missing from the latest full list. One more miss and it counts as gone."
+   }
+  ],
+  "conflicts": [],
+  "first_seen_at": "2026-12-18T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 1,
+  "price_history": [
+   {
+    "at": "2026-12-18T07:00:00+00:00",
+    "gross": 2890,
+    "net_effective": null,
+    "observation_id": "canal-house:2b:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "canal-house:2b:o1",
+    "source_id": "sample-leasing",
+    "source_key": null,
+    "method": "user_export",
+    "observed_at": "2027-01-03T08:00:00+00:00",
+    "url": "https://example.com/port-linden/canal-house",
+    "claims": {
+     "building.name": "Canal House",
+     "building.address": "3 Canal Walk",
+     "building.neighborhood_id": "quill-point",
+     "building.location": {
+      "lat": 11.998915,
+      "lng": -45.007898
+     },
+     "unit": "2B",
+     "floor": 2,
+     "rent.gross": 2890,
+     "rent.required_fees": 0,
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 640,
+     "available_from": "2027-02-15",
+     "features.outdoor": "shared",
+     "features.laundry": "building",
+     "features.elevator": "yes",
+     "features.pets": "limited",
+     "features.dishwasher": "yes"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "canal-house:2b:o1",
+   "building.address": "canal-house:2b:o1",
+   "building.neighborhood_id": "canal-house:2b:o1",
+   "building.location": "canal-house:2b:o1",
+   "unit": "canal-house:2b:o1",
+   "floor": "canal-house:2b:o1",
+   "rent.gross": "canal-house:2b:o1",
+   "rent.required_fees": "canal-house:2b:o1",
+   "rent.lease_months": "canal-house:2b:o1",
+   "size.bedrooms": "canal-house:2b:o1",
+   "size.bathrooms": "canal-house:2b:o1",
+   "size.area": "canal-house:2b:o1",
+   "available_from": "canal-house:2b:o1",
+   "features.outdoor": "canal-house:2b:o1",
+   "features.laundry": "canal-house:2b:o1",
+   "features.elevator": "canal-house:2b:o1",
+   "features.pets": "canal-house:2b:o1",
+   "features.dishwasher": "canal-house:2b:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "lantern-court:3f",
+  "city_id": "port-linden",
+  "building": {
+   "id": "lantern-court",
+   "name": "Lantern Court",
+   "address": "88 Lantern Road",
+   "neighborhood_id": "lantern-hill",
+   "location": {
+    "lat": 12.008137,
+    "lng": -44.99899
+   }
+  },
+  "unit": "3F",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 2950,
+   "net_effective": null,
+   "required_fees": 60,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 655,
+   "area_unit": "sqft"
+  },
+  "floor": 3,
+  "available_from": "2027-02-20",
+  "features": {
+   "outdoor": "private",
+   "laundry": "building",
+   "view": null,
+   "elevator": "yes",
+   "step_free": null,
+   "pets": null,
+   "furnished": null,
+   "cooling": "unit",
+   "dishwasher": "yes",
+   "parking": null
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "lantern-court:3f:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/lantern-court"
+   }
+  ],
+  "flags": [],
+  "conflicts": [
+   {
+    "field": "rent.gross",
+    "observation_ids": [
+     "lantern-court:3f:o1",
+     "lantern-court:3f:o2"
+    ],
+    "note": "The building says $2,950. The portal alert says $3,050."
+   }
+  ],
+  "first_seen_at": "2026-12-30T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2026-12-30T07:00:00+00:00",
+    "gross": 2950,
+    "net_effective": null,
+    "observation_id": "lantern-court:3f:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "lantern-court:3f:o1",
+    "source_id": "sample-leasing",
+    "source_key": null,
+    "method": "user_export",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/lantern-court",
+    "claims": {
+     "building.name": "Lantern Court",
+     "building.address": "88 Lantern Road",
+     "building.neighborhood_id": "lantern-hill",
+     "building.location": {
+      "lat": 12.008137,
+      "lng": -44.99899
+     },
+     "unit": "3F",
+     "floor": 3,
+     "rent.gross": 2950,
+     "rent.required_fees": 60,
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 655,
+     "available_from": "2027-02-20",
+     "features.outdoor": "private",
+     "features.laundry": "building",
+     "features.elevator": "yes",
+     "features.cooling": "unit",
+     "features.dishwasher": "yes"
+    },
+    "note": null
+   },
+   {
+    "id": "lantern-court:3f:o2",
+    "source_id": "sample-portal",
+    "source_key": null,
+    "method": "email_alert",
+    "observed_at": "2027-01-04T18:20:00+00:00",
+    "url": "https://example.com/port-linden/lantern-court",
+    "claims": {
+     "rent.gross": 3050
+    },
+    "note": "From an alert message."
+   }
+  ],
+  "field_sources": {
+   "building.name": "lantern-court:3f:o1",
+   "building.address": "lantern-court:3f:o1",
+   "building.neighborhood_id": "lantern-court:3f:o1",
+   "building.location": "lantern-court:3f:o1",
+   "unit": "lantern-court:3f:o1",
+   "floor": "lantern-court:3f:o1",
+   "rent.gross": "lantern-court:3f:o1",
+   "rent.required_fees": "lantern-court:3f:o1",
+   "rent.lease_months": "lantern-court:3f:o1",
+   "size.bedrooms": "lantern-court:3f:o1",
+   "size.bathrooms": "lantern-court:3f:o1",
+   "size.area": "lantern-court:3f:o1",
+   "available_from": "lantern-court:3f:o1",
+   "features.outdoor": "lantern-court:3f:o1",
+   "features.laundry": "lantern-court:3f:o1",
+   "features.elevator": "lantern-court:3f:o1",
+   "features.cooling": "lantern-court:3f:o1",
+   "features.dishwasher": "lantern-court:3f:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "lantern-court:7a",
+  "city_id": "port-linden",
+  "building": {
+   "id": "lantern-court",
+   "name": "Lantern Court",
+   "address": "88 Lantern Road",
+   "neighborhood_id": "lantern-hill",
+   "location": {
+    "lat": 12.008137,
+    "lng": -44.99899
+   }
+  },
+  "unit": "7A",
+  "status": "in_contract",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 3120,
+   "net_effective": null,
+   "required_fees": 60,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 700,
+   "area_unit": "sqft"
+  },
+  "floor": 7,
+  "available_from": "2027-02-01",
+  "features": {
+   "outdoor": null,
+   "laundry": "building",
+   "view": null,
+   "elevator": "yes",
+   "step_free": null,
+   "pets": "allowed",
+   "furnished": null,
+   "cooling": null,
+   "dishwasher": "yes",
+   "parking": null
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "lantern-court:7a:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/lantern-court"
+   }
+  ],
+  "flags": [],
+  "conflicts": [],
+  "first_seen_at": "2026-12-15T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2026-12-15T07:00:00+00:00",
+    "gross": 3120,
+    "net_effective": null,
+    "observation_id": "lantern-court:7a:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "lantern-court:7a:o1",
+    "source_id": "sample-leasing",
+    "source_key": null,
+    "method": "user_export",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/lantern-court",
+    "claims": {
+     "building.name": "Lantern Court",
+     "building.address": "88 Lantern Road",
+     "building.neighborhood_id": "lantern-hill",
+     "building.location": {
+      "lat": 12.008137,
+      "lng": -44.99899
+     },
+     "unit": "7A",
+     "floor": 7,
+     "rent.gross": 3120,
+     "rent.required_fees": 60,
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 700,
+     "available_from": "2027-02-01",
+     "features.laundry": "building",
+     "features.elevator": "yes",
+     "features.pets": "allowed",
+     "features.dishwasher": "yes"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "lantern-court:7a:o1",
+   "building.address": "lantern-court:7a:o1",
+   "building.neighborhood_id": "lantern-court:7a:o1",
+   "building.location": "lantern-court:7a:o1",
+   "unit": "lantern-court:7a:o1",
+   "floor": "lantern-court:7a:o1",
+   "rent.gross": "lantern-court:7a:o1",
+   "rent.required_fees": "lantern-court:7a:o1",
+   "rent.lease_months": "lantern-court:7a:o1",
+   "size.bedrooms": "lantern-court:7a:o1",
+   "size.bathrooms": "lantern-court:7a:o1",
+   "size.area": "lantern-court:7a:o1",
+   "available_from": "lantern-court:7a:o1",
+   "features.laundry": "lantern-court:7a:o1",
+   "features.elevator": "lantern-court:7a:o1",
+   "features.pets": "lantern-court:7a:o1",
+   "features.dishwasher": "lantern-court:7a:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "hilltop-house:8d",
+  "city_id": "port-linden",
+  "building": {
+   "id": "hilltop-house",
+   "name": "Hilltop House",
+   "address": "120 Lantern Road",
+   "neighborhood_id": "lantern-hill",
+   "location": {
+    "lat": 12.010127,
+    "lng": -45.001745
+   }
+  },
+  "unit": "8D",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 4150,
+   "net_effective": null,
+   "required_fees": 80,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "area": 980,
+   "area_unit": "sqft"
+  },
+  "floor": 8,
+  "available_from": "2027-03-01",
+  "features": {
+   "outdoor": "private",
+   "laundry": "in_unit",
+   "view": "yes",
+   "elevator": "yes",
+   "step_free": "yes",
+   "pets": "allowed",
+   "furnished": null,
+   "cooling": "central",
+   "dishwasher": "yes",
+   "parking": "included"
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "hilltop-house:8d:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/hilltop-house"
+   }
+  ],
+  "flags": [],
+  "conflicts": [],
+  "first_seen_at": "2026-12-29T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2026-12-29T07:00:00+00:00",
+    "gross": 4150,
+    "net_effective": null,
+    "observation_id": "hilltop-house:8d:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "hilltop-house:8d:o1",
+    "source_id": "sample-portal",
+    "source_key": null,
+    "method": "email_alert",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/hilltop-house",
+    "claims": {
+     "building.name": "Hilltop House",
+     "building.address": "120 Lantern Road",
+     "building.neighborhood_id": "lantern-hill",
+     "building.location": {
+      "lat": 12.010127,
+      "lng": -45.001745
+     },
+     "unit": "8D",
+     "floor": 8,
+     "rent.gross": 4150,
+     "rent.required_fees": 80,
+     "rent.lease_months": 12,
+     "size.bedrooms": 2,
+     "size.bathrooms": 2,
+     "size.area": 980,
+     "available_from": "2027-03-01",
+     "features.outdoor": "private",
+     "features.laundry": "in_unit",
+     "features.view": "yes",
+     "features.elevator": "yes",
+     "features.step_free": "yes",
+     "features.pets": "allowed",
+     "features.cooling": "central",
+     "features.dishwasher": "yes",
+     "features.parking": "included"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "hilltop-house:8d:o1",
+   "building.address": "hilltop-house:8d:o1",
+   "building.neighborhood_id": "hilltop-house:8d:o1",
+   "building.location": "hilltop-house:8d:o1",
+   "unit": "hilltop-house:8d:o1",
+   "floor": "hilltop-house:8d:o1",
+   "rent.gross": "hilltop-house:8d:o1",
+   "rent.required_fees": "hilltop-house:8d:o1",
+   "rent.lease_months": "hilltop-house:8d:o1",
+   "size.bedrooms": "hilltop-house:8d:o1",
+   "size.bathrooms": "hilltop-house:8d:o1",
+   "size.area": "hilltop-house:8d:o1",
+   "available_from": "hilltop-house:8d:o1",
+   "features.outdoor": "hilltop-house:8d:o1",
+   "features.laundry": "hilltop-house:8d:o1",
+   "features.view": "hilltop-house:8d:o1",
+   "features.elevator": "hilltop-house:8d:o1",
+   "features.step_free": "hilltop-house:8d:o1",
+   "features.pets": "hilltop-house:8d:o1",
+   "features.cooling": "hilltop-house:8d:o1",
+   "features.dishwasher": "hilltop-house:8d:o1",
+   "features.parking": "hilltop-house:8d:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "orchard-mews:2",
+  "city_id": "port-linden",
+  "building": {
+   "id": "orchard-mews",
+   "name": "Orchard Mews",
+   "address": "9 Orchard Lane",
+   "neighborhood_id": "orchard-steps",
+   "location": {
+    "lat": 11.989331,
+    "lng": -44.994857
+   }
+  },
+  "unit": "2",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 3300,
+   "net_effective": null,
+   "required_fees": null,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 2,
+   "bathrooms": 1,
+   "area": 870,
+   "area_unit": "sqft"
+  },
+  "floor": 1,
+  "available_from": "2027-02-01",
+  "features": {
+   "outdoor": "private",
+   "laundry": "in_unit",
+   "view": "no",
+   "elevator": "no",
+   "step_free": "no",
+   "pets": "allowed",
+   "furnished": null,
+   "cooling": null,
+   "dishwasher": "yes",
+   "parking": null
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "orchard-mews:2:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/orchard-mews"
+   }
+  ],
+  "flags": [],
+  "conflicts": [],
+  "first_seen_at": "2026-12-27T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2026-12-27T07:00:00+00:00",
+    "gross": 3300,
+    "net_effective": null,
+    "observation_id": "orchard-mews:2:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "orchard-mews:2:o1",
+    "source_id": "sample-portal",
+    "source_key": null,
+    "method": "email_alert",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/orchard-mews",
+    "claims": {
+     "building.name": "Orchard Mews",
+     "building.address": "9 Orchard Lane",
+     "building.neighborhood_id": "orchard-steps",
+     "building.location": {
+      "lat": 11.989331,
+      "lng": -44.994857
+     },
+     "unit": "2",
+     "floor": 1,
+     "rent.gross": 3300,
+     "rent.lease_months": 12,
+     "size.bedrooms": 2,
+     "size.bathrooms": 1,
+     "size.area": 870,
+     "available_from": "2027-02-01",
+     "features.outdoor": "private",
+     "features.laundry": "in_unit",
+     "features.view": "no",
+     "features.elevator": "no",
+     "features.step_free": "no",
+     "features.pets": "allowed",
+     "features.dishwasher": "yes"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "orchard-mews:2:o1",
+   "building.address": "orchard-mews:2:o1",
+   "building.neighborhood_id": "orchard-mews:2:o1",
+   "building.location": "orchard-mews:2:o1",
+   "unit": "orchard-mews:2:o1",
+   "floor": "orchard-mews:2:o1",
+   "rent.gross": "orchard-mews:2:o1",
+   "rent.lease_months": "orchard-mews:2:o1",
+   "size.bedrooms": "orchard-mews:2:o1",
+   "size.bathrooms": "orchard-mews:2:o1",
+   "size.area": "orchard-mews:2:o1",
+   "available_from": "orchard-mews:2:o1",
+   "features.outdoor": "orchard-mews:2:o1",
+   "features.laundry": "orchard-mews:2:o1",
+   "features.view": "orchard-mews:2:o1",
+   "features.elevator": "orchard-mews:2:o1",
+   "features.step_free": "orchard-mews:2:o1",
+   "features.pets": "orchard-mews:2:o1",
+   "features.dishwasher": "orchard-mews:2:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "linden-row:6e",
+  "city_id": "port-linden",
+  "building": {
+   "id": "linden-row",
+   "name": "Linden Row",
+   "address": "41 Linden Row",
+   "neighborhood_id": "orchard-steps",
+   "location": {
+    "lat": 11.994213,
+    "lng": -44.998255
+   }
+  },
+  "unit": "6E",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": null,
+   "net_effective": null,
+   "required_fees": null,
+   "concession": null,
+   "lease_months": null
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 600,
+   "area_unit": "sqft"
+  },
+  "floor": 6,
+  "available_from": null,
+  "features": {
+   "outdoor": "none",
+   "laundry": "building",
+   "view": null,
+   "elevator": "yes",
+   "step_free": null,
+   "pets": "limited",
+   "furnished": null,
+   "cooling": null,
+   "dishwasher": null,
+   "parking": null
+  },
+  "contact": null,
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/linden-row"
+   }
+  ],
+  "flags": [
+   {
+    "level": "info",
+    "text": "Heard about from a neighbor. The rent has not been published."
+   }
+  ],
+  "conflicts": [],
+  "first_seen_at": "2027-01-04T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [],
+  "observations": [
+   {
+    "id": "linden-row:6e:o1",
+    "source_id": "by-hand",
+    "source_key": null,
+    "method": "manual_entry",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/linden-row",
+    "claims": {
+     "building.name": "Linden Row",
+     "building.address": "41 Linden Row",
+     "building.neighborhood_id": "orchard-steps",
+     "building.location": {
+      "lat": 11.994213,
+      "lng": -44.998255
+     },
+     "unit": "6E",
+     "floor": 6,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 600,
+     "features.outdoor": "none",
+     "features.laundry": "building",
+     "features.elevator": "yes",
+     "features.pets": "limited"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "linden-row:6e:o1",
+   "building.address": "linden-row:6e:o1",
+   "building.neighborhood_id": "linden-row:6e:o1",
+   "building.location": "linden-row:6e:o1",
+   "unit": "linden-row:6e:o1",
+   "floor": "linden-row:6e:o1",
+   "size.bedrooms": "linden-row:6e:o1",
+   "size.bathrooms": "linden-row:6e:o1",
+   "size.area": "linden-row:6e:o1",
+   "features.outdoor": "linden-row:6e:o1",
+   "features.laundry": "linden-row:6e:o1",
+   "features.elevator": "linden-row:6e:o1",
+   "features.pets": "linden-row:6e:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "saltworks-lofts:4b",
+  "city_id": "port-linden",
+  "building": {
+   "id": "saltworks-lofts",
+   "name": "Saltworks Lofts",
+   "address": "2 Brine Yard",
+   "neighborhood_id": "saltworks",
+   "location": {
+    "lat": 12.000542,
+    "lng": -44.989163
+   }
+  },
+  "unit": "4B",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 3390,
+   "net_effective": null,
+   "required_fees": 35,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 820,
+   "area_unit": "sqft"
+  },
+  "floor": 4,
+  "available_from": "now",
+  "features": {
+   "outdoor": "none",
+   "laundry": "in_unit",
+   "view": "yes",
+   "elevator": "yes",
+   "step_free": "yes",
+   "pets": "allowed",
+   "furnished": null,
+   "cooling": "central",
+   "dishwasher": "yes",
+   "parking": "available"
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "saltworks-lofts:4b:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/saltworks-lofts"
+   }
+  ],
+  "flags": [],
+  "conflicts": [],
+  "first_seen_at": "2027-01-02T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2027-01-02T07:00:00+00:00",
+    "gross": 3390,
+    "net_effective": null,
+    "observation_id": "saltworks-lofts:4b:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "saltworks-lofts:4b:o1",
+    "source_id": "sample-portal",
+    "source_key": null,
+    "method": "email_alert",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/saltworks-lofts",
+    "claims": {
+     "building.name": "Saltworks Lofts",
+     "building.address": "2 Brine Yard",
+     "building.neighborhood_id": "saltworks",
+     "building.location": {
+      "lat": 12.000542,
+      "lng": -44.989163
+     },
+     "unit": "4B",
+     "floor": 4,
+     "rent.gross": 3390,
+     "rent.required_fees": 35,
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 820,
+     "available_from": "now",
+     "features.outdoor": "none",
+     "features.laundry": "in_unit",
+     "features.view": "yes",
+     "features.elevator": "yes",
+     "features.step_free": "yes",
+     "features.pets": "allowed",
+     "features.cooling": "central",
+     "features.dishwasher": "yes",
+     "features.parking": "available"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "saltworks-lofts:4b:o1",
+   "building.address": "saltworks-lofts:4b:o1",
+   "building.neighborhood_id": "saltworks-lofts:4b:o1",
+   "building.location": "saltworks-lofts:4b:o1",
+   "unit": "saltworks-lofts:4b:o1",
+   "floor": "saltworks-lofts:4b:o1",
+   "rent.gross": "saltworks-lofts:4b:o1",
+   "rent.required_fees": "saltworks-lofts:4b:o1",
+   "rent.lease_months": "saltworks-lofts:4b:o1",
+   "size.bedrooms": "saltworks-lofts:4b:o1",
+   "size.bathrooms": "saltworks-lofts:4b:o1",
+   "size.area": "saltworks-lofts:4b:o1",
+   "available_from": "saltworks-lofts:4b:o1",
+   "features.outdoor": "saltworks-lofts:4b:o1",
+   "features.laundry": "saltworks-lofts:4b:o1",
+   "features.view": "saltworks-lofts:4b:o1",
+   "features.elevator": "saltworks-lofts:4b:o1",
+   "features.step_free": "saltworks-lofts:4b:o1",
+   "features.pets": "saltworks-lofts:4b:o1",
+   "features.cooling": "saltworks-lofts:4b:o1",
+   "features.dishwasher": "saltworks-lofts:4b:o1",
+   "features.parking": "saltworks-lofts:4b:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "meadow-terrace:1r",
+  "city_id": "port-linden",
+  "building": {
+   "id": "meadow-terrace",
+   "name": "Meadow Terrace",
+   "address": "210 Meadow Avenue",
+   "neighborhood_id": "low-meadow",
+   "location": {
+    "lat": 11.990868,
+    "lng": -45.018184
+   }
+  },
+  "unit": "1R",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 2250,
+   "net_effective": null,
+   "required_fees": 0,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 720,
+   "area_unit": "sqft"
+  },
+  "floor": 0,
+  "available_from": "2027-02-01",
+  "features": {
+   "outdoor": "private",
+   "laundry": "none",
+   "view": "no",
+   "elevator": "no",
+   "step_free": "yes",
+   "pets": "allowed",
+   "furnished": null,
+   "cooling": null,
+   "dishwasher": null,
+   "parking": "included"
+  },
+  "contact": {
+   "name": "Sample leasing office",
+   "role": "Leasing office",
+   "email": "leasing@example.com",
+   "phone": "555-0100",
+   "url": "https://example.com/port-linden/contact",
+   "observation_id": "meadow-terrace:1r:o1"
+  },
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/meadow-terrace"
+   }
+  ],
+  "flags": [],
+  "conflicts": [],
+  "first_seen_at": "2026-12-19T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2026-12-19T07:00:00+00:00",
+    "gross": 2250,
+    "net_effective": null,
+    "observation_id": "meadow-terrace:1r:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "meadow-terrace:1r:o1",
+    "source_id": "sample-portal",
+    "source_key": null,
+    "method": "email_alert",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/meadow-terrace",
+    "claims": {
+     "building.name": "Meadow Terrace",
+     "building.address": "210 Meadow Avenue",
+     "building.neighborhood_id": "low-meadow",
+     "building.location": {
+      "lat": 11.990868,
+      "lng": -45.018184
+     },
+     "unit": "1R",
+     "floor": 0,
+     "rent.gross": 2250,
+     "rent.required_fees": 0,
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 720,
+     "available_from": "2027-02-01",
+     "features.outdoor": "private",
+     "features.laundry": "none",
+     "features.view": "no",
+     "features.elevator": "no",
+     "features.step_free": "yes",
+     "features.pets": "allowed",
+     "features.parking": "included"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "meadow-terrace:1r:o1",
+   "building.address": "meadow-terrace:1r:o1",
+   "building.neighborhood_id": "meadow-terrace:1r:o1",
+   "building.location": "meadow-terrace:1r:o1",
+   "unit": "meadow-terrace:1r:o1",
+   "floor": "meadow-terrace:1r:o1",
+   "rent.gross": "meadow-terrace:1r:o1",
+   "rent.required_fees": "meadow-terrace:1r:o1",
+   "rent.lease_months": "meadow-terrace:1r:o1",
+   "size.bedrooms": "meadow-terrace:1r:o1",
+   "size.bathrooms": "meadow-terrace:1r:o1",
+   "size.area": "meadow-terrace:1r:o1",
+   "available_from": "meadow-terrace:1r:o1",
+   "features.outdoor": "meadow-terrace:1r:o1",
+   "features.laundry": "meadow-terrace:1r:o1",
+   "features.view": "meadow-terrace:1r:o1",
+   "features.elevator": "meadow-terrace:1r:o1",
+   "features.step_free": "meadow-terrace:1r:o1",
+   "features.pets": "meadow-terrace:1r:o1",
+   "features.parking": "meadow-terrace:1r:o1"
+  }
+ },
+ {
+  "schema_version": "1.0",
+  "id": "depot-flats:3c",
+  "city_id": "port-linden",
+  "building": {
+   "id": "depot-flats",
+   "name": "Depot Flats",
+   "address": "Depot Street, number not published",
+   "neighborhood_id": "lantern-hill",
+   "location": null
+  },
+  "unit": "3C",
+  "status": "active",
+  "rent": {
+   "currency": "USD",
+   "period": "month",
+   "gross": 2780,
+   "net_effective": null,
+   "required_fees": null,
+   "concession": null,
+   "lease_months": 12
+  },
+  "size": {
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "area": 580,
+   "area_unit": "sqft"
+  },
+  "floor": 3,
+  "available_from": "2027-02-15",
+  "features": {
+   "outdoor": null,
+   "laundry": "building",
+   "view": null,
+   "elevator": "no",
+   "step_free": null,
+   "pets": "allowed",
+   "furnished": null,
+   "cooling": null,
+   "dishwasher": null,
+   "parking": null
+  },
+  "contact": null,
+  "links": [
+   {
+    "label": "Sample listing page",
+    "url": "https://example.com/port-linden/depot-flats"
+   }
+  ],
+  "flags": [
+   {
+    "level": "warn",
+    "text": "The exact address has not been published, so trips cannot be measured."
+   }
+  ],
+  "conflicts": [],
+  "first_seen_at": "2027-01-05T07:00:00+00:00",
+  "last_checked_at": "2027-01-05T07:00:00+00:00",
+  "missed_checks": 0,
+  "price_history": [
+   {
+    "at": "2027-01-05T07:00:00+00:00",
+    "gross": 2780,
+    "net_effective": null,
+    "observation_id": "depot-flats:3c:o1"
+   }
+  ],
+  "observations": [
+   {
+    "id": "depot-flats:3c:o1",
+    "source_id": "sample-portal",
+    "source_key": null,
+    "method": "email_alert",
+    "observed_at": "2027-01-05T07:00:00+00:00",
+    "url": "https://example.com/port-linden/depot-flats",
+    "claims": {
+     "building.name": "Depot Flats",
+     "building.address": "Depot Street, number not published",
+     "building.neighborhood_id": "lantern-hill",
+     "unit": "3C",
+     "floor": 3,
+     "rent.gross": 2780,
+     "rent.lease_months": 12,
+     "size.bedrooms": 1,
+     "size.bathrooms": 1,
+     "size.area": 580,
+     "available_from": "2027-02-15",
+     "features.laundry": "building",
+     "features.elevator": "no",
+     "features.pets": "allowed"
+    },
+    "note": null
+   }
+  ],
+  "field_sources": {
+   "building.name": "depot-flats:3c:o1",
+   "building.address": "depot-flats:3c:o1",
+   "building.neighborhood_id": "depot-flats:3c:o1",
+   "unit": "depot-flats:3c:o1",
+   "floor": "depot-flats:3c:o1",
+   "rent.gross": "depot-flats:3c:o1",
+   "rent.lease_months": "depot-flats:3c:o1",
+   "size.bedrooms": "depot-flats:3c:o1",
+   "size.bathrooms": "depot-flats:3c:o1",
+   "size.area": "depot-flats:3c:o1",
+   "available_from": "depot-flats:3c:o1",
+   "features.laundry": "depot-flats:3c:o1",
+   "features.elevator": "depot-flats:3c:o1",
+   "features.pets": "depot-flats:3c:o1"
+  }
+ }
+]

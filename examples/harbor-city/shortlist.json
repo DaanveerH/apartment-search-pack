@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "city_id": "harbor-city",
+  "preferences_id": "example-household",
+  "generated_at": "2030-01-10T09:00:00-02:00",
+  "entries": [
+    {
+      "listing_id": "gull-tower-12c",
+      "rank": 1,
+      "verdict": "fit",
+      "gates": [
+        {
+          "key": "availability",
+          "result": true,
+          "note": "Listed now"
+        },
+        {
+          "key": "budget",
+          "result": true,
+          "note": "$3,010 a month against a $3,300 limit"
+        },
+        {
+          "key": "qualify",
+          "result": true,
+          "note": "Listed at $3,200"
+        },
+        {
+          "key": "move_in",
+          "result": true,
+          "note": "Available 2030-02-01"
+        },
+        {
+          "key": "bedrooms",
+          "result": true,
+          "note": "1 bedroom(s)"
+        },
+        {
+          "key": "feature:outdoor",
+          "result": true,
+          "note": "Outdoor space: private"
+        },
+        {
+          "key": "commute:clinic",
+          "result": true,
+          "note": "subway: usually 31 min, up to 45"
+        }
+      ],
+      "score": 68,
+      "score_parts": [
+        {
+          "key": "cost",
+          "label": "Monthly cost",
+          "points": 20,
+          "max": 35,
+          "note": "$3,010 a month"
+        },
+        {
+          "key": "commute",
+          "label": "Commute",
+          "points": 30,
+          "max": 35,
+          "note": "subway: usually 31 min, up to 45"
+        },
+        {
+          "key": "features",
+          "label": "Features",
+          "points": 18,
+          "max": 30,
+          "note": "Preferred features confirmed so far"
+        }
+      ],
+      "monthly_cost": 3010,
+      "interest": "favorite",
+      "note": null
+    },
+    {
+      "listing_id": "lantern-works-2",
+      "rank": 2,
+      "verdict": "fit",
+      "gates": [
+        {
+          "key": "availability",
+          "result": true,
+          "note": "Listed now"
+        },
+        {
+          "key": "budget",
+          "result": true,
+          "note": "$2,850 a month against a $3,300 limit; fees not stated"
+        },
+        {
+          "key": "qualify",
+          "result": true,
+          "note": "Listed at $2,850"
+        },
+        {
+          "key": "move_in",
+          "result": true,
+          "note": "Available 2030-02-01"
+        },
+        {
+          "key": "bedrooms",
+          "result": true,
+          "note": "1 bedroom(s)"
+        },
+        {
+          "key": "feature:outdoor",
+          "result": true,
+          "note": "Outdoor space: private"
+        },
+        {
+          "key": "commute:clinic",
+          "result": true,
+          "note": "bus: usually 34 min, up to 49"
+        }
+      ],
+      "score": 49,
+      "score_parts": [
+        {
+          "key": "cost",
+          "label": "Monthly cost",
+          "points": 22,
+          "max": 35,
+          "note": "$2,850 a month"
+        },
+        {
+          "key": "commute",
+          "label": "Commute",
+          "points": 20,
+          "max": 35,
+          "note": "bus: usually 34 min, up to 49"
+        },
+        {
+          "key": "features",
+          "label": "Features",
+          "points": 7,
+          "max": 30,
+          "note": "Preferred features confirmed so far"
+        }
+      ],
+      "monthly_cost": 2850,
+      "interest": "none",
+      "note": null
+    },
+    {
+      "listing_id": "quay-house-5",
+      "rank": 3,
+      "verdict": "check",
+      "gates": [
+        {
+          "key": "availability",
+          "result": null,
+          "note": "Not confirmed"
+        },
+        {
+          "key": "budget",
+          "result": true,
+          "note": "$2,700 a month against a $3,300 limit; fees not stated"
+        },
+        {
+          "key": "qualify",
+          "result": true,
+          "note": "Listed at $2,700"
+        },
+        {
+          "key": "move_in",
+          "result": true,
+          "note": "Available 2030-01-20"
+        },
+        {
+          "key": "bedrooms",
+          "result": true,
+          "note": "1 bedroom(s)"
+        },
+        {
+          "key": "feature:outdoor",
+          "result": true,
+          "note": "Outdoor space: private"
+        },
+        {
+          "key": "commute:clinic",
+          "result": null,
+          "note": "subway: usually 29 min, slowest not known"
+        }
+      ],
+      "score": 51,
+      "score_parts": [
+        {
+          "key": "cost",
+          "label": "Monthly cost",
+          "points": 24,
+          "max": 35,
+          "note": "$2,700 a month"
+        },
+        {
+          "key": "commute",
+          "label": "Commute",
+          "points": 18,
+          "max": 35,
+          "note": "subway: usually 29 min, slowest not known"
+        },
+        {
+          "key": "features",
+          "label": "Features",
+          "points": 9,
+          "max": 30,
+          "note": "Preferred features confirmed so far"
+        }
+      ],
+      "monthly_cost": 2700,
+      "interest": "interested",
+      "note": null
+    },
+    {
+      "listing_id": "gull-tower-3a",
+      "rank": 4,
+      "verdict": "miss",
+      "gates": [
+        {
+          "key": "availability",
+          "result": true,
+          "note": "Listed now"
+        },
+        {
+          "key": "budget",
+          "result": false,
+          "note": "$3,950 a month against a $3,300 limit; fees not stated"
+        },
+        {
+          "key": "qualify",
+          "result": false,
+          "note": "Listed at $3,950"
+        },
+        {
+          "key": "move_in",
+          "result": true,
+          "note": "Available now"
+        },
+        {
+          "key": "bedrooms",
+          "result": true,
+          "note": "2 bedroom(s)"
+        },
+        {
+          "key": "feature:outdoor",
+          "result": null,
+          "note": "Not stated"
+        },
+        {
+          "key": "commute:clinic",
+          "result": true,
+          "note": "subway: usually 31 min, up to 45"
+        }
+      ],
+      "score": 42,
+      "score_parts": [
+        {
+          "key": "cost",
+          "label": "Monthly cost",
+          "points": 4,
+          "max": 35,
+          "note": "$3,950 a month"
+        },
+        {
+          "key": "commute",
+          "label": "Commute",
+          "points": 30,
+          "max": 35,
+          "note": "subway: usually 31 min, up to 45"
+        },
+        {
+          "key": "features",
+          "label": "Features",
+          "points": 8,
+          "max": 30,
+          "note": "Preferred features confirmed so far"
+        }
+      ],
+      "monthly_cost": 3950,
+      "interest": "none",
+      "note": null
+    },
+    {
+      "listing_id": "fern-court-1",
+      "rank": 5,
+      "verdict": "miss",
+      "gates": [
+        {
+          "key": "availability",
+          "result": false,
+          "note": "No longer available"
+        },
+        {
+          "key": "budget",
+          "result": true,
+          "note": "$2,100 a month against a $3,300 limit; fees not stated"
+        },
+        {
+          "key": "qualify",
+          "result": true,
+          "note": "Listed at $2,100"
+        },
+        {
+          "key": "move_in",
+          "result": null,
+          "note": "Date not stated"
+        },
+        {
+          "key": "bedrooms",
+          "result": true,
+          "note": "1 bedroom(s)"
+        },
+        {
+          "key": "feature:outdoor",
+          "result": false,
+          "note": "Outdoor space: none"
+        },
+        {
+          "key": "commute:clinic",
+          "result": null,
+          "note": "Not measured"
+        }
+      ],
+      "score": 28,
+      "score_parts": [
+        {
+          "key": "cost",
+          "label": "Monthly cost",
+          "points": 28,
+          "max": 35,
+          "note": "$2,100 a month"
+        },
+        {
+          "key": "commute",
+          "label": "Commute",
+          "points": 0,
+          "max": 35,
+          "note": "Not measured"
+        },
+        {
+          "key": "features",
+          "label": "Features",
+          "points": 0,
+          "max": 30,
+          "note": "Preferred features confirmed so far"
+        }
+      ],
+      "monthly_cost": 2100,
+      "interest": "passed",
+      "note": null
+    }
+  ],
+  "changes": [
+    {
+      "id": "change-2",
+      "at": "2030-01-10T09:00:00-02:00",
+      "type": "price",
+      "listing_id": "gull-tower-12c",
+      "source_id": "gull-tower-api",
+      "text": "Listed rent for Gull Tower 12C dropped from $3,300 to $3,200."
+    },
+    {
+      "id": "change-1",
+      "at": "2030-01-10T09:00:00-02:00",
+      "type": "new",
+      "listing_id": "gull-tower-3a",
+      "source_id": "gull-tower-api",
+      "text": "First saw Gull Tower 3A at $3,950."
+    }
+  ]
+}

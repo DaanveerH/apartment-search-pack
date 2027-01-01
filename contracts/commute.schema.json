@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "commute.schema.json",
+  "title": "Commute comparison",
+  "description": "Every sensible way from one building to one destination, with typical and slowest times.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "city_id",
+    "building_id",
+    "destination_id",
+    "computed_at",
+    "service_date",
+    "arrive_by",
+    "provider",
+    "options",
+    "note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "city_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "building_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "destination_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "computed_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "service_date": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The timetable day used."
+    },
+    "arrive_by": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/clock"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "data_as_of",
+        "attribution"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data_as_of": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "door_to_door",
+          "worst_basis",
+          "evidence",
+          "depart_at",
+          "arrive_at",
+          "transfers",
+          "walk_minutes",
+          "legs",
+          "disruptions"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "door_to_door": {
+            "$ref": "common.schema.json#/$defs/minutes",
+            "description": "Includes walking, waiting and transfers, so it can exceed the sum of the legs."
+          },
+          "worst_basis": {
+            "enum": [
+              "observed_range",
+              "missed_connection",
+              "frequency",
+              "assumed_buffer",
+              "unknown"
+            ],
+            "description": "How the slowest time was worked out. 'unknown' when worst is null."
+          },
+          "evidence": {
+            "enum": [
+              "measured",
+              "scheduled",
+              "estimated"
+            ],
+            "description": "The weakest evidence used anywhere in the trip."
+          },
+          "depart_at": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/clock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "arrive_at": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/clock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "transfers": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "walk_minutes": {
+            "type": "number",
+            "minimum": 0
+          },
+          "legs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "line",
+                "from",
+                "to",
+                "minutes",
+                "color",
+                "path"
+              ],
+              "properties": {
+                "mode": {
+                  "$ref": "common.schema.json#/$defs/mode"
+                },
+                "line": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "from": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minutes": {
+                  "$ref": "common.schema.json#/$defs/minutes"
+                },
+                "color": {
+                  "anyOf": [
+                    {
+                      "$ref": "common.schema.json#/$defs/color"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "path": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "common.schema.json#/$defs/coordinate"
+                      },
+                      "minItems": 2
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "disruptions": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/disruption"
+            }
+          }
+        }
+      },
+      "description": "Empty means it was tried and nothing was found. A missing document means it was not measured."
+    },
+    "note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  }
+}

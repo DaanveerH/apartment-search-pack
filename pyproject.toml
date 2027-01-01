@@ -1,0 +1,18 @@
+[project]
+name = "apartment-search-system"
+version = "0.1.0"
+description = "A local, multi-city apartment search: sourced listings, commutes, a shortlist and a 3D map."
+requires-python = ">=3.11"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["aptsearch*", "core*", "adapters*", "starter*", "cities*", "contracts"]
+
+[tool.setuptools.package-data]
+adapters = ["hpd-buildings.json"]
+cities = ["*/city.json", "*/sources.json", "*/README.md", "*/local_pack.py"]
+contracts = ["*.schema.json"]

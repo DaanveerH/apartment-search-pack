@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "id": "harbor-city",
+  "name": "Harbor City",
+  "synthetic": true,
+  "country": "US",
+  "timezone": "America/Noronha",
+  "locale": "en-US",
+  "currency": "USD",
+  "area_unit": "sqft",
+  "center": {
+    "lat": 0.01,
+    "lng": -30.0
+  },
+  "bounds": {
+    "south": -0.05,
+    "west": -30.08,
+    "north": 0.07,
+    "east": -29.92
+  },
+  "neighborhoods": [
+    {
+      "id": "old-quay",
+      "name": "Old Quay",
+      "location": {
+        "lat": 0.012,
+        "lng": -30.004
+      }
+    },
+    {
+      "id": "lantern-hill",
+      "name": "Lantern Hill",
+      "location": {
+        "lat": 0.024,
+        "lng": -29.99
+      }
+    },
+    {
+      "id": "far-point",
+      "name": "Far Point",
+      "location": {
+        "lat": -0.03,
+        "lng": -29.95
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "clocktower",
+      "name": "Clocktower",
+      "kind": "viewpoint",
+      "location": {
+        "lat": 0.014,
+        "lng": -30.0
+      }
+    }
+  ],
+  "travel_modes": [
+    "walk",
+    "bike",
+    "bikeshare",
+    "subway",
+    "bus",
+    "ferry"
+  ],
+  "disruptions": [
+    {
+      "id": "north-pier-closed",
+      "effect": "closed",
+      "from": "2030-01-20",
+      "until": null,
+      "text": "North Pier is closed for repairs. No reopening date has been given.",
+      "url": "https://ferry.example.com/notices"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "footprints",
+      "kind": "building_footprints",
+      "name": "Synthetic footprints",
+      "url": null,
+      "license": "Made up for this example",
+      "attribution": null,
+      "as_of": "2030-01-01",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "timetable",
+      "kind": "timetable",
+      "name": "Synthetic timetable",
+      "url": null,
+      "license": "Made up for this example",
+      "attribution": null,
+      "as_of": "2030-01-02",
+      "valid_until": "2030-03-31",
+      "path": null
+    },
+    {
+      "id": "flood-map",
+      "kind": "other",
+      "name": "Synthetic flood map",
+      "url": null,
+      "license": "Made up for this example",
+      "attribution": null,
+      "as_of": "2030-01-01",
+      "valid_until": null,
+      "path": null
+    }
+  ],
+  "rental_notes": [
+    "Synthetic: some buildings advertise a net rent that spreads a free month over the lease. Ask for the listed rent too."
+  ]
+}

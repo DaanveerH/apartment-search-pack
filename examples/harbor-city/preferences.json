@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "id": "example-household",
+  "city_id": "harbor-city",
+  "updated_at": "2030-01-08T12:00:00-02:00",
+  "people": [
+    {
+      "id": "person-1",
+      "label": "Person 1"
+    },
+    {
+      "id": "person-2",
+      "label": "Person 2"
+    }
+  ],
+  "budget": {
+    "currency": "USD",
+    "comfort_max": 2900,
+    "hard_max": 3300,
+    "over_limit": "rule_out",
+    "qualify_max": 3800,
+    "basis": "net_effective",
+    "include_required_fees": true
+  },
+  "move_in": {
+    "earliest": "2030-01-15",
+    "latest": "2030-02-15"
+  },
+  "lease_months": {
+    "min": 12,
+    "max": null
+  },
+  "bedrooms": {
+    "min": 1,
+    "max": 2
+  },
+  "min_area": null,
+  "areas": {
+    "only": [],
+    "prefer": [
+      "old-quay"
+    ],
+    "avoid": [
+      "far-point"
+    ],
+    "exclude": []
+  },
+  "wants": [
+    {
+      "feature": "outdoor",
+      "accept": [
+        "private"
+      ],
+      "strength": "must"
+    },
+    {
+      "feature": "laundry",
+      "accept": [
+        "in_unit"
+      ],
+      "strength": "prefer"
+    },
+    {
+      "feature": "view",
+      "accept": [
+        "yes"
+      ],
+      "strength": "prefer"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "clinic",
+      "label": "Clinic",
+      "person_id": "person-1",
+      "location": {
+        "lat": 0.03,
+        "lng": -30.03
+      },
+      "arrive_by": "07:30",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu"
+      ],
+      "strength": "must",
+      "max_typical_minutes": 35,
+      "max_worst_case_minutes": 50,
+      "allowed_modes": [
+        "subway",
+        "bus",
+        "ferry",
+        "bikeshare"
+      ],
+      "allow_mixed": true,
+      "max_transfers": 1,
+      "max_walk_minutes": 15
+    },
+    {
+      "id": "studio",
+      "label": "Studio",
+      "person_id": "person-2",
+      "location": {
+        "lat": 0.02,
+        "lng": -30.0
+      },
+      "arrive_by": null,
+      "days": [
+        "mon",
+        "wed",
+        "fri"
+      ],
+      "strength": "prefer",
+      "max_typical_minutes": 20,
+      "max_worst_case_minutes": null,
+      "allowed_modes": [
+        "walk",
+        "bike"
+      ],
+      "allow_mixed": false,
+      "max_transfers": null,
+      "max_walk_minutes": null
+    }
+  ],
+  "preferred_buildings": [
+    "gull-tower"
+  ],
+  "excluded_homes": [],
+  "weights": {
+    "cost": 8,
+    "commute": 8,
+    "features": 7,
+    "space": 3,
+    "timing": 4,
+    "area": 3
+  },
+  "show_unconfirmed": true,
+  "contact": {
+    "drafts_enabled": true,
+    "signature": "Person 1",
+    "follow_up_after_days": 3
+  },
+  "assumptions": [
+    {
+      "field": "destinations.studio.arrive_by",
+      "note": "No arrival time was given, so trips are timed for the morning."
+    }
+  ]
+}

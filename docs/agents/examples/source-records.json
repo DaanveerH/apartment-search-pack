@@ -1,0 +1,66 @@
+[
+  {
+    "schema_version": "1.0",
+    "building_id": "p",
+    "observation": {
+      "id": "o-desk",
+      "source_id": "p-desk",
+      "source_key": "P-4B",
+      "method": "manual_entry",
+      "observed_at": "2030-05-01T10:00:00Z",
+      "url": "https://pavilion.example/homes/4b",
+      "claims": {
+        "unit": "4B",
+        "building.name": "Pavilion",
+        "building.address": "12 Example Quay, Lumen Bay",
+        "building.neighborhood_id": "quay",
+        "building.location": {
+          "lat": 0.18,
+          "lng": -22.4
+        },
+        "rent.gross": 2400,
+        "rent.required_fees": 35,
+        "rent.concession": "One full base-rent month free on a 12-month lease. Fees due all 12 months.",
+        "rent.lease_months": 12,
+        "size.bedrooms": 1,
+        "size.bathrooms": 1,
+        "size.area": 620,
+        "floor": 4,
+        "available_from": "2030-05-06",
+        "features.outdoor": "shared"
+      },
+      "note": "Fictional unit sheet. Laundry facilities mentioned without a location. The sheet identifies the leasing desk."
+    },
+    "status_hint": "active",
+    "contact": {
+      "name": null,
+      "role": "Leasing desk",
+      "email": "tours@pavilion.example",
+      "phone": null,
+      "url": null,
+      "observation_id": "o-desk"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "p",
+    "observation": {
+      "id": "o-export",
+      "source_id": "bay-export",
+      "source_key": "bay-779",
+      "method": "user_export",
+      "observed_at": "2030-05-01T10:15:00Z",
+      "url": "https://homes.example/units/bay-779",
+      "claims": {
+        "unit": "4B",
+        "building.name": "Pavilion",
+        "building.address": "12 Example Quay, Lumen Bay",
+        "rent.net_effective": 2200,
+        "rent.lease_months": 12
+      },
+      "note": "Fictional export. The publisher identifies #04B as Pavilion unit 4B. Advertised net excludes fees."
+    },
+    "status_hint": null,
+    "contact": null
+  }
+]

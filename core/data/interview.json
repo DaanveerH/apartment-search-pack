@@ -1,0 +1,644 @@
+{
+ "schema_version": "1.0",
+ "id": "core-interview",
+ "sections": [
+  {
+   "id": "people",
+   "title": "Who is moving",
+   "repeat_for": "people",
+   "questions": [
+    {
+     "id": "label",
+     "prompt": "What should I call this person?",
+     "help": "A nickname is fine. It stays on this computer.",
+     "answer": "text",
+     "choices": [],
+     "writes": "label",
+     "required": false,
+     "if_skipped": "No name was given."
+    }
+   ]
+  },
+  {
+   "id": "budget",
+   "title": "Budget",
+   "repeat_for": null,
+   "questions": [
+    {
+     "id": "hard-max",
+     "prompt": "What is the most you would pay each month?",
+     "help": "The next answer decides what happens to homes above this.",
+     "answer": "money",
+     "choices": [],
+     "writes": "budget.hard_max",
+     "required": true,
+     "if_skipped": null
+    },
+    {
+     "id": "over-limit",
+     "prompt": "What should happen to homes over your limits?",
+     "help": "This covers the most you would pay and the rent you expect to qualify for.",
+     "answer": "choice",
+     "choices": [
+      {
+       "value": "flag",
+       "label": "Keep them, marked as over"
+      },
+      {
+       "value": "rule_out",
+       "label": "Rule them out"
+      }
+     ],
+     "writes": "budget.over_limit",
+     "required": false,
+     "if_skipped": "Homes over your rent limits are marked, not ruled out."
+    },
+    {
+     "id": "comfort-max",
+     "prompt": "What would feel comfortable?",
+     "help": null,
+     "answer": "money",
+     "choices": [],
+     "writes": "budget.comfort_max",
+     "required": false,
+     "if_skipped": "No comfortable amount was given, so the score starts to drop well below your limit."
+    },
+    {
+     "id": "basis",
+     "prompt": "Which rent should count?",
+     "help": "A net rent spreads a free month over the lease. Most months cost the listed rent.",
+     "answer": "choice",
+     "choices": [
+      {
+       "value": "gross",
+       "label": "The listed rent"
+      },
+      {
+       "value": "net_effective",
+       "label": "The net rent, after any free month"
+      }
+     ],
+     "writes": "budget.basis",
+     "required": false,
+     "if_skipped": "Listed rents are compared, since that is what most months cost."
+    },
+    {
+     "id": "fees",
+     "prompt": "Should that include required monthly fees?",
+     "help": null,
+     "answer": "boolean",
+     "choices": [],
+     "writes": "budget.include_required_fees",
+     "required": false,
+     "if_skipped": "Required monthly fees are counted when they are known."
+    },
+    {
+     "id": "qualify-max",
+     "prompt": "What is the highest listed rent you expect to qualify for?",
+     "help": "Leave it out if you are not sure. Do not enter your income.",
+     "answer": "money",
+     "choices": [],
+     "writes": "budget.qualify_max",
+     "required": false,
+     "if_skipped": "Nothing is ruled out over what you would qualify for."
+    }
+   ]
+  },
+  {
+   "id": "timing",
+   "title": "Move-in and lease",
+   "repeat_for": null,
+   "questions": [
+    {
+     "id": "earliest",
+     "prompt": "What is the earliest you could move in?",
+     "help": null,
+     "answer": "date",
+     "choices": [],
+     "writes": "move_in.earliest",
+     "required": false,
+     "if_skipped": "Any date up to the latest works."
+    },
+    {
+     "id": "latest",
+     "prompt": "What is the latest?",
+     "help": null,
+     "answer": "date",
+     "choices": [],
+     "writes": "move_in.latest",
+     "required": false,
+     "if_skipped": "There is no latest move-in date."
+    },
+    {
+     "id": "lease-min",
+     "prompt": "What is the shortest lease you would take, in months?",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "lease_months.min",
+     "required": false,
+     "if_skipped": "No shortest lease was set."
+    },
+    {
+     "id": "lease-max",
+     "prompt": "What is the longest?",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "lease_months.max",
+     "required": false,
+     "if_skipped": "No longest lease was set."
+    },
+    {
+     "id": "lease-firm",
+     "prompt": "Is that lease length firm?",
+     "help": "A home is ruled out only when a source clearly says so. Anything missing, old or unclear stays a question.",
+     "answer": "choice",
+     "choices": [
+      {
+       "value": "prefer",
+       "label": "No, it only moves the score"
+      },
+      {
+       "value": "must",
+       "label": "Yes, rule out other lengths"
+      }
+     ],
+     "writes": "lease_months.strength",
+     "required": false,
+     "if_skipped": "Lease length only moves the score. It rules nothing out."
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "The home",
+   "repeat_for": null,
+   "questions": [
+    {
+     "id": "bedrooms-min",
+     "prompt": "How many bedrooms do you need at least?",
+     "help": "0 is a studio.",
+     "answer": "integer",
+     "choices": [],
+     "writes": "bedrooms.min",
+     "required": false,
+     "if_skipped": "Studios are included."
+    },
+    {
+     "id": "bedrooms-max",
+     "prompt": "And at most?",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "bedrooms.max",
+     "required": false,
+     "if_skipped": "There is no upper limit on bedrooms."
+    },
+    {
+     "id": "min-area",
+     "prompt": "What is the smallest floor area you would take?",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "min_area",
+     "required": false,
+     "if_skipped": "No smallest floor area was set."
+    },
+    {
+     "id": "min-area-firm",
+     "prompt": "Is that size firm?",
+     "help": "A home is ruled out only when a source clearly says so. Anything missing, old or unclear stays a question.",
+     "answer": "choice",
+     "choices": [
+      {
+       "value": "prefer",
+       "label": "No, it only moves the score"
+      },
+      {
+       "value": "must",
+       "label": "Yes, rule out smaller homes"
+      }
+     ],
+     "writes": "min_area_strength",
+     "required": false,
+     "if_skipped": "Size only moves the score. It rules nothing out."
+    }
+   ]
+  },
+  {
+   "id": "areas",
+   "title": "Neighborhoods",
+   "repeat_for": null,
+   "questions": [
+    {
+     "id": "only",
+     "prompt": "Should the search stay inside certain neighborhoods?",
+     "help": "Homes elsewhere are ruled out.",
+     "answer": "multi_choice",
+     "choices": [
+      {
+       "value": "{neighborhoods}",
+       "label": "x"
+      }
+     ],
+     "writes": "areas.only",
+     "required": false,
+     "if_skipped": "The whole city is searched."
+    },
+    {
+     "id": "prefer",
+     "prompt": "Which do you like?",
+     "help": null,
+     "answer": "multi_choice",
+     "choices": [
+      {
+       "value": "{neighborhoods}",
+       "label": "x"
+      }
+     ],
+     "writes": "areas.prefer",
+     "required": false,
+     "if_skipped": "No neighborhood is favored."
+    },
+    {
+     "id": "avoid",
+     "prompt": "Which would you rather avoid?",
+     "help": "Homes there score lower but stay on the list.",
+     "answer": "multi_choice",
+     "choices": [
+      {
+       "value": "{neighborhoods}",
+       "label": "x"
+      }
+     ],
+     "writes": "areas.avoid",
+     "required": false,
+     "if_skipped": "No neighborhood is marked down."
+    },
+    {
+     "id": "exclude",
+     "prompt": "Which are out of the question?",
+     "help": null,
+     "answer": "multi_choice",
+     "choices": [
+      {
+       "value": "{neighborhoods}",
+       "label": "x"
+      }
+     ],
+     "writes": "areas.exclude",
+     "required": false,
+     "if_skipped": "No neighborhood is ruled out."
+    }
+   ]
+  },
+  {
+   "id": "commute",
+   "title": "Places you travel to",
+   "repeat_for": "destinations",
+   "questions": [
+    {
+     "id": "label",
+     "prompt": "What is this place?",
+     "help": null,
+     "answer": "text",
+     "choices": [],
+     "writes": "label",
+     "required": true,
+     "if_skipped": null
+    },
+    {
+     "id": "who",
+     "prompt": "Who goes there?",
+     "help": null,
+     "answer": "text",
+     "choices": [],
+     "writes": "person_id",
+     "required": false,
+     "if_skipped": "Taken to be the first person's trip."
+    },
+    {
+     "id": "place",
+     "prompt": "Where is it?",
+     "help": "A landmark from the city pack, or a latitude and longitude.",
+     "answer": "place",
+     "choices": [],
+     "writes": "location",
+     "required": true,
+     "if_skipped": null
+    },
+    {
+     "id": "arrive",
+     "prompt": "What time do you need to arrive?",
+     "help": null,
+     "answer": "clock",
+     "choices": [],
+     "writes": "arrive_by",
+     "required": false,
+     "if_skipped": "No arrival time was given."
+    },
+    {
+     "id": "days",
+     "prompt": "On which days?",
+     "help": null,
+     "answer": "multi_choice",
+     "choices": [
+      {
+       "value": "mon",
+       "label": "Monday"
+      },
+      {
+       "value": "tue",
+       "label": "Tuesday"
+      },
+      {
+       "value": "wed",
+       "label": "Wednesday"
+      },
+      {
+       "value": "thu",
+       "label": "Thursday"
+      },
+      {
+       "value": "fri",
+       "label": "Friday"
+      },
+      {
+       "value": "sat",
+       "label": "Saturday"
+      },
+      {
+       "value": "sun",
+       "label": "Sunday"
+      }
+     ],
+     "writes": "days",
+     "required": false,
+     "if_skipped": "No travel days were given."
+    },
+    {
+     "id": "typical",
+     "prompt": "What is the longest a normal trip may take, door to door, in minutes?",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "max_typical_minutes",
+     "required": true,
+     "if_skipped": null
+    },
+    {
+     "id": "worst",
+     "prompt": "How long is too long on a bad day?",
+     "help": "Think of a missed ferry or a slow train.",
+     "answer": "integer",
+     "choices": [],
+     "writes": "max_worst_case_minutes",
+     "required": false,
+     "if_skipped": "No slow-day limit was set, so slow days are shown but rule nothing out."
+    },
+    {
+     "id": "modes",
+     "prompt": "Which ways of travelling are fine?",
+     "help": null,
+     "answer": "multi_choice",
+     "choices": [
+      {
+       "value": "{modes}",
+       "label": "x"
+      }
+     ],
+     "writes": "allowed_modes",
+     "required": true,
+     "if_skipped": null
+    },
+    {
+     "id": "mixed",
+     "prompt": "Is it fine to combine two of those in one trip?",
+     "help": "For example, bike share and then a ferry.",
+     "answer": "boolean",
+     "choices": [],
+     "writes": "allow_mixed",
+     "required": false,
+     "if_skipped": "Combined trips are left out."
+    },
+    {
+     "id": "transfers",
+     "prompt": "How many changes are too many? Give the most you would accept.",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "max_transfers",
+     "required": false,
+     "if_skipped": "Any number of changes is fine."
+    },
+    {
+     "id": "walk",
+     "prompt": "How much walking is fine within a trip, in minutes?",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "max_walk_minutes",
+     "required": false,
+     "if_skipped": "Any amount of walking is fine."
+    },
+    {
+     "id": "strength",
+     "prompt": "How firm is this?",
+     "help": null,
+     "answer": "choice",
+     "choices": [
+      {
+       "value": "must",
+       "label": "I would turn a home down over it"
+      },
+      {
+       "value": "prefer",
+       "label": "It matters, but I would trade it"
+      }
+     ],
+     "writes": "strength",
+     "required": true,
+     "if_skipped": null
+    }
+   ]
+  },
+  {
+   "id": "wants",
+   "title": "What the home should have",
+   "repeat_for": "wants",
+   "questions": [
+    {
+     "id": "feature",
+     "prompt": "What matters to you?",
+     "help": null,
+     "answer": "choice",
+     "choices": [
+      {
+       "value": "outdoor",
+       "label": "Outdoor space"
+      },
+      {
+       "value": "laundry",
+       "label": "Laundry"
+      },
+      {
+       "value": "view",
+       "label": "A view"
+      },
+      {
+       "value": "elevator",
+       "label": "An elevator"
+      },
+      {
+       "value": "step_free",
+       "label": "Step-free access"
+      },
+      {
+       "value": "pets",
+       "label": "Pets allowed"
+      },
+      {
+       "value": "furnished",
+       "label": "Furnished"
+      },
+      {
+       "value": "cooling",
+       "label": "Air conditioning"
+      },
+      {
+       "value": "dishwasher",
+       "label": "A dishwasher"
+      },
+      {
+       "value": "parking",
+       "label": "Parking"
+      }
+     ],
+     "writes": "feature",
+     "required": true,
+     "if_skipped": null
+    },
+    {
+     "id": "accept",
+     "prompt": "What would count?",
+     "help": "Only the answers that fit the feature are used.",
+     "answer": "multi_choice",
+     "choices": [
+      {
+       "value": "private",
+       "label": "Private outdoor space"
+      },
+      {
+       "value": "shared",
+       "label": "Shared outdoor space"
+      },
+      {
+       "value": "in_unit",
+       "label": "Laundry in the home"
+      },
+      {
+       "value": "building",
+       "label": "Laundry in the building"
+      },
+      {
+       "value": "yes",
+       "label": "Yes"
+      },
+      {
+       "value": "no",
+       "label": "No"
+      },
+      {
+       "value": "allowed",
+       "label": "Pets allowed"
+      },
+      {
+       "value": "limited",
+       "label": "Pets allowed with limits"
+      },
+      {
+       "value": "partly",
+       "label": "Partly furnished"
+      },
+      {
+       "value": "central",
+       "label": "Central air"
+      },
+      {
+       "value": "unit",
+       "label": "A unit in the window or wall"
+      },
+      {
+       "value": "included",
+       "label": "Parking included"
+      },
+      {
+       "value": "available",
+       "label": "Parking for a fee"
+      }
+     ],
+     "writes": "accept",
+     "required": false,
+     "if_skipped": null
+    },
+    {
+     "id": "firm",
+     "prompt": "How firm is this?",
+     "help": null,
+     "answer": "choice",
+     "choices": [
+      {
+       "value": "must",
+       "label": "I would turn a home down over it"
+      },
+      {
+       "value": "prefer",
+       "label": "It matters, but I would trade it"
+      }
+     ],
+     "writes": "strength",
+     "required": true,
+     "if_skipped": null
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "title": "Messages",
+   "repeat_for": null,
+   "questions": [
+    {
+     "id": "drafts",
+     "prompt": "Should I prepare messages for you to review and send yourself?",
+     "help": "Nothing is ever sent for you.",
+     "answer": "boolean",
+     "choices": [],
+     "writes": "contact.drafts_enabled",
+     "required": false,
+     "if_skipped": "Drafts stay off."
+    },
+    {
+     "id": "signature",
+     "prompt": "How should a message be signed?",
+     "help": null,
+     "answer": "text",
+     "choices": [],
+     "writes": "contact.signature",
+     "required": false,
+     "if_skipped": "Messages are left unsigned."
+    },
+    {
+     "id": "follow-up",
+     "prompt": "After how many days without an answer should I suggest a follow-up?",
+     "help": null,
+     "answer": "integer",
+     "choices": [],
+     "writes": "contact.follow_up_after_days",
+     "required": false,
+     "if_skipped": "No follow-ups are suggested."
+    }
+   ]
+  }
+ ]
+}

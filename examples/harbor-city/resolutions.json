@@ -1,0 +1,14 @@
+[
+  {
+    "schema_version": "1.0",
+    "listing_id": "quay-house-5",
+    "field": "size.area",
+    "value": 610,
+    "basis": "asked",
+    "learned_on": "2030-01-09",
+    "decided_at": "2030-01-09T17:00:00-02:00",
+    "note": "The office measured it from the plan.",
+    "rent": null,
+    "evidence": []
+  }
+]

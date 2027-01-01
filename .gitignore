@@ -1,0 +1,22 @@
+/.local-research/
+
+# Personal data: preferences, saved homes, drafts, keys
+/workspace/
+.env*
+*.db*
+
+# Local files
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+# Local environments and build artifacts
+.venv/
+venv/
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

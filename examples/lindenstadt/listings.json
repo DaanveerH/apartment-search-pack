@@ -1,0 +1,103 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "lindenallee-4-2ogl",
+    "city_id": "lindenstadt",
+    "building": {
+      "id": "lindenallee-4",
+      "name": null,
+      "address": "Lindenallee 4",
+      "neighborhood_id": "nordviertel",
+      "location": {
+        "lat": 1.02,
+        "lng": -25.0
+      }
+    },
+    "unit": "2. OG links",
+    "status": "active",
+    "rent": {
+      "currency": "EUR",
+      "period": "month",
+      "gross": 980,
+      "net_effective": null,
+      "required_fees": 210,
+      "concession": null,
+      "lease_months": null
+    },
+    "size": {
+      "bedrooms": 1,
+      "bathrooms": null,
+      "area": 52,
+      "area_unit": "sqm"
+    },
+    "floor": 2,
+    "available_from": "2030-05-01",
+    "features": {
+      "outdoor": null,
+      "laundry": null,
+      "view": null,
+      "elevator": null,
+      "step_free": null,
+      "pets": null,
+      "furnished": "no",
+      "cooling": null,
+      "dishwasher": null,
+      "parking": null
+    },
+    "contact": null,
+    "links": [],
+    "flags": [],
+    "conflicts": [],
+    "first_seen_at": "2030-03-04T08:00:00+01:00",
+    "last_checked_at": "2030-03-04T08:00:00+01:00",
+    "missed_checks": 0,
+    "price_history": [
+      {
+        "at": "2030-03-04T08:00:00+01:00",
+        "gross": 980,
+        "net_effective": null,
+        "observation_id": "linden-4-alert"
+      }
+    ],
+    "observations": [
+      {
+        "id": "linden-4-alert",
+        "source_id": "lindenstadt-alerts",
+        "source_key": "alert-1",
+        "method": "email_alert",
+        "observed_at": "2030-03-04T08:00:00+01:00",
+        "url": null,
+        "claims": {
+          "building.address": "Lindenallee 4",
+          "building.neighborhood_id": "nordviertel",
+          "building.location": {
+            "lat": 1.02,
+            "lng": -25.0
+          },
+          "unit": "2. OG links",
+          "rent.gross": 980,
+          "rent.required_fees": 210,
+          "size.bedrooms": 1,
+          "size.area": 52,
+          "floor": 2,
+          "available_from": "2030-05-01",
+          "features.furnished": "no"
+        },
+        "note": null
+      }
+    ],
+    "field_sources": {
+      "building.address": "linden-4-alert",
+      "building.neighborhood_id": "linden-4-alert",
+      "building.location": "linden-4-alert",
+      "unit": "linden-4-alert",
+      "rent.gross": "linden-4-alert",
+      "rent.required_fees": "linden-4-alert",
+      "size.bedrooms": "linden-4-alert",
+      "size.area": "linden-4-alert",
+      "floor": "linden-4-alert",
+      "available_from": "linden-4-alert",
+      "features.furnished": "linden-4-alert"
+    }
+  }
+]

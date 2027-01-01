@@ -1,0 +1,33 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "lindenstadt-alerts",
+    "name": "Saved alert emails",
+    "city_ids": [
+      "lindenstadt"
+    ],
+    "kind": "user",
+    "homepage": null,
+    "access": {
+      "method": "email_alert",
+      "permission": "permitted",
+      "automated": false,
+      "basis": "The person saved alert messages they had signed up for and chose the files here.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": null
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": null
+    },
+    "attribution": null
+  }
+]

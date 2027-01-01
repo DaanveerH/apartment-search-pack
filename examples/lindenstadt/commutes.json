@@ -1,0 +1,106 @@
+[
+  {
+    "schema_version": "1.0",
+    "city_id": "lindenstadt",
+    "building_id": "lindenallee-4",
+    "destination_id": "office",
+    "computed_at": "2030-03-04T08:00:00+01:00",
+    "service_date": "2030-03-05",
+    "arrive_by": "09:00",
+    "provider": {
+      "id": "synthetic-timetable",
+      "name": "Synthetic timetable",
+      "data_as_of": "2030-03-01",
+      "attribution": null
+    },
+    "options": [
+      {
+        "id": "tram",
+        "door_to_door": {
+          "best": 17,
+          "typical": 19,
+          "worst": 29
+        },
+        "worst_basis": "frequency",
+        "evidence": "scheduled",
+        "depart_at": "08:36",
+        "arrive_at": "08:55",
+        "transfers": 0,
+        "walk_minutes": 5,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Home",
+            "to": "Lindenallee",
+            "minutes": {
+              "best": 3,
+              "typical": 3,
+              "worst": 4
+            },
+            "color": null,
+            "path": null
+          },
+          {
+            "mode": "tram",
+            "line": "5",
+            "from": "Lindenallee",
+            "to": "Markt",
+            "minutes": {
+              "best": 9,
+              "typical": 10,
+              "worst": 13
+            },
+            "color": "#C22F3D",
+            "path": null
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Markt",
+            "to": "Office",
+            "minutes": {
+              "best": 2,
+              "typical": 2,
+              "worst": 3
+            },
+            "color": null,
+            "path": null
+          }
+        ],
+        "disruptions": []
+      },
+      {
+        "id": "bike",
+        "door_to_door": {
+          "best": 14,
+          "typical": 16,
+          "worst": 20
+        },
+        "worst_basis": "assumed_buffer",
+        "evidence": "estimated",
+        "depart_at": null,
+        "arrive_at": null,
+        "transfers": 0,
+        "walk_minutes": 0,
+        "legs": [
+          {
+            "mode": "bike",
+            "line": null,
+            "from": "Home",
+            "to": "Office",
+            "minutes": {
+              "best": 14,
+              "typical": 16,
+              "worst": 20
+            },
+            "color": null,
+            "path": null
+          }
+        ],
+        "disruptions": []
+      }
+    ],
+    "note": null
+  }
+]

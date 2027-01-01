@@ -1,0 +1,14 @@
+{
+  "people": [{"label": "Ada"}, {"label": "Ben"}],
+  "budget": {"hard-max": "$3,300", "comfort-max": "2900", "fees": "yes", "qualify-max": 3800},
+  "timing": {"earliest": "2030-01-15", "latest": "2030-02-15", "lease-min": 12},
+  "home": {"bedrooms-min": 1, "bedrooms-max": 2},
+  "areas": {"prefer": ["old-quay"], "avoid": ["far-point"]},
+  "commute": [
+    {"label": "Clinic", "who": "Ada", "place": "0.03, -30.03", "arrive": "7:30 am", "days": "mon,tue,wed", "typical": "35 min", "worst": 50,
+     "modes": ["transit", "bikeshare", "ebike"], "mixed": true, "transfers": 1, "walk": 15, "strength": "must"},
+    {"label": "Studio", "who": "Ben", "place": "Clocktower", "typical": 25, "modes": "walk,bike", "strength": "prefer"}
+  ],
+  "wants": [{"feature": "outdoor", "firm": "must"}, {"feature": "laundry", "accept": ["in_unit"], "firm": "prefer"}, {"feature": "pets", "firm": "prefer"}],
+  "contact": {"drafts": true, "signature": "Ada", "follow-up": 3}
+}

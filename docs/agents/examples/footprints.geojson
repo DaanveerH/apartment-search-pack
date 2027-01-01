@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "building_id": "p",
+        "height_m": 18,
+        "height_basis": "floors_estimate",
+        "source": "Lumen Bay fictional block plan, May 1, 2030. Six floors at an assumed 3 m per floor."
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -22.40015,
+              0.1799
+            ],
+            [
+              -22.39985,
+              0.1799
+            ],
+            [
+              -22.39985,
+              0.1801
+            ],
+            [
+              -22.40015,
+              0.1801
+            ],
+            [
+              -22.40015,
+              0.1799
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

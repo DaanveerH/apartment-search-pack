@@ -1,0 +1,79 @@
+[
+  {
+    "schema_version": "1.0",
+    "building_id": "gull-tower",
+    "observation": {
+      "id": "gull-12c-0110",
+      "source_id": "gull-tower-api",
+      "source_key": "12C",
+      "method": "documented_api",
+      "observed_at": "2030-01-10T09:00:00-02:00",
+      "url": "https://gull-tower.example.com/12c",
+      "claims": {
+        "building.name": "Gull Tower",
+        "building.address": "1 Pier Street",
+        "building.neighborhood_id": "old-quay",
+        "building.location": {
+          "lat": 0.012,
+          "lng": -30.004
+        },
+        "unit": "12C",
+        "rent.gross": 3200,
+        "rent.net_effective": 2950,
+        "rent.concession": "One month free on a 13 month lease",
+        "rent.lease_months": 13,
+        "size.bedrooms": 1,
+        "size.bathrooms": 1,
+        "size.area": 640,
+        "available_from": "2030-02-01",
+        "features.outdoor": "private",
+        "feature_details.outdoor": "Juliet balcony",
+        "features.laundry": "in_unit",
+        "features.view": "yes",
+        "features.elevator": "yes",
+        "rent.fees_note": "$30 amenity fee per leaseholder. Electricity is metered."
+      },
+      "note": null
+    },
+    "status_hint": "active",
+    "contact": {
+      "name": "Gull Tower leasing",
+      "role": "Leasing office",
+      "email": "leasing@gull-tower.example.com",
+      "phone": null,
+      "url": "https://gull-tower.example.com/contact",
+      "observation_id": "gull-12c-0110"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "building_id": "gull-tower",
+    "observation": {
+      "id": "gull-3a-0110",
+      "source_id": "gull-tower-api",
+      "source_key": "3A",
+      "method": "documented_api",
+      "observed_at": "2030-01-10T09:00:00-02:00",
+      "url": "https://gull-tower.example.com/3a",
+      "claims": {
+        "building.name": "Gull Tower",
+        "building.address": "1 Pier Street",
+        "building.neighborhood_id": "old-quay",
+        "building.location": {
+          "lat": 0.012,
+          "lng": -30.004
+        },
+        "unit": "3A",
+        "rent.gross": 3950,
+        "size.bedrooms": 2,
+        "size.bathrooms": 2,
+        "size.area": 910,
+        "available_from": "now",
+        "features.laundry": "in_unit"
+      },
+      "note": null
+    },
+    "status_hint": "active",
+    "contact": null
+  }
+]

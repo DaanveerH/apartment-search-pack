@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2030-01-10T09:00:00-02:00",
+  "requested_level": "full",
+  "ready": {
+    "barebones": true,
+    "full": false
+  },
+  "checks": [
+    {
+      "id": "python",
+      "needed_for": "barebones",
+      "ok": true,
+      "message": "Python 3.12 is installed.",
+      "fix": null
+    },
+    {
+      "id": "workspace",
+      "needed_for": "barebones",
+      "ok": true,
+      "message": "The private workspace folder is ready.",
+      "fix": null
+    },
+    {
+      "id": "gull-tower-key",
+      "needed_for": "full",
+      "ok": false,
+      "message": "GULL_TOWER_API_KEY is not set.",
+      "fix": "Request a key from the source, then add it to workspace/.env yourself."
+    },
+    {
+      "id": "timetable",
+      "needed_for": "full",
+      "ok": null,
+      "message": "The timetable was not checked for its end date.",
+      "fix": "Open the city pack and confirm the dates."
+    }
+  ]
+}

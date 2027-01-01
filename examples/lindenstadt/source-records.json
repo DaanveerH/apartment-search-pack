@@ -1,0 +1,33 @@
+[
+  {
+    "schema_version": "1.0",
+    "building_id": null,
+    "observation": {
+      "id": "linden-4-alert",
+      "source_id": "lindenstadt-alerts",
+      "source_key": "alert-1",
+      "method": "email_alert",
+      "observed_at": "2030-03-04T08:00:00+01:00",
+      "url": null,
+      "claims": {
+        "building.address": "Lindenallee 4",
+        "building.neighborhood_id": "nordviertel",
+        "building.location": {
+          "lat": 1.02,
+          "lng": -25.0
+        },
+        "unit": "2. OG links",
+        "rent.gross": 980,
+        "rent.required_fees": 210,
+        "size.bedrooms": 1,
+        "size.area": 52,
+        "floor": 2,
+        "available_from": "2030-05-01",
+        "features.furnished": "no"
+      },
+      "note": null
+    },
+    "status_hint": null,
+    "contact": null
+  }
+]

@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "city_id": "harbor-city",
+  "generated_at": "2030-01-10T09:00:00-02:00",
+  "theme": "day",
+  "camera": {
+    "center": {
+      "lat": 0.016,
+      "lng": -30.004
+    },
+    "zoom": 14.2,
+    "pitch": 60,
+    "bearing": 20
+  },
+  "buildings": [
+    {
+      "building_id": "gull-tower",
+      "name": "Gull Tower",
+      "label": "2 from $3,010",
+      "location": {
+        "lat": 0.012,
+        "lng": -30.004
+      },
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -30.0042,
+              0.0118
+            ],
+            [
+              -30.0038,
+              0.0118
+            ],
+            [
+              -30.0038,
+              0.0122
+            ],
+            [
+              -30.0042,
+              0.0122
+            ],
+            [
+              -30.0042,
+              0.0118
+            ]
+          ]
+        ]
+      },
+      "height_m": 62,
+      "height_basis": "surveyed",
+      "emphasis": "focus",
+      "confirmed": true,
+      "homes": [
+        {
+          "listing_id": "gull-tower-12c",
+          "floor": 12,
+          "floor_estimated": true
+        },
+        {
+          "listing_id": "gull-tower-3a",
+          "floor": 3,
+          "floor_estimated": true
+        }
+      ],
+      "badge": null
+    },
+    {
+      "building_id": "quay-house",
+      "name": "Quay House",
+      "label": "$2,700",
+      "location": {
+        "lat": 0.016,
+        "lng": -29.998
+      },
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -29.9982,
+              0.0158
+            ],
+            [
+              -29.9978,
+              0.0158
+            ],
+            [
+              -29.9978,
+              0.0162
+            ],
+            [
+              -29.9982,
+              0.0162
+            ],
+            [
+              -29.9982,
+              0.0158
+            ]
+          ]
+        ]
+      },
+      "height_m": 18.6,
+      "height_basis": "floors_estimate",
+      "emphasis": "interested",
+      "confirmed": false,
+      "homes": [
+        {
+          "listing_id": "quay-house-5",
+          "floor": null,
+          "floor_estimated": false
+        }
+      ],
+      "badge": null
+    },
+    {
+      "building_id": "lantern-works",
+      "name": "Lantern Works",
+      "label": "$2,850",
+      "location": {
+        "lat": 0.024,
+        "lng": -29.99
+      },
+      "footprint": null,
+      "height_m": null,
+      "height_basis": "unknown",
+      "emphasis": "candidate",
+      "confirmed": true,
+      "homes": [
+        {
+          "listing_id": "lantern-works-2",
+          "floor": null,
+          "floor_estimated": false
+        }
+      ],
+      "badge": null
+    }
+  ],
+  "surroundings": {
+    "style": "scaled",
+    "opacity": 0.35,
+    "height_scale": 0.4,
+    "scale_note": "Other buildings are drawn at 40% of their height."
+  },
+  "routes": [
+    {
+      "id": "gull-tower-clinic",
+      "building_id": "gull-tower",
+      "destination_id": "clinic",
+      "parts": [
+        {
+          "mode": "walk",
+          "line": null,
+          "color": null,
+          "path": [
+            [
+              -30.004,
+              0.012
+            ],
+            [
+              -30.006,
+              0.014
+            ]
+          ]
+        },
+        {
+          "mode": "subway",
+          "line": "2",
+          "color": "#0E8A5F",
+          "path": [
+            [
+              -30.006,
+              0.014
+            ],
+            [
+              -30.028,
+              0.029
+            ]
+          ]
+        },
+        {
+          "mode": "walk",
+          "line": null,
+          "color": null,
+          "path": [
+            [
+              -30.028,
+              0.029
+            ],
+            [
+              -30.03,
+              0.03
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "clinic",
+      "name": "Clinic",
+      "kind": "destination",
+      "location": {
+        "lat": 0.03,
+        "lng": -30.03
+      }
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "kind": "destination",
+      "location": {
+        "lat": 0.02,
+        "lng": -30.0
+      }
+    }
+  ],
+  "attributions": [
+    "Synthetic data"
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "interview.schema.json",
+  "title": "Preference interview",
+  "description": "The question script. One script drives the web form, the command line and an assistant-led conversation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "sections"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "repeat_for",
+          "questions"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repeat_for": {
+            "enum": [
+              "people",
+              "destinations",
+              "wants",
+              null
+            ],
+            "description": "Ask the section once per item in this preferences list."
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "prompt",
+                "help",
+                "answer",
+                "choices",
+                "writes",
+                "required",
+                "if_skipped"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "prompt": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "help": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "answer": {
+                  "enum": [
+                    "text",
+                    "money",
+                    "integer",
+                    "date",
+                    "clock",
+                    "boolean",
+                    "choice",
+                    "multi_choice",
+                    "place"
+                  ]
+                },
+                "choices": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "label"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    }
+                  }
+                },
+                "writes": {
+                  "type": "string",
+                  "pattern": "^[a-z_]+(\\.[a-z_]+)*$",
+                  "description": "Preferences path, relative to the repeated item when the section repeats."
+                },
+                "required": {
+                  "type": "boolean"
+                },
+                "if_skipped": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1,
+                  "description": "Assumption recorded when the question is skipped."
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

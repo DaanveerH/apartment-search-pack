@@ -1,0 +1,86 @@
+.cv { position: relative; width: 100%; height: 100%; min-height: 320px; overflow: hidden; background: var(--cv-land); color: var(--cv-ink); font: 500 14px/1.45 system-ui, sans-serif; }
+.cv-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: var(--cv-ink); font: 500 14px/1.45 system-ui, sans-serif; }
+.cv [hidden], .cv-layer [hidden] { display: none !important; }
+.cv-stage, .cv-canvas, .cv-plan { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cv-canvas { touch-action: none; cursor: grab; }
+.cv-canvas.cv-over { cursor: pointer; }
+.cv-canvas:focus-visible { outline: 3px solid var(--cv-ink); outline-offset: -4px; }
+
+.cv-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cv-labels > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.cv-focus { --tier: var(--cv-focus); --on: #18211F; }
+.cv-interested { --tier: var(--cv-interested); --on: #FFFFFF; }
+[data-theme="dusk"] .cv-interested { --on: #0F1A1C; }
+.cv-candidate, .cv-muted { --tier: #7D8A8C; --on: var(--cv-ink); }
+.cv-sign {
+  display: flex; align-items: center; gap: 5px; height: 26px; margin: 0; padding: 0 9px; pointer-events: auto; cursor: pointer; white-space: nowrap;
+  border: 1px solid transparent; border-radius: 9px; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  background: var(--tier); color: var(--on); box-shadow: 0 1px 2px rgb(0 0 0 / .18);
+}
+.cv-sign svg { flex: none; }
+.cv-stem { width: 1px; background: var(--cv-ink); opacity: .55; }
+.cv-pin { opacity: 1; }
+.cv-pin::after { content: ""; position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px; box-sizing: border-box; border-radius: 50%; background: var(--tier); border: 1.5px solid var(--cv-panel); }
+.cv-sign.cv-candidate, .cv-sign.cv-muted { background: var(--cv-panel); border-color: #7D8A8C; }
+.cv-sign.cv-hollow { background: var(--cv-panel); color: var(--cv-ink); border: 1.5px dashed var(--tier); }
+.cv-sign:hover, .cv-sign.cv-hot { outline: 1.5px solid var(--cv-ink); }
+.cv-sign.cv-selected { outline: 2px solid var(--cv-ink); outline-offset: 1px; }
+.cv-sign:focus-visible { outline: 3px solid var(--cv-ink); outline-offset: 2px; }
+.cv-badge { min-width: 17px; height: 17px; margin-left: -3px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #A83722; color: #fff; font-size: 11px; line-height: 17px; text-align: center; }
+.cv-badge::before { content: attr(data-text); }
+/* A sign with no room becomes a dot; the 24 px target stays easy to hit. */
+.cv-sign.cv-dot { width: 24px; height: 24px; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 12px; }
+.cv-sign.cv-dot > * { display: none; }
+.cv-sign.cv-dot::before { content: ""; box-sizing: border-box; width: 9px; height: 9px; margin: auto; border-radius: 50%; background: var(--tier); border: 1.5px solid var(--cv-panel); }
+.cv-sign.cv-dot.cv-hollow::before { background: var(--cv-panel); border-color: var(--tier); }
+
+.cv-mark { display: flex; align-items: center; gap: 4px; height: 20px; color: var(--cv-ink); white-space: nowrap; font-size: 12px; font-weight: 600; text-shadow: 0 0 3px var(--cv-land), 0 0 3px var(--cv-land), 0 0 5px var(--cv-land), 0 0 5px var(--cv-land); }
+.cv-mark svg { flex: none; }
+.cv-mark-destination { z-index: 3; height: 24px; padding: 0 9px 0 7px; border-radius: 12px; background: var(--cv-ink); color: var(--cv-panel); text-shadow: none; }
+.cv-mark-line { height: 20px; padding: 0 7px; border-radius: 10px; background: var(--cv-panel); border: 1.5px solid var(--cv-ink); box-sizing: border-box; text-shadow: none; }
+.cv-mark-neighborhood { font-size: 15px; color: var(--cv-muted); }
+
+.cv-bar { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.cv-btn { pointer-events: auto; min-width: 32px; min-height: 32px; padding: 0 10px; border: 1px solid var(--cv-muted); border-radius: 8px; background: var(--cv-panel); color: var(--cv-ink); font: 600 13px/1 system-ui, sans-serif; cursor: pointer; }
+.cv-btn[aria-pressed="true"] { background: var(--cv-ink); color: var(--cv-panel); }
+.cv-btn:focus-visible { outline: 3px solid var(--cv-ink); outline-offset: 2px; }
+.cv-info { position: absolute; left: 10px; bottom: 28px; max-width: min(380px, calc(100% - 20px)); box-sizing: border-box; padding: 8px 11px; border-radius: 9px; background: var(--cv-panel); border: 1px solid var(--cv-line); font-size: 13px; pointer-events: none; }
+.cv-note { margin: 0; }
+.cv-key { display: flex; flex-wrap: wrap; gap: 3px 12px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--cv-muted); }
+.cv-key li::before { content: ""; display: inline-block; width: 9px; margin-right: 5px; height: 12px; vertical-align: -1px; background: var(--tier); }
+.cv-key .cv-candidate::before { height: 12px; background: var(--cv-candidate); }
+.cv-key .cv-muted::before { height: 5px; background: var(--cv-shade); outline: 1px solid var(--cv-edge); }
+.cv-credit { position: absolute; right: 6px; bottom: 4px; left: 6px; margin: 0; text-align: right; font-size: 11px; color: var(--cv-muted); pointer-events: none; }
+
+.cv-plan { overflow: visible; padding: 52px 10px 110px; box-sizing: border-box; background: var(--cv-land); }
+.cv-g-water { fill: var(--cv-water); } .cv-g-park { fill: var(--cv-park); } .cv-g-pier { fill: var(--cv-pier); } .cv-g-road { fill: var(--cv-road); }
+.cv-g-line { fill: none; stroke: var(--cv-road); stroke-linecap: square; }
+.cv-around { fill: var(--cv-shade); opacity: .45; }
+.cv-lot { cursor: pointer; outline: none; }
+.cv-lot > * { fill: var(--tier); stroke: var(--cv-ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.cv-lot.cv-muted > * { fill: var(--cv-shade); stroke: var(--cv-muted); }
+.cv-lot.cv-hollow > * { fill-opacity: .25; stroke-dasharray: 6 4; }
+.cv-lot.cv-hot > *, .cv-lot[aria-pressed="true"] > * { stroke-width: 3px; }
+.cv-lot:focus-visible > * { stroke-width: 5px; }
+.cv-route { fill: none; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.cv-route:not([stroke]) { stroke: var(--cv-route); }
+.cv-spot { fill: var(--cv-ink); }
+.cv-place, .cv-lot-name { font-weight: 600; fill: var(--cv-muted); pointer-events: none; paint-order: stroke; stroke: var(--cv-land); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.cv-lot-name { fill: var(--cv-ink); }
+
+.cv-list { font: 400 14px/1.45 system-ui, sans-serif; color: #18211F; }
+.cv-list h2 { margin: 0 0 8px; font-size: 16px; }
+.cv-list ul { margin: 0; padding: 0; list-style: none; }
+.cv-item { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; align-items: center; border-left: 5px solid var(--tier); border-bottom: 1px solid #D3D9D4; background: #FBFCFA; }
+.cv-item.cv-focus { --tier: #F2A900; } .cv-item.cv-interested { --tier: #0E7C7B; } .cv-item.cv-muted { --tier: #D3D9D4; }
+.cv-row { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; width: 100%; padding: 9px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cv-row em { font-style: normal; color: #4F5B58; } .cv-height { grid-column: 1 / -1; color: #4F5B58; font-size: 13px; }
+.cv-label { font-weight: 600; } .cv-row em { grid-column: 1 / -1; font-size: 13px; }
+.cv-row[aria-pressed="true"] strong { text-decoration: underline; text-underline-offset: 3px; }
+.cv-star { min-height: 32px; margin-right: 8px; padding: 0 10px; border: 1px solid #4F5B58; border-radius: 8px; background: #FBFCFA; color: #18211F; font: 600 13px/1 system-ui, sans-serif; cursor: pointer; }
+.cv-star[aria-pressed="true"]::before { content: "\2713\00A0" / ""; }
+.cv-star[aria-pressed="true"] { background: #0E7C7B; border-color: #0E7C7B; color: #fff; }
+.cv-row:focus-visible, .cv-star:focus-visible { outline: 3px solid #18211F; outline-offset: -3px; }
+.cv-more { grid-column: 1 / -1; padding: 0 10px 9px !important; font-size: 13px; }
+.cv-hidden { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+@media (forced-colors: active) { .cv-sign, .cv-btn, .cv-info, .cv-item { border: 1px solid; } .cv-btn[aria-pressed="true"], .cv-star[aria-pressed="true"] { outline: 2px solid; } }

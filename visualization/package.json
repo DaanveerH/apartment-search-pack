@@ -1,0 +1,11 @@
+{
+  "name": "apartment-search-visualization",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "demo:data": "node demo/make-city.mjs"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "setup-report.schema.json",
+  "title": "Setup report",
+  "description": "What the starter found on this computer and what each setup level still needs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checked_at",
+    "requested_level",
+    "ready",
+    "checks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "checked_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "requested_level": {
+      "enum": [
+        "barebones",
+        "full"
+      ]
+    },
+    "ready": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "barebones",
+        "full"
+      ],
+      "properties": {
+        "barebones": {
+          "type": "boolean"
+        },
+        "full": {
+          "type": "boolean"
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "needed_for",
+          "ok",
+          "message",
+          "fix"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "needed_for": {
+            "enum": [
+              "barebones",
+              "full"
+            ]
+          },
+          "ok": {
+            "$ref": "common.schema.json#/$defs/tri"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fix": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "map-scene.schema.json",
+  "title": "Map scene",
+  "description": "Everything the 3D map draws. The map knows nothing about listings, scores or preferences beyond this.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "city_id",
+    "generated_at",
+    "theme",
+    "camera",
+    "buildings",
+    "surroundings",
+    "routes",
+    "places",
+    "attributions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "city_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "generated_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "theme": {
+      "enum": [
+        "day",
+        "dusk"
+      ]
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "center",
+        "zoom",
+        "pitch",
+        "bearing"
+      ],
+      "properties": {
+        "center": {
+          "$ref": "common.schema.json#/$defs/point"
+        },
+        "zoom": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "pitch": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 85
+        },
+        "bearing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        }
+      }
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "building_id",
+          "name",
+          "label",
+          "location",
+          "footprint",
+          "height_m",
+          "height_basis",
+          "emphasis",
+          "confirmed",
+          "homes",
+          "badge"
+        ],
+        "properties": {
+          "building_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "description": "Short text on the marker, such as a price."
+          },
+          "location": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "footprint": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/polygon"
+              },
+              {
+                "$ref": "common.schema.json#/$defs/multipolygon"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null draws a pin, never an invented shape."
+          },
+          "height_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "height_basis": {
+            "enum": [
+              "surveyed",
+              "floors_estimate",
+              "unknown"
+            ]
+          },
+          "emphasis": {
+            "enum": [
+              "focus",
+              "interested",
+              "candidate",
+              "muted"
+            ]
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "False draws an outline instead of a solid model."
+          },
+          "homes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "listing_id",
+                "floor",
+                "floor_estimated"
+              ],
+              "properties": {
+                "listing_id": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "floor": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "floor_estimated": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "badge": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "surroundings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "style",
+        "opacity",
+        "height_scale",
+        "scale_note"
+      ],
+      "properties": {
+        "style": {
+          "enum": [
+            "full",
+            "muted",
+            "scaled",
+            "hidden"
+          ]
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "height_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "scale_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "description": "How every building not in 'buildings', and every 'muted' one, is drawn. Emphasized buildings always keep true height."
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "building_id",
+          "destination_id",
+          "parts"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "building_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "destination_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mode",
+                "line",
+                "color",
+                "path"
+              ],
+              "properties": {
+                "mode": {
+                  "$ref": "common.schema.json#/$defs/mode"
+                },
+                "line": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                },
+                "color": {
+                  "anyOf": [
+                    {
+                      "$ref": "common.schema.json#/$defs/color"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "common.schema.json#/$defs/coordinate"
+                  },
+                  "minItems": 2
+                }
+              }
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "location"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "destination",
+              "landmark",
+              "neighborhood",
+              "stop"
+            ]
+          },
+          "location": {
+            "$ref": "common.schema.json#/$defs/point"
+          }
+        }
+      }
+    },
+    "attributions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    }
+  }
+}

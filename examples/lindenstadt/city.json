@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "id": "lindenstadt",
+  "name": "Lindenstadt",
+  "synthetic": true,
+  "country": "DE",
+  "timezone": "Europe/Berlin",
+  "locale": "de-DE",
+  "currency": "EUR",
+  "area_unit": "sqm",
+  "center": {
+    "lat": 1.0,
+    "lng": -25.0
+  },
+  "bounds": {
+    "south": 0.95,
+    "west": -25.06,
+    "north": 1.05,
+    "east": -24.94
+  },
+  "neighborhoods": [
+    {
+      "id": "nordviertel",
+      "name": "Nordviertel",
+      "location": {
+        "lat": 1.02,
+        "lng": -25.0
+      }
+    }
+  ],
+  "landmarks": [],
+  "travel_modes": [
+    "walk",
+    "bike",
+    "tram",
+    "rail"
+  ],
+  "disruptions": [],
+  "datasets": [],
+  "rental_notes": [
+    "Synthetic: listings may quote rent without heating. Record required monthly charges as required fees."
+  ]
+}

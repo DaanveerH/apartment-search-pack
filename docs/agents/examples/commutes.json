@@ -1,0 +1,322 @@
+[
+  {
+    "schema_version": "1.0",
+    "city_id": "lumen-bay",
+    "building_id": "p",
+    "destination_id": "stop-a",
+    "computed_at": "2030-05-01T10:30:00Z",
+    "service_date": "2030-05-07",
+    "arrive_by": "09:00",
+    "provider": {
+      "id": "practice-trips",
+      "name": "Lumen Bay fictional trips",
+      "data_as_of": "2030-05-01",
+      "attribution": "Lumen Bay synthetic exercise"
+    },
+    "options": [
+      {
+        "id": "bus-a",
+        "door_to_door": {
+          "best": null,
+          "typical": 31,
+          "worst": 43
+        },
+        "worst_basis": "missed_connection",
+        "evidence": "scheduled",
+        "depart_at": "08:25",
+        "arrive_at": "08:56",
+        "transfers": 0,
+        "walk_minutes": 11,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 6,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Pavilion",
+            "to": "Quay North"
+          },
+          {
+            "mode": "bus",
+            "line": "A1",
+            "minutes": {
+              "best": null,
+              "typical": 16,
+              "worst": null
+            },
+            "color": "#155E75",
+            "path": [
+              [
+                -22.396,
+                0.181
+              ],
+              [
+                -22.387,
+                0.188
+              ],
+              [
+                -22.386,
+                0.191
+              ],
+              [
+                -22.379,
+                0.194
+              ]
+            ],
+            "from": "Quay North",
+            "to": "Arcade"
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 5,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Arcade",
+            "to": "Public stop A"
+          }
+        ],
+        "disruptions": []
+      },
+      {
+        "id": "share-a",
+        "door_to_door": {
+          "best": null,
+          "typical": 25,
+          "worst": null
+        },
+        "worst_basis": "unknown",
+        "evidence": "estimated",
+        "depart_at": "08:30",
+        "arrive_at": "08:55",
+        "transfers": 0,
+        "walk_minutes": 8,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 4,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Pavilion",
+            "to": "Dock West"
+          },
+          {
+            "mode": "bikeshare",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 15,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Dock West",
+            "to": "Dock East"
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 4,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Dock East",
+            "to": "Public stop A"
+          }
+        ],
+        "disruptions": []
+      },
+      {
+        "id": "walk-a",
+        "door_to_door": {
+          "best": null,
+          "typical": 49,
+          "worst": null
+        },
+        "worst_basis": "unknown",
+        "evidence": "estimated",
+        "depart_at": "08:10",
+        "arrive_at": "08:59",
+        "transfers": 0,
+        "walk_minutes": 49,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 49,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Pavilion",
+            "to": "Public stop A"
+          }
+        ],
+        "disruptions": []
+      }
+    ],
+    "note": "The fictional bus leaves Quay North at 08:35 after a four-minute wait. Missing it adds 12 minutes. Bike share adds one minute each to unlock and return. No dock availability evidence."
+  },
+  {
+    "schema_version": "1.0",
+    "city_id": "lumen-bay",
+    "building_id": "p",
+    "destination_id": "stop-b",
+    "computed_at": "2030-05-01T10:30:00Z",
+    "service_date": "2030-05-07",
+    "arrive_by": "08:45",
+    "provider": {
+      "id": "practice-trips",
+      "name": "Lumen Bay fictional trips",
+      "data_as_of": "2030-05-01",
+      "attribution": "Lumen Bay synthetic exercise"
+    },
+    "options": [
+      {
+        "id": "ferry-b",
+        "door_to_door": {
+          "best": null,
+          "typical": 34,
+          "worst": 54
+        },
+        "worst_basis": "missed_connection",
+        "evidence": "scheduled",
+        "depart_at": "08:05",
+        "arrive_at": "08:39",
+        "transfers": 0,
+        "walk_minutes": 14,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 8,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Pavilion",
+            "to": "Quay Pier"
+          },
+          {
+            "mode": "ferry",
+            "line": "B2",
+            "minutes": {
+              "best": null,
+              "typical": 13,
+              "worst": null
+            },
+            "color": "#7C3AED",
+            "path": [
+              [
+                -22.396,
+                0.176
+              ],
+              [
+                -22.384,
+                0.163
+              ],
+              [
+                -22.372,
+                0.16
+              ]
+            ],
+            "from": "Quay Pier",
+            "to": "Beacon Pier"
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 6,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Beacon Pier",
+            "to": "Public stop B"
+          }
+        ],
+        "disruptions": []
+      },
+      {
+        "id": "bus-b",
+        "door_to_door": {
+          "best": null,
+          "typical": 44,
+          "worst": null
+        },
+        "worst_basis": "unknown",
+        "evidence": "scheduled",
+        "depart_at": "07:58",
+        "arrive_at": "08:42",
+        "transfers": 0,
+        "walk_minutes": 12,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 7,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Pavilion",
+            "to": "Quay South"
+          },
+          {
+            "mode": "bus",
+            "line": "B3",
+            "minutes": {
+              "best": null,
+              "typical": 27,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Quay South",
+            "to": "Beacon Road"
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "minutes": {
+              "best": null,
+              "typical": 5,
+              "worst": null
+            },
+            "color": null,
+            "path": null,
+            "from": "Beacon Road",
+            "to": "Public stop B"
+          }
+        ],
+        "disruptions": []
+      }
+    ],
+    "note": "The fictional ferry leaves Quay Pier at 08:20 after a seven-minute wait. Missing it adds 20 minutes. The alternate bus includes five minutes of waiting."
+  }
+]

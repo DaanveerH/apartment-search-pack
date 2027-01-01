@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "listing.schema.json",
+  "title": "Listing",
+  "description": "One home, merged from every source that mentioned it. Null always means nobody said.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "city_id",
+    "building",
+    "unit",
+    "status",
+    "rent",
+    "size",
+    "floor",
+    "available_from",
+    "features",
+    "contact",
+    "links",
+    "flags",
+    "conflicts",
+    "first_seen_at",
+    "last_checked_at",
+    "missed_checks",
+    "price_history",
+    "observations",
+    "field_sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "city_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "address",
+        "neighborhood_id",
+        "location"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        },
+        "neighborhood_id": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "unit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "active",
+        "unconfirmed",
+        "in_contract",
+        "rented",
+        "gone"
+      ]
+    },
+    "rent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "period",
+        "gross",
+        "net_effective",
+        "required_fees",
+        "concession",
+        "lease_months"
+      ],
+      "properties": {
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "period": {
+          "const": "month"
+        },
+        "gross": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Listed rent, before concessions."
+        },
+        "net_effective": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Rent averaged over the lease after concessions."
+        },
+        "required_fees": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Mandatory fixed monthly charges on top of rent, for the whole household. When a source quotes a fee per leaseholder, the household total is a derived observation."
+        },
+        "concession": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "lease_months": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "lease_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The source's words when it does not name one lease length. Optional."
+        },
+        "fees_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "What the fees are, including one-time and metered ones that required_fees leaves out. Optional."
+        }
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bedrooms",
+        "bathrooms",
+        "area",
+        "area_unit"
+      ],
+      "properties": {
+        "bedrooms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "0 is a studio."
+        },
+        "bathrooms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "area": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "area_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The source's words when it does not name one floor area. Optional."
+        },
+        "area_unit": {
+          "enum": [
+            "sqft",
+            "sqm"
+          ]
+        }
+      }
+    },
+    "floor": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "available_from": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/availability"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outdoor",
+        "laundry",
+        "view",
+        "elevator",
+        "step_free",
+        "pets",
+        "furnished",
+        "cooling",
+        "dishwasher",
+        "parking"
+      ],
+      "properties": {
+        "outdoor": {
+          "enum": [
+            "private",
+            "shared",
+            "none",
+            null
+          ]
+        },
+        "laundry": {
+          "enum": [
+            "in_unit",
+            "building",
+            "none",
+            null
+          ]
+        },
+        "view": {
+          "enum": [
+            "yes",
+            "no",
+            null
+          ]
+        },
+        "elevator": {
+          "enum": [
+            "yes",
+            "no",
+            null
+          ]
+        },
+        "step_free": {
+          "enum": [
+            "yes",
+            "no",
+            null
+          ]
+        },
+        "pets": {
+          "enum": [
+            "allowed",
+            "limited",
+            "not_allowed",
+            null
+          ]
+        },
+        "furnished": {
+          "enum": [
+            "yes",
+            "partly",
+            "no",
+            null
+          ]
+        },
+        "cooling": {
+          "enum": [
+            "central",
+            "unit",
+            "none",
+            null
+          ]
+        },
+        "dishwasher": {
+          "enum": [
+            "yes",
+            "no",
+            null
+          ]
+        },
+        "parking": {
+          "enum": [
+            "included",
+            "available",
+            "none",
+            null
+          ]
+        }
+      }
+    },
+    "contact": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/contact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "level",
+          "text"
+        ],
+        "properties": {
+          "level": {
+            "enum": [
+              "info",
+              "warn"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "observation_ids",
+          "note"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observation_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "minItems": 2,
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Sources that currently disagree. Keep both claims until a person or a better source settles it."
+    },
+    "first_seen_at": {
+      "$ref": "common.schema.json#/$defs/timestamp",
+      "description": "When this system first saw it, not when it came to market."
+    },
+    "last_checked_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "missed_checks": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Consecutive complete reads that no longer listed it."
+    },
+    "price_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at",
+          "gross",
+          "net_effective",
+          "observation_id"
+        ],
+        "properties": {
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "gross": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "net_effective": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "observation_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        }
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/observation"
+      },
+      "minItems": 1
+    },
+    "field_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "description": "Field path to the observation whose claim is shown, for example {\"rent.gross\": \"obs-1\"}."
+    },
+    "feature_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "outdoor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "laundry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "view": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "elevator": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "step_free": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "pets": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "furnished": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "cooling": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "dishwasher": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "parking": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "description": "The source's own words, such as 'Juliet balcony', where features holds only 'private'. Optional."
+    }
+  }
+}

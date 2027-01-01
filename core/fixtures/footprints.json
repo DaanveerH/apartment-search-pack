@@ -1,0 +1,4 @@
+{"type": "FeatureCollection", "features": [
+  {"type": "Feature", "properties": {"building_id": "1-pier-st", "height_m": 62, "height_basis": "surveyed", "source": "Invented"},
+   "geometry": {"type": "Polygon", "coordinates": [[[-30.0042, 0.0118], [-30.0038, 0.0118], [-30.0038, 0.0122], [-30.0042, 0.0122], [-30.0042, 0.0118]]]}}
+]}

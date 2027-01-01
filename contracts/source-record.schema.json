@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source-record.schema.json",
+  "title": "Source record",
+  "description": "What an adapter returns for one unit on one read. The pipeline turns records into listings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "building_id",
+    "observation",
+    "status_hint",
+    "contact"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "building_id": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Set when the source maps to a known building; otherwise the pipeline matches by address."
+    },
+    "observation": {
+      "$ref": "common.schema.json#/$defs/observation"
+    },
+    "status_hint": {
+      "enum": [
+        "active",
+        "in_contract",
+        "rented",
+        null
+      ],
+      "description": "Only when the source states it."
+    },
+    "contact": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/contact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

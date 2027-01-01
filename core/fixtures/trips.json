@@ -1,0 +1,11 @@
+[
+  {"building_id": "1-pier-st", "destination_id": "clinic", "looked_up_on": "2030-01-10", "evidence": "scheduled", "depart_at": "06:58", "arrive_at": "07:24",
+   "legs": [
+     {"mode": "bikeshare", "from": "Pier dock", "to": "South Pier dock", "minutes": [4, 5, 7], "path": [[-30.004, 0.012], [-30.008, 0.013]]},
+     {"mode": "ferry", "line": "Harbor Line", "from": "South Pier", "to": "North Pier", "minutes": [10, 11, 14], "path": [[-30.008, 0.013], [-30.025, 0.028]]},
+     {"mode": "walk", "from": "North Pier", "to": "Clinic", "minutes": [3, 3, 4]}],
+   "waits": [3, 5, 8], "slow_day": {"basis": "missed_connection", "extra": 15}},
+  {"building_id": "1-pier-st", "destination_id": "studio", "looked_up_on": "2030-01-10", "legs": [{"mode": "walk", "minutes": 14}]},
+  {"building_id": "40-ropewalk", "destination_id": "clinic", "looked_up_on": "2030-01-10",
+   "legs": [{"mode": "walk", "to": "Ropewalk station", "minutes": 4}, {"mode": "subway", "line": "2", "from": "Ropewalk station", "minutes": 21}]}
+]

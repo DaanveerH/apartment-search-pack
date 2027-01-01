@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "id": "short-interview",
+  "sections": [
+    {
+      "id": "budget",
+      "title": "Budget",
+      "repeat_for": null,
+      "questions": [
+        {
+          "id": "hard-max",
+          "prompt": "What is the most you would pay each month?",
+          "help": null,
+          "answer": "money",
+          "choices": [],
+          "writes": "budget.hard_max",
+          "required": true,
+          "if_skipped": null
+        },
+        {
+          "id": "comfort-max",
+          "prompt": "What would feel comfortable?",
+          "help": null,
+          "answer": "money",
+          "choices": [],
+          "writes": "budget.comfort_max",
+          "required": false,
+          "if_skipped": null
+        },
+        {
+          "id": "fees",
+          "prompt": "Should that include required monthly fees?",
+          "help": null,
+          "answer": "boolean",
+          "choices": [],
+          "writes": "budget.include_required_fees",
+          "required": false,
+          "if_skipped": "Required fees are included."
+        }
+      ]
+    },
+    {
+      "id": "timing",
+      "title": "Move-in",
+      "repeat_for": null,
+      "questions": [
+        {
+          "id": "earliest",
+          "prompt": "What is the earliest you could move?",
+          "help": null,
+          "answer": "date",
+          "choices": [],
+          "writes": "move_in.earliest",
+          "required": false,
+          "if_skipped": null
+        },
+        {
+          "id": "latest",
+          "prompt": "What is the latest?",
+          "help": null,
+          "answer": "date",
+          "choices": [],
+          "writes": "move_in.latest",
+          "required": false,
+          "if_skipped": null
+        }
+      ]
+    },
+    {
+      "id": "commute",
+      "title": "Places you travel to",
+      "repeat_for": "destinations",
+      "questions": [
+        {
+          "id": "place",
+          "prompt": "Where do you need to get to?",
+          "help": null,
+          "answer": "place",
+          "choices": [],
+          "writes": "location",
+          "required": true,
+          "if_skipped": null
+        },
+        {
+          "id": "arrive",
+          "prompt": "What time do you need to arrive?",
+          "help": null,
+          "answer": "clock",
+          "choices": [],
+          "writes": "arrive_by",
+          "required": false,
+          "if_skipped": "Trips are timed for the morning."
+        },
+        {
+          "id": "typical",
+          "prompt": "How long may a normal trip take, door to door?",
+          "help": null,
+          "answer": "integer",
+          "choices": [],
+          "writes": "max_typical_minutes",
+          "required": false,
+          "if_skipped": null
+        },
+        {
+          "id": "worst",
+          "prompt": "How long is too long on a bad day?",
+          "help": "Think of a missed connection or a slow train.",
+          "answer": "integer",
+          "choices": [],
+          "writes": "max_worst_case_minutes",
+          "required": false,
+          "if_skipped": null
+        },
+        {
+          "id": "modes",
+          "prompt": "How are you willing to travel?",
+          "help": null,
+          "answer": "multi_choice",
+          "choices": [
+            {
+              "value": "walk",
+              "label": "Walk"
+            },
+            {
+              "value": "bike",
+              "label": "My own bike"
+            },
+            {
+              "value": "bikeshare",
+              "label": "Bike share"
+            },
+            {
+              "value": "subway",
+              "label": "Subway"
+            },
+            {
+              "value": "bus",
+              "label": "Bus"
+            },
+            {
+              "value": "ferry",
+              "label": "Ferry"
+            }
+          ],
+          "writes": "allowed_modes",
+          "required": true,
+          "if_skipped": null
+        },
+        {
+          "id": "mixed",
+          "prompt": "Is it fine to combine two of those in one trip?",
+          "help": "For example, bike share and then a ferry.",
+          "answer": "boolean",
+          "choices": [],
+          "writes": "allow_mixed",
+          "required": false,
+          "if_skipped": "Combined trips are left out."
+        },
+        {
+          "id": "strength",
+          "prompt": "How firm is this?",
+          "help": null,
+          "answer": "choice",
+          "choices": [
+            {
+              "value": "must",
+              "label": "I would turn a home down over it"
+            },
+            {
+              "value": "prefer",
+              "label": "It matters, but I would trade it"
+            }
+          ],
+          "writes": "strength",
+          "required": true,
+          "if_skipped": null
+        }
+      ]
+    },
+    {
+      "id": "wants",
+      "title": "What the home needs",
+      "repeat_for": "wants",
+      "questions": [
+        {
+          "id": "feature",
+          "prompt": "What matters to you?",
+          "help": null,
+          "answer": "choice",
+          "choices": [
+            {
+              "value": "outdoor",
+              "label": "Outdoor space"
+            },
+            {
+              "value": "laundry",
+              "label": "Laundry"
+            },
+            {
+              "value": "view",
+              "label": "A view"
+            },
+            {
+              "value": "pets",
+              "label": "Pets"
+            }
+          ],
+          "writes": "feature",
+          "required": true,
+          "if_skipped": null
+        },
+        {
+          "id": "firm",
+          "prompt": "How firm is this?",
+          "help": null,
+          "answer": "choice",
+          "choices": [
+            {
+              "value": "must",
+              "label": "I would turn a home down over it"
+            },
+            {
+              "value": "prefer",
+              "label": "It matters, but I would trade it"
+            }
+          ],
+          "writes": "strength",
+          "required": true,
+          "if_skipped": null
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Messages",
+      "repeat_for": null,
+      "questions": [
+        {
+          "id": "drafts",
+          "prompt": "Should I prepare messages for you to review and send yourself?",
+          "help": null,
+          "answer": "boolean",
+          "choices": [],
+          "writes": "contact.drafts_enabled",
+          "required": false,
+          "if_skipped": "Drafts stay off."
+        }
+      ]
+    }
+  ]
+}

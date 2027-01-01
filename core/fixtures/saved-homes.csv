@@ -1,0 +1,6 @@
+Address,Unit,Building,Neighborhood,Price,Monthly fees,Beds,Baths,Sq ft,Available,Outdoor,Laundry,Pets,Latitude,Longitude,Link,Last seen,Agent email,Status
+"1 Pier St, Harbor City",Apt 12C,Gull Tower,Old Quay,"$3,200",60,1 bed,1,640,2030-02-01,Juliet balcony,W/D,,0.012,-30.004,https://homes.example.com/gull-12c,2030-01-09,leasing@gull-tower.example.com,Active
+"40 Ropewalk #5",,Quay House,Old Quay,"$2,700",,1,1,,01/20/2030,private,yes,Call,0.016,-29.998,https://homes.example.com/quay-5,2030-01-08,,
+9 Kiln Lane,2,Lantern Works,Lantern Hill,$650/week,,Studio,1,410 sqft,Now,no balcony,in building,cats only,0.024,-29.99,http://homes.example.com/kiln-2,2030-01-09,,Active
+,7,Mystery House,Old Quay,"$2,400",,1,1,,Now,,,,,,,2030-01-09,,
+3 Tide Row,B,,Far Point,"$2,100 - $2,500",,2 bedrooms,1.5,,Feb 1,none,none,no pets,48.1,11.5,,2030-01-09,,Leased

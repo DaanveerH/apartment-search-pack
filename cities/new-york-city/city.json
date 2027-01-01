@@ -1,0 +1,385 @@
+{
+  "schema_version": "1.0",
+  "id": "new-york-city",
+  "name": "New York City",
+  "synthetic": false,
+  "country": "US",
+  "timezone": "America/New_York",
+  "locale": "en-US",
+  "currency": "USD",
+  "area_unit": "sqft",
+  "center": {
+    "lat": 40.7128,
+    "lng": -74.006
+  },
+  "bounds": {
+    "south": 40.4774,
+    "west": -74.2591,
+    "north": 40.9176,
+    "east": -73.7004
+  },
+  "neighborhoods": [
+    {
+      "id": "manhattan",
+      "name": "Manhattan",
+      "location": {
+        "lat": 40.7831,
+        "lng": -73.9712
+      }
+    },
+    {
+      "id": "brooklyn",
+      "name": "Brooklyn",
+      "location": {
+        "lat": 40.6782,
+        "lng": -73.9442
+      }
+    },
+    {
+      "id": "queens",
+      "name": "Queens",
+      "location": {
+        "lat": 40.7282,
+        "lng": -73.7949
+      }
+    },
+    {
+      "id": "bronx",
+      "name": "The Bronx",
+      "location": {
+        "lat": 40.8448,
+        "lng": -73.8648
+      }
+    },
+    {
+      "id": "staten-island",
+      "name": "Staten Island",
+      "location": {
+        "lat": 40.5795,
+        "lng": -74.1502
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "central-park",
+      "name": "Central Park",
+      "kind": "park",
+      "location": {
+        "lat": 40.7829,
+        "lng": -73.9654
+      }
+    },
+    {
+      "id": "grand-central-terminal",
+      "name": "Grand Central Terminal",
+      "kind": "transit_hub",
+      "location": {
+        "lat": 40.7527,
+        "lng": -73.9772
+      }
+    },
+    {
+      "id": "penn-station",
+      "name": "Penn Station",
+      "kind": "transit_hub",
+      "location": {
+        "lat": 40.7506,
+        "lng": -73.9935
+      }
+    },
+    {
+      "id": "jfk-airport",
+      "name": "John F. Kennedy International Airport",
+      "kind": "airport",
+      "location": {
+        "lat": 40.6413,
+        "lng": -73.7781
+      }
+    },
+    {
+      "id": "staten-island-ferry-terminal",
+      "name": "Staten Island Ferry Terminal",
+      "kind": "ferry_terminal",
+      "location": {
+        "lat": 40.6437,
+        "lng": -74.0734
+      }
+    }
+  ],
+  "travel_modes": [
+    "walk",
+    "bike",
+    "bikeshare",
+    "subway",
+    "rail",
+    "bus",
+    "ferry",
+    "car"
+  ],
+  "disruptions": [],
+  "datasets": [
+    {
+      "id": "pluto",
+      "kind": "other",
+      "name": "NYC Planning PLUTO",
+      "url": "https://data.cityofnewyork.us/d/64uk-42ks",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of City Planning",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "building-footprints",
+      "kind": "building_footprints",
+      "name": "NYC Building Footprints",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "City of New York",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "hpd-buildings",
+      "kind": "other",
+      "name": "HPD Buildings",
+      "url": "https://data.cityofnewyork.us/d/kj4p-ruqc",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Housing Preservation and Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "hpd-registrations",
+      "kind": "other",
+      "name": "HPD Multiple Dwelling Registrations",
+      "url": "https://data.cityofnewyork.us/d/tesw-yqqr",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Housing Preservation and Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "hpd-complaints",
+      "kind": "other",
+      "name": "HPD Complaints and Problems",
+      "url": "https://data.cityofnewyork.us/d/ygpa-z7cr",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Housing Preservation and Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "hpd-violations",
+      "kind": "other",
+      "name": "HPD Housing Maintenance Code Violations",
+      "url": "https://data.cityofnewyork.us/d/wvxf-dwi5",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Housing Preservation and Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "hpd-bedbugs",
+      "kind": "other",
+      "name": "HPD Bedbug Reporting",
+      "url": "https://data.cityofnewyork.us/d/wz6d-d3jb",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Housing Preservation and Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "nyc311-service-requests",
+      "kind": "other",
+      "name": "NYC311 Service Requests",
+      "url": "https://data.cityofnewyork.us/d/erm2-nwe9",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "City of New York",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "dob-now-permits",
+      "kind": "other",
+      "name": "DOB NOW Approved Permits",
+      "url": "https://data.cityofnewyork.us/d/rbx6-tga4",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Buildings",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "dob-permit-issuance",
+      "kind": "other",
+      "name": "DOB Permit Issuance",
+      "url": "https://data.cityofnewyork.us/d/ipu4-2q9a",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Buildings",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "housing-connect-lotteries",
+      "kind": "other",
+      "name": "Housing Connect Advertised Lotteries",
+      "url": "https://data.cityofnewyork.us/d/vy5i-a666",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Housing Preservation and Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "housing-connect-buildings",
+      "kind": "other",
+      "name": "Housing Connect Advertised Lotteries by Building",
+      "url": "https://data.cityofnewyork.us/d/nibs-na6y",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Housing Preservation and Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "nyc-bike-routes",
+      "kind": "other",
+      "name": "NYC DOT Bike Routes",
+      "url": "https://data.cityofnewyork.us/d/mzxg-pwib",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "NYC Department of Transportation",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "stormwater-flood-map",
+      "kind": "other",
+      "name": "NYC Stormwater GIS File",
+      "url": "https://data.cityofnewyork.us/d/9i7c-xyvv",
+      "license": "NYC Open Data Terms of Use",
+      "attribution": "City of New York",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "geosearch",
+      "kind": "geocoder",
+      "name": "NYC Planning GeoSearch",
+      "url": "https://geosearch.planninglabs.nyc/",
+      "license": "Not established (conditional use)",
+      "attribution": "NYC Department of City Planning",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "street-graph-osm",
+      "kind": "street_graph",
+      "name": "OpenStreetMap New York State extract",
+      "url": "https://download.geofabrik.de/north-america/us/new-york/index.html",
+      "license": "Open Database License (ODbL) 1.0",
+      "attribution": "© OpenStreetMap contributors",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "mta-subway-timetable",
+      "kind": "timetable",
+      "name": "MTA Subway GTFS",
+      "url": "https://www.mta.info/developers",
+      "license": "MTA Developer Terms and Conditions",
+      "attribution": "Metropolitan Transportation Authority",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "mta-bus-timetable",
+      "kind": "timetable",
+      "name": "MTA Bus GTFS",
+      "url": "https://www.mta.info/developers",
+      "license": "MTA Developer Terms and Conditions",
+      "attribution": "Metropolitan Transportation Authority",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "mta-rail-timetable",
+      "kind": "timetable",
+      "name": "MTA Long Island Rail Road and Metro-North GTFS",
+      "url": "https://www.mta.info/developers",
+      "license": "MTA Developer Terms and Conditions",
+      "attribution": "Metropolitan Transportation Authority",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "nyc-ferry-timetable",
+      "kind": "timetable",
+      "name": "NYC Ferry GTFS",
+      "url": "https://www.ferry.nyc/developer-tools/",
+      "license": "NYC Ferry developer terms (revocable, nontransferable)",
+      "attribution": "NYC Ferry",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "citibike-gbfs",
+      "kind": "other",
+      "name": "Citi Bike GBFS",
+      "url": "https://gbfs.citibikenyc.com/gbfs/2.3/gbfs.json",
+      "license": "Citi Bike Data License",
+      "attribution": "Citi Bike",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "citibike-trips",
+      "kind": "bikeshare_trips",
+      "name": "Citi Bike trip history",
+      "url": "https://citibikenyc.com/system-data",
+      "license": "Citi Bike Data License",
+      "attribution": "Citi Bike",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "hud-fmr",
+      "kind": "other",
+      "name": "HUD Fair Market Rents",
+      "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+      "license": "U.S. Government public data; HUD API terms apply to the API",
+      "attribution": "U.S. Department of Housing and Urban Development",
+      "as_of": "2026-12-31",
+      "valid_until": null,
+      "path": null
+    }
+  ],
+  "rental_notes": [
+    "Broker fees: under the NYC FARE Act, a landlord's agent, including the listing agent, cannot charge the tenant a broker fee; a tenant may independently hire and pay a broker. Checked 2026-12-31: https://www.nyc.gov/site/dca/about/FAQ-Broker-Fees.page",
+    "Net effective rent: a concession-adjusted average can differ from the actual payment schedule; compare base rent, mandatory recurring charges, variable utilities and one-time costs separately. Checked 2026-12-31: https://streeteasy.com/blog/net-effective-rent-what-does-it-mean-nyc-actual-rent/",
+    "Rent stabilization: Rent Guidelines Board borough lists are leads only; a listed building can mix regulated and unregulated homes and missing or late registrations can leave a building out. Checked 2026-12-31: https://rentguidelinesboard.cityofnewyork.us/resources/rent-stabilized-building-lists/",
+    "Deposits and other move-in costs: the New York Attorney General's Residential Tenants' Rights Guide covers deposits, credit and background checks, leases, subletting and assignments. Checked 2026-12-31: https://ag.ny.gov/publications/residential-tenants-rights-guide",
+    "Broker license lookup: verify a broker or salesperson through the New York Department of State, but a license match alone cannot establish who controls a listing. Checked 2026-12-31: https://doslicensing.dos.ny.gov/ASPLCNS/",
+    "Housing lotteries: applying for city-subsidized affordable housing is free; verify deadlines, household size and income bands on Housing Connect. Checked 2026-12-31: https://housingconnect.nyc.gov/PublicWeb/ and https://portal.311.nyc.gov/article/?kanumber=KA-01966",
+    "Good Cause Eviction: HPD guidance covers some unregulated NYC homes, exemptions, notices and nonrenewal; check current coverage before relying on it. Checked 2026-12-31: https://www.nyc.gov/site/hpd/services-and-information/good-cause-eviction.page"
+  ]
+}

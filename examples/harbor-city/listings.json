@@ -1,0 +1,615 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "gull-tower-12c",
+    "city_id": "harbor-city",
+    "building": {
+      "id": "gull-tower",
+      "name": "Gull Tower",
+      "address": "1 Pier Street",
+      "neighborhood_id": "old-quay",
+      "location": {
+        "lat": 0.012,
+        "lng": -30.004
+      }
+    },
+    "unit": "12C",
+    "status": "active",
+    "rent": {
+      "currency": "USD",
+      "period": "month",
+      "gross": 3200,
+      "net_effective": 2950,
+      "required_fees": 60,
+      "concession": "One month free on a 13 month lease",
+      "lease_months": 13,
+      "fees_note": "$30 amenity fee per leaseholder. Electricity is metered."
+    },
+    "size": {
+      "bedrooms": 1,
+      "bathrooms": 1,
+      "area": 640,
+      "area_unit": "sqft"
+    },
+    "floor": 12,
+    "available_from": "2030-02-01",
+    "features": {
+      "outdoor": "private",
+      "laundry": "in_unit",
+      "view": "yes",
+      "elevator": "yes",
+      "step_free": null,
+      "pets": null,
+      "furnished": null,
+      "cooling": null,
+      "dishwasher": null,
+      "parking": null
+    },
+    "feature_details": {
+      "outdoor": "Juliet balcony"
+    },
+    "contact": {
+      "name": "Gull Tower leasing",
+      "role": "Leasing office",
+      "email": "leasing@gull-tower.example.com",
+      "phone": null,
+      "url": "https://gull-tower.example.com/contact",
+      "observation_id": "gull-12c-0110"
+    },
+    "links": [
+      {
+        "label": "Gull Tower",
+        "url": "https://gull-tower.example.com/12c"
+      }
+    ],
+    "flags": [],
+    "conflicts": [],
+    "first_seen_at": "2030-01-07T09:00:00-02:00",
+    "last_checked_at": "2030-01-10T09:00:00-02:00",
+    "missed_checks": 0,
+    "price_history": [
+      {
+        "at": "2030-01-07T09:00:00-02:00",
+        "gross": 3300,
+        "net_effective": null,
+        "observation_id": "gull-12c-0107"
+      },
+      {
+        "at": "2030-01-10T09:00:00-02:00",
+        "gross": 3200,
+        "net_effective": 2950,
+        "observation_id": "gull-12c-0110"
+      }
+    ],
+    "observations": [
+      {
+        "id": "gull-12c-0110",
+        "source_id": "gull-tower-api",
+        "source_key": "12C",
+        "method": "documented_api",
+        "observed_at": "2030-01-10T09:00:00-02:00",
+        "url": "https://gull-tower.example.com/12c",
+        "claims": {
+          "building.name": "Gull Tower",
+          "building.address": "1 Pier Street",
+          "building.neighborhood_id": "old-quay",
+          "building.location": {
+            "lat": 0.012,
+            "lng": -30.004
+          },
+          "unit": "12C",
+          "rent.gross": 3200,
+          "rent.net_effective": 2950,
+          "rent.concession": "One month free on a 13 month lease",
+          "rent.lease_months": 13,
+          "size.bedrooms": 1,
+          "size.bathrooms": 1,
+          "size.area": 640,
+          "available_from": "2030-02-01",
+          "features.outdoor": "private",
+          "feature_details.outdoor": "Juliet balcony",
+          "features.laundry": "in_unit",
+          "features.view": "yes",
+          "features.elevator": "yes",
+          "rent.fees_note": "$30 amenity fee per leaseholder. Electricity is metered."
+        },
+        "note": null
+      },
+      {
+        "id": "gull-12c-0107",
+        "source_id": "gull-tower-api",
+        "source_key": "12C",
+        "method": "documented_api",
+        "observed_at": "2030-01-07T09:00:00-02:00",
+        "url": "https://gull-tower.example.com/12c",
+        "claims": {
+          "rent.gross": 3300
+        },
+        "note": null
+      },
+      {
+        "id": "gull-12c-floor",
+        "source_id": null,
+        "source_key": null,
+        "method": "derived",
+        "observed_at": "2030-01-10T09:00:00-02:00",
+        "url": null,
+        "claims": {
+          "floor": 12
+        },
+        "note": "Read from the unit number, so it may be wrong."
+      },
+      {
+        "id": "gull-12c-fees",
+        "source_id": null,
+        "source_key": null,
+        "method": "derived",
+        "observed_at": "2030-01-10T09:00:00-02:00",
+        "url": null,
+        "claims": {
+          "rent.required_fees": 60
+        },
+        "note": "$30 per leaseholder for two people."
+      }
+    ],
+    "field_sources": {
+      "rent.required_fees": "gull-12c-fees",
+      "floor": "gull-12c-floor",
+      "rent.gross": "gull-12c-0110",
+      "building.name": "gull-12c-0110",
+      "building.address": "gull-12c-0110",
+      "building.neighborhood_id": "gull-12c-0110",
+      "building.location": "gull-12c-0110",
+      "unit": "gull-12c-0110",
+      "rent.net_effective": "gull-12c-0110",
+      "rent.concession": "gull-12c-0110",
+      "rent.lease_months": "gull-12c-0110",
+      "size.bedrooms": "gull-12c-0110",
+      "size.bathrooms": "gull-12c-0110",
+      "size.area": "gull-12c-0110",
+      "available_from": "gull-12c-0110",
+      "features.outdoor": "gull-12c-0110",
+      "feature_details.outdoor": "gull-12c-0110",
+      "features.laundry": "gull-12c-0110",
+      "features.view": "gull-12c-0110",
+      "features.elevator": "gull-12c-0110",
+      "rent.fees_note": "gull-12c-0110"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "gull-tower-3a",
+    "city_id": "harbor-city",
+    "building": {
+      "id": "gull-tower",
+      "name": "Gull Tower",
+      "address": "1 Pier Street",
+      "neighborhood_id": "old-quay",
+      "location": {
+        "lat": 0.012,
+        "lng": -30.004
+      }
+    },
+    "unit": "3A",
+    "status": "active",
+    "rent": {
+      "currency": "USD",
+      "period": "month",
+      "gross": 3950,
+      "net_effective": null,
+      "required_fees": null,
+      "concession": null,
+      "lease_months": null
+    },
+    "size": {
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "area": 910,
+      "area_unit": "sqft"
+    },
+    "floor": 3,
+    "available_from": "now",
+    "features": {
+      "outdoor": null,
+      "laundry": "in_unit",
+      "view": null,
+      "elevator": null,
+      "step_free": null,
+      "pets": null,
+      "furnished": null,
+      "cooling": null,
+      "dishwasher": null,
+      "parking": null
+    },
+    "contact": null,
+    "links": [
+      {
+        "label": "Gull Tower",
+        "url": "https://gull-tower.example.com/3a"
+      }
+    ],
+    "flags": [],
+    "conflicts": [],
+    "first_seen_at": "2030-01-10T09:00:00-02:00",
+    "last_checked_at": "2030-01-10T09:00:00-02:00",
+    "missed_checks": 0,
+    "price_history": [
+      {
+        "at": "2030-01-10T09:00:00-02:00",
+        "gross": 3950,
+        "net_effective": null,
+        "observation_id": "gull-3a-0110"
+      }
+    ],
+    "observations": [
+      {
+        "id": "gull-3a-0110",
+        "source_id": "gull-tower-api",
+        "source_key": "3A",
+        "method": "documented_api",
+        "observed_at": "2030-01-10T09:00:00-02:00",
+        "url": "https://gull-tower.example.com/3a",
+        "claims": {
+          "building.name": "Gull Tower",
+          "building.address": "1 Pier Street",
+          "building.neighborhood_id": "old-quay",
+          "building.location": {
+            "lat": 0.012,
+            "lng": -30.004
+          },
+          "unit": "3A",
+          "rent.gross": 3950,
+          "size.bedrooms": 2,
+          "size.bathrooms": 2,
+          "size.area": 910,
+          "available_from": "now",
+          "features.laundry": "in_unit"
+        },
+        "note": null
+      },
+      {
+        "id": "gull-3a-floor",
+        "source_id": null,
+        "source_key": null,
+        "method": "derived",
+        "observed_at": "2030-01-10T09:00:00-02:00",
+        "url": null,
+        "claims": {
+          "floor": 3
+        },
+        "note": "Read from the unit number, so it may be wrong."
+      }
+    ],
+    "field_sources": {
+      "floor": "gull-3a-floor",
+      "building.name": "gull-3a-0110",
+      "building.address": "gull-3a-0110",
+      "building.neighborhood_id": "gull-3a-0110",
+      "building.location": "gull-3a-0110",
+      "unit": "gull-3a-0110",
+      "rent.gross": "gull-3a-0110",
+      "size.bedrooms": "gull-3a-0110",
+      "size.bathrooms": "gull-3a-0110",
+      "size.area": "gull-3a-0110",
+      "available_from": "gull-3a-0110",
+      "features.laundry": "gull-3a-0110"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "quay-house-5",
+    "city_id": "harbor-city",
+    "building": {
+      "id": "quay-house",
+      "name": "Quay House",
+      "address": "40 Ropewalk",
+      "neighborhood_id": "old-quay",
+      "location": {
+        "lat": 0.016,
+        "lng": -29.998
+      }
+    },
+    "unit": "5",
+    "status": "unconfirmed",
+    "rent": {
+      "currency": "USD",
+      "period": "month",
+      "gross": 2700,
+      "net_effective": null,
+      "required_fees": null,
+      "concession": null,
+      "lease_months": null
+    },
+    "size": {
+      "bedrooms": 1,
+      "bathrooms": null,
+      "area": null,
+      "area_unit": "sqft"
+    },
+    "floor": null,
+    "available_from": "2030-01-20",
+    "features": {
+      "outdoor": "private",
+      "laundry": null,
+      "view": null,
+      "elevator": null,
+      "step_free": null,
+      "pets": null,
+      "furnished": null,
+      "cooling": null,
+      "dishwasher": null,
+      "parking": null
+    },
+    "contact": null,
+    "links": [],
+    "flags": [
+      {
+        "level": "warn",
+        "text": "Only seen in your export. Check that it is still available."
+      }
+    ],
+    "conflicts": [],
+    "first_seen_at": "2030-01-07T09:00:00-02:00",
+    "last_checked_at": "2030-01-07T09:00:00-02:00",
+    "missed_checks": 0,
+    "price_history": [
+      {
+        "at": "2030-01-07T09:00:00-02:00",
+        "gross": 2700,
+        "net_effective": null,
+        "observation_id": "quay-5-0107"
+      }
+    ],
+    "observations": [
+      {
+        "id": "quay-5-0107",
+        "source_id": "my-export",
+        "source_key": "row 2",
+        "method": "user_export",
+        "observed_at": "2030-01-07T09:00:00-02:00",
+        "url": null,
+        "claims": {
+          "building.name": "Quay House",
+          "building.address": "40 Ropewalk",
+          "building.neighborhood_id": "old-quay",
+          "building.location": {
+            "lat": 0.016,
+            "lng": -29.998
+          },
+          "unit": "5",
+          "rent.gross": 2700,
+          "size.bedrooms": 1,
+          "available_from": "2030-01-20",
+          "features.outdoor": "private"
+        },
+        "note": null
+      }
+    ],
+    "field_sources": {
+      "building.name": "quay-5-0107",
+      "building.address": "quay-5-0107",
+      "building.neighborhood_id": "quay-5-0107",
+      "building.location": "quay-5-0107",
+      "unit": "quay-5-0107",
+      "rent.gross": "quay-5-0107",
+      "size.bedrooms": "quay-5-0107",
+      "available_from": "quay-5-0107",
+      "features.outdoor": "quay-5-0107"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "lantern-works-2",
+    "city_id": "harbor-city",
+    "building": {
+      "id": "lantern-works",
+      "name": "Lantern Works",
+      "address": "9 Kiln Lane",
+      "neighborhood_id": "lantern-hill",
+      "location": {
+        "lat": 0.024,
+        "lng": -29.99
+      }
+    },
+    "unit": "2",
+    "status": "active",
+    "rent": {
+      "currency": "USD",
+      "period": "month",
+      "gross": 2850,
+      "net_effective": null,
+      "required_fees": null,
+      "concession": null,
+      "lease_months": null
+    },
+    "size": {
+      "bedrooms": 1,
+      "bathrooms": null,
+      "area": null,
+      "area_unit": "sqft"
+    },
+    "floor": null,
+    "available_from": "2030-02-01",
+    "features": {
+      "outdoor": "private",
+      "laundry": "building",
+      "view": null,
+      "elevator": null,
+      "step_free": null,
+      "pets": null,
+      "furnished": null,
+      "cooling": null,
+      "dishwasher": null,
+      "parking": null
+    },
+    "contact": null,
+    "links": [
+      {
+        "label": "Harbor Rentals",
+        "url": "https://harbor-feed.example.com/lantern-2"
+      }
+    ],
+    "flags": [
+      {
+        "level": "warn",
+        "text": "Two rents are quoted. Ask which applies."
+      }
+    ],
+    "conflicts": [
+      {
+        "field": "rent.gross",
+        "observation_ids": [
+          "lantern-2-feed",
+          "lantern-2-typed"
+        ],
+        "note": "The feed says $2,850; you were told $2,775."
+      }
+    ],
+    "first_seen_at": "2030-01-09T18:30:00-02:00",
+    "last_checked_at": "2030-01-10T09:00:00-02:00",
+    "missed_checks": 0,
+    "price_history": [
+      {
+        "at": "2030-01-10T09:00:00-02:00",
+        "gross": 2850,
+        "net_effective": null,
+        "observation_id": "lantern-2-feed"
+      }
+    ],
+    "observations": [
+      {
+        "id": "lantern-2-feed",
+        "source_id": "harbor-feed",
+        "source_key": "lw-2",
+        "method": "public_feed",
+        "observed_at": "2030-01-10T09:00:00-02:00",
+        "url": "https://harbor-feed.example.com/lantern-2",
+        "claims": {
+          "building.name": "Lantern Works",
+          "building.address": "9 Kiln Lane",
+          "building.neighborhood_id": "lantern-hill",
+          "building.location": {
+            "lat": 0.024,
+            "lng": -29.99
+          },
+          "unit": "2",
+          "rent.gross": 2850,
+          "size.bedrooms": 1,
+          "available_from": "2030-02-01",
+          "features.laundry": "building"
+        },
+        "note": null
+      },
+      {
+        "id": "lantern-2-typed",
+        "source_id": "typed-in",
+        "source_key": null,
+        "method": "manual_entry",
+        "observed_at": "2030-01-09T18:30:00-02:00",
+        "url": null,
+        "claims": {
+          "rent.gross": 2775,
+          "features.outdoor": "private"
+        },
+        "note": "Price given over the phone."
+      }
+    ],
+    "field_sources": {
+      "rent.gross": "lantern-2-feed",
+      "features.outdoor": "lantern-2-typed",
+      "building.name": "lantern-2-feed",
+      "building.address": "lantern-2-feed",
+      "building.neighborhood_id": "lantern-2-feed",
+      "building.location": "lantern-2-feed",
+      "unit": "lantern-2-feed",
+      "size.bedrooms": "lantern-2-feed",
+      "available_from": "lantern-2-feed",
+      "features.laundry": "lantern-2-feed"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "fern-court-1",
+    "city_id": "harbor-city",
+    "building": {
+      "id": "fern-court",
+      "name": null,
+      "address": "77 Fern Court",
+      "neighborhood_id": "far-point",
+      "location": null
+    },
+    "unit": "1",
+    "status": "gone",
+    "rent": {
+      "currency": "USD",
+      "period": "month",
+      "gross": 2100,
+      "net_effective": null,
+      "required_fees": null,
+      "concession": null,
+      "lease_months": null
+    },
+    "size": {
+      "bedrooms": 1,
+      "bathrooms": null,
+      "area": null,
+      "area_unit": "sqft"
+    },
+    "floor": null,
+    "available_from": null,
+    "features": {
+      "outdoor": "none",
+      "laundry": "building",
+      "view": null,
+      "elevator": null,
+      "step_free": null,
+      "pets": null,
+      "furnished": null,
+      "cooling": null,
+      "dishwasher": null,
+      "parking": null
+    },
+    "contact": null,
+    "links": [],
+    "flags": [
+      {
+        "level": "info",
+        "text": "You marked this as taken."
+      }
+    ],
+    "conflicts": [],
+    "first_seen_at": "2030-01-07T09:00:00-02:00",
+    "last_checked_at": "2030-01-07T09:00:00-02:00",
+    "missed_checks": 0,
+    "price_history": [],
+    "observations": [
+      {
+        "id": "fern-1-typed",
+        "source_id": "typed-in",
+        "source_key": null,
+        "method": "manual_entry",
+        "observed_at": "2030-01-07T09:00:00-02:00",
+        "url": null,
+        "claims": {
+          "building.address": "77 Fern Court",
+          "building.neighborhood_id": "far-point",
+          "unit": "1",
+          "rent.gross": 2100,
+          "size.bedrooms": 1,
+          "features.outdoor": "none",
+          "features.laundry": "building"
+        },
+        "note": null
+      }
+    ],
+    "field_sources": {
+      "building.address": "fern-1-typed",
+      "building.neighborhood_id": "fern-1-typed",
+      "unit": "fern-1-typed",
+      "rent.gross": "fern-1-typed",
+      "size.bedrooms": "fern-1-typed",
+      "features.outdoor": "fern-1-typed",
+      "features.laundry": "fern-1-typed"
+    }
+  }
+]

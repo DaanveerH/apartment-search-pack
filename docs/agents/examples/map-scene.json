@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0",
+  "city_id": "lumen-bay",
+  "generated_at": "2030-05-01T10:40:00+00:00",
+  "theme": "day",
+  "camera": {
+    "center": {
+      "lat": 0.18,
+      "lng": -22.4
+    },
+    "zoom": 15.9,
+    "pitch": 60,
+    "bearing": 20
+  },
+  "buildings": [
+    {
+      "building_id": "p",
+      "name": "Pavilion",
+      "label": "$2,435",
+      "location": {
+        "lat": 0.18,
+        "lng": -22.4
+      },
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -22.40015,
+              0.1799
+            ],
+            [
+              -22.39985,
+              0.1799
+            ],
+            [
+              -22.39985,
+              0.1801
+            ],
+            [
+              -22.40015,
+              0.1801
+            ],
+            [
+              -22.40015,
+              0.1799
+            ]
+          ]
+        ]
+      },
+      "height_m": 18,
+      "height_basis": "floors_estimate",
+      "emphasis": "focus",
+      "confirmed": true,
+      "homes": [
+        {
+          "listing_id": "p-4b",
+          "floor": 4,
+          "floor_estimated": false
+        }
+      ],
+      "badge": "Favorite"
+    }
+  ],
+  "surroundings": {
+    "style": "scaled",
+    "opacity": 0.5,
+    "height_scale": 0.5,
+    "scale_note": "Surrounding buildings are shown at half height. Pavilion keeps its estimated height."
+  },
+  "routes": [
+    {
+      "id": "p-stop-a",
+      "building_id": "p",
+      "destination_id": "stop-a",
+      "parts": [
+        {
+          "mode": "bus",
+          "line": "A1",
+          "color": "#155E75",
+          "path": [
+            [
+              -22.396,
+              0.181
+            ],
+            [
+              -22.387,
+              0.188
+            ],
+            [
+              -22.386,
+              0.191
+            ],
+            [
+              -22.379,
+              0.194
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p-stop-b",
+      "building_id": "p",
+      "destination_id": "stop-b",
+      "parts": [
+        {
+          "mode": "ferry",
+          "line": "B2",
+          "color": "#7C3AED",
+          "path": [
+            [
+              -22.396,
+              0.176
+            ],
+            [
+              -22.384,
+              0.163
+            ],
+            [
+              -22.372,
+              0.16
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "stop-a",
+      "name": "Public stop A",
+      "kind": "destination",
+      "location": {
+        "lat": 0.194,
+        "lng": -22.376
+      }
+    },
+    {
+      "id": "stop-b",
+      "name": "Public stop B",
+      "kind": "destination",
+      "location": {
+        "lat": 0.158,
+        "lng": -22.369
+      }
+    }
+  ],
+  "attributions": [
+    "Fictional May 7 timetable. Only the public bus and ferry segments have paths.",
+    "Lumen Bay fictional block plan, May 1, 2030. Six floors at an assumed 3 m per floor.",
+    "Lumen Bay synthetic exercise"
+  ]
+}

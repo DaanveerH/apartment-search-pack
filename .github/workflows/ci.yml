@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python ${{ matrix.python }} · Node ${{ matrix.node }} · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.12"]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Privacy and hygiene check
+        run: |
+          python3 -B - <<'PY'
+          import re
+          import subprocess
+          import sys
+
+          tracked = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8").split("\0")
+          tracked = [p for p in tracked if p]
+          problems = []
+
+          private = {".local-research", "workspace"}
+          for path in tracked:
+              if private.intersection(path.split("/")):
+                  problems.append(f"tracked private path: {path}")
+
+          absolute = re.compile("/" + "(?:Use" + "rs|home)" + "/")
+          for path in tracked:
+              try:
+                  data = open(path, "rb").read()
+              except OSError:
+                  continue
+              if b"\0" in data[:1024]:
+                  continue
+              text = data.decode("utf-8", errors="ignore")
+              for number, line in enumerate(text.splitlines(), 1):
+                  if absolute.search(line):
+                      problems.append(f"hardcoded home path: {path}:{number}")
+
+          if problems:
+              print("\n".join(problems))
+              print(f"{len(problems)} hygiene problem(s) found.", file=sys.stderr)
+              sys.exit(1)
+          print(f"Checked {len(tracked)} tracked files: no private paths or hardcoded home paths.")
+          PY
+
+      - name: Contract tests
+        run: python3 -B -m unittest discover -s tests/contracts
+
+      - name: Core tests
+        run: python3 -B -m unittest discover -s core/tests -t .
+
+      - name: Starter tests
+        run: python3 -B -m unittest discover -s starter/tests
+
+      - name: City pack tests
+        run: python3 -B -m unittest discover -s cities/tests -t .
+
+      - name: Adapter tests
+        run: python3 -B -m unittest discover -s adapters/tests -t .
+
+      - name: Visualization tests
+        working-directory: visualization
+        run: node --test tests/*.test.mjs
+
+      - name: Validate examples, sample and New York City pack
+        run: python3 -B -m aptsearch validate examples/harbor-city examples/lindenstadt docs/agents/examples starter/sample cities/new-york-city
+
+      - name: Sample matches its builder
+        run: python3 -B starter/sample/build.py --check
+
+      - name: Starter readiness check
+        run: python3 -B starter/start.py --check --workspace "$RUNNER_TEMP/aptsearch-ws"

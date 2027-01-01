@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0",
+  "city_id": "lumen-bay",
+  "preferences_id": "may-search",
+  "generated_at": "2030-05-01T10:35:00+00:00",
+  "entries": [
+    {
+      "listing_id": "p-4b",
+      "rank": 1,
+      "verdict": "check",
+      "gates": [
+        {
+          "key": "availability",
+          "result": true,
+          "note": "The May 1 unit sheet lists 4B as available."
+        },
+        {
+          "key": "budget",
+          "result": true,
+          "note": "$2,400 gross plus $35 required monthly is $2,435 against a $2,500 ceiling."
+        },
+        {
+          "key": "qualify",
+          "result": true,
+          "note": "Listed rent of $2,400 is within the stated $2,500 qualification ceiling."
+        },
+        {
+          "key": "move_in",
+          "result": true,
+          "note": "May 6 is in the May 6–7 window. The offer is for 12 months."
+        },
+        {
+          "key": "bedrooms",
+          "result": true,
+          "note": "One bedroom requested and listed."
+        },
+        {
+          "key": "area",
+          "result": true,
+          "note": "Quay is the requested area."
+        },
+        {
+          "key": "excluded",
+          "result": true,
+          "note": "The exclusion is in building Q, not Pavilion."
+        },
+        {
+          "key": "feature:laundry",
+          "result": null,
+          "note": "The unit sheet does not specify whether laundry is in the apartment."
+        },
+        {
+          "key": "commute:stop-a",
+          "result": true,
+          "note": "A1 takes 31 minutes, or 43 with a missed bus."
+        },
+        {
+          "key": "commute:stop-b",
+          "result": true,
+          "note": "B2 takes 34 minutes. The 44-minute bus misses the cap if the ferry closes."
+        }
+      ],
+      "score": 53,
+      "score_parts": [
+        {
+          "key": "cost",
+          "label": "Monthly cost",
+          "points": 23.8,
+          "max": 40.0,
+          "note": "$2,435 a month"
+        },
+        {
+          "key": "commute",
+          "label": "Commute",
+          "points": 24.0,
+          "max": 40.0,
+          "note": "Bus A1 takes 31 minutes to stop A and 43 after a missed bus. Ferry B2 takes 34 minutes to stop B and 54 after a missed sailing."
+        },
+        {
+          "key": "features",
+          "label": "Features",
+          "points": 5.0,
+          "max": 20.0,
+          "note": "Laundry location is unknown. Outdoor space is shared."
+        },
+        {
+          "key": "space",
+          "label": "Space",
+          "points": 0.0,
+          "max": 0.0,
+          "note": "1 bedroom, 620 sqft"
+        },
+        {
+          "key": "timing",
+          "label": "Move-in and lease",
+          "points": 0.0,
+          "max": 0.0,
+          "note": "Available May 6, 2030 for a 12-month lease."
+        },
+        {
+          "key": "area",
+          "label": "Neighborhood",
+          "points": 0.0,
+          "max": 0.0,
+          "note": "Neither liked nor avoided"
+        }
+      ],
+      "monthly_cost": 2435,
+      "interest": "favorite",
+      "note": "Verify in-unit laundry before a visit. Check ferry service again before deciding."
+    }
+  ],
+  "changes": [
+    {
+      "id": "new-2030-05-01-b20bda5318",
+      "at": "2030-05-01T10:00:00+00:00",
+      "type": "new",
+      "listing_id": "p-4b",
+      "source_id": "p-desk",
+      "text": "First saw Pavilion 4B at $2,400."
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+[
+  {
+    "schema_version": "1.0",
+    "city_id": "harbor-city",
+    "building_id": "gull-tower",
+    "destination_id": "clinic",
+    "computed_at": "2030-01-10T09:00:00-02:00",
+    "service_date": "2030-01-15",
+    "arrive_by": "07:30",
+    "provider": {
+      "id": "synthetic-timetable",
+      "name": "Synthetic timetable",
+      "data_as_of": "2030-01-02",
+      "attribution": null
+    },
+    "options": [
+      {
+        "id": "bikeshare-ferry",
+        "door_to_door": {
+          "best": 20,
+          "typical": 24,
+          "worst": 41
+        },
+        "worst_basis": "missed_connection",
+        "evidence": "scheduled",
+        "depart_at": "06:58",
+        "arrive_at": "07:22",
+        "transfers": 1,
+        "walk_minutes": 4,
+        "legs": [
+          {
+            "mode": "bikeshare",
+            "line": null,
+            "from": "Gull Tower dock",
+            "to": "South Pier dock",
+            "minutes": {
+              "best": 4,
+              "typical": 5,
+              "worst": 7
+            },
+            "color": null,
+            "path": [
+              [
+                -30.004,
+                0.012
+              ],
+              [
+                -30.008,
+                0.013
+              ]
+            ]
+          },
+          {
+            "mode": "ferry",
+            "line": "Harbor Line",
+            "from": "South Pier",
+            "to": "North Pier",
+            "minutes": {
+              "best": 10,
+              "typical": 11,
+              "worst": 14
+            },
+            "color": "#1F6FEB",
+            "path": [
+              [
+                -30.008,
+                0.013
+              ],
+              [
+                -30.025,
+                0.028
+              ]
+            ]
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "North Pier",
+            "to": "Clinic",
+            "minutes": {
+              "best": 3,
+              "typical": 3,
+              "worst": 4
+            },
+            "color": null,
+            "path": [
+              [
+                -30.025,
+                0.028
+              ],
+              [
+                -30.03,
+                0.03
+              ]
+            ]
+          }
+        ],
+        "disruptions": [
+          {
+            "id": "north-pier-closed",
+            "effect": "closed",
+            "from": "2030-01-20",
+            "until": null,
+            "text": "North Pier is closed for repairs. No reopening date has been given.",
+            "url": "https://ferry.example.com/notices"
+          }
+        ]
+      },
+      {
+        "id": "subway",
+        "door_to_door": {
+          "best": 28,
+          "typical": 31,
+          "worst": 45
+        },
+        "worst_basis": "frequency",
+        "evidence": "scheduled",
+        "depart_at": "06:55",
+        "arrive_at": "07:26",
+        "transfers": 0,
+        "walk_minutes": 10,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Home",
+            "to": "Old Quay station",
+            "minutes": {
+              "best": 5,
+              "typical": 6,
+              "worst": 7
+            },
+            "color": null,
+            "path": null
+          },
+          {
+            "mode": "subway",
+            "line": "2",
+            "from": "Old Quay",
+            "to": "Clinic Square",
+            "minutes": {
+              "best": 16,
+              "typical": 17,
+              "worst": 21
+            },
+            "color": "#0E8A5F",
+            "path": null
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Clinic Square",
+            "to": "Clinic",
+            "minutes": {
+              "best": 4,
+              "typical": 4,
+              "worst": 5
+            },
+            "color": null,
+            "path": null
+          }
+        ],
+        "disruptions": []
+      },
+      {
+        "id": "walk",
+        "door_to_door": {
+          "best": null,
+          "typical": 68,
+          "worst": null
+        },
+        "worst_basis": "unknown",
+        "evidence": "estimated",
+        "depart_at": null,
+        "arrive_at": null,
+        "transfers": 0,
+        "walk_minutes": 68,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Home",
+            "to": "Clinic",
+            "minutes": {
+              "best": null,
+              "typical": 68,
+              "worst": null
+            },
+            "color": null,
+            "path": null
+          }
+        ],
+        "disruptions": []
+      }
+    ],
+    "note": null
+  },
+  {
+    "schema_version": "1.0",
+    "city_id": "harbor-city",
+    "building_id": "gull-tower",
+    "destination_id": "studio",
+    "computed_at": "2030-01-10T09:00:00-02:00",
+    "service_date": null,
+    "arrive_by": null,
+    "provider": {
+      "id": "synthetic-timetable",
+      "name": "Synthetic timetable",
+      "data_as_of": "2030-01-02",
+      "attribution": null
+    },
+    "options": [
+      {
+        "id": "walk",
+        "door_to_door": {
+          "best": 13,
+          "typical": 14,
+          "worst": 16
+        },
+        "worst_basis": "assumed_buffer",
+        "evidence": "estimated",
+        "depart_at": null,
+        "arrive_at": null,
+        "transfers": 0,
+        "walk_minutes": 14,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Home",
+            "to": "Studio",
+            "minutes": {
+              "best": 13,
+              "typical": 14,
+              "worst": 16
+            },
+            "color": null,
+            "path": null
+          }
+        ],
+        "disruptions": []
+      }
+    ],
+    "note": null
+  },
+  {
+    "schema_version": "1.0",
+    "city_id": "harbor-city",
+    "building_id": "quay-house",
+    "destination_id": "clinic",
+    "computed_at": "2030-01-10T09:00:00-02:00",
+    "service_date": "2030-01-15",
+    "arrive_by": "07:30",
+    "provider": {
+      "id": "synthetic-timetable",
+      "name": "Synthetic timetable",
+      "data_as_of": "2030-01-02",
+      "attribution": null
+    },
+    "options": [
+      {
+        "id": "subway",
+        "door_to_door": {
+          "best": null,
+          "typical": 29,
+          "worst": null
+        },
+        "worst_basis": "unknown",
+        "evidence": "scheduled",
+        "depart_at": "06:58",
+        "arrive_at": "07:27",
+        "transfers": 0,
+        "walk_minutes": 8,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Home",
+            "to": "Ropewalk station",
+            "minutes": {
+              "best": null,
+              "typical": 4,
+              "worst": null
+            },
+            "color": null,
+            "path": null
+          },
+          {
+            "mode": "subway",
+            "line": "2",
+            "from": "Ropewalk",
+            "to": "Clinic Square",
+            "minutes": {
+              "best": null,
+              "typical": 18,
+              "worst": null
+            },
+            "color": "#0E8A5F",
+            "path": null
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Clinic Square",
+            "to": "Clinic",
+            "minutes": {
+              "best": null,
+              "typical": 4,
+              "worst": null
+            },
+            "color": null,
+            "path": null
+          }
+        ],
+        "disruptions": []
+      }
+    ],
+    "note": "The timetable has no frequency data for this station, so the slowest trip is not known."
+  },
+  {
+    "schema_version": "1.0",
+    "city_id": "harbor-city",
+    "building_id": "lantern-works",
+    "destination_id": "clinic",
+    "computed_at": "2030-01-10T09:00:00-02:00",
+    "service_date": "2030-01-15",
+    "arrive_by": "07:30",
+    "provider": {
+      "id": "synthetic-timetable",
+      "name": "Synthetic timetable",
+      "data_as_of": "2030-01-02",
+      "attribution": null
+    },
+    "options": [
+      {
+        "id": "bus",
+        "door_to_door": {
+          "best": 30,
+          "typical": 34,
+          "worst": 49
+        },
+        "worst_basis": "observed_range",
+        "evidence": "measured",
+        "depart_at": "06:50",
+        "arrive_at": "07:24",
+        "transfers": 0,
+        "walk_minutes": 6,
+        "legs": [
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Home",
+            "to": "Kiln Lane",
+            "minutes": {
+              "best": 2,
+              "typical": 2,
+              "worst": 3
+            },
+            "color": null,
+            "path": null
+          },
+          {
+            "mode": "bus",
+            "line": "14",
+            "from": "Kiln Lane",
+            "to": "Clinic Square",
+            "minutes": {
+              "best": 22,
+              "typical": 25,
+              "worst": 38
+            },
+            "color": "#8A5A00",
+            "path": null
+          },
+          {
+            "mode": "walk",
+            "line": null,
+            "from": "Clinic Square",
+            "to": "Clinic",
+            "minutes": {
+              "best": 4,
+              "typical": 4,
+              "worst": 5
+            },
+            "color": null,
+            "path": null
+          }
+        ],
+        "disruptions": []
+      }
+    ],
+    "note": null
+  }
+]

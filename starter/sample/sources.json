@@ -1,0 +1,99 @@
+[
+ {
+  "schema_version": "1.0",
+  "id": "sample-leasing",
+  "name": "Sample leasing list",
+  "city_ids": [
+   "port-linden"
+  ],
+  "kind": "official_building",
+  "homepage": "https://example.com/port-linden",
+  "access": {
+   "method": "user_export",
+   "permission": "permitted",
+   "automated": false,
+   "basis": "Invented for the sample city.",
+   "docs_url": null,
+   "terms_url": null,
+   "reviewed_on": "2027-01-05"
+  },
+  "requires_env": [],
+  "limits": {
+   "min_interval_minutes": null,
+   "max_requests_per_day": null,
+   "retention": null
+  },
+  "coverage": {
+   "complete": true,
+   "building_ids": [
+    "quill-tower",
+    "canal-house",
+    "lantern-court"
+   ],
+   "note": null
+  },
+  "attribution": null
+ },
+ {
+  "schema_version": "1.0",
+  "id": "sample-portal",
+  "name": "Sample portal alert",
+  "city_ids": [
+   "port-linden"
+  ],
+  "kind": "portal",
+  "homepage": "https://example.com/port-linden",
+  "access": {
+   "method": "email_alert",
+   "permission": "permitted",
+   "automated": false,
+   "basis": "Invented for the sample city.",
+   "docs_url": null,
+   "terms_url": null,
+   "reviewed_on": "2027-01-05"
+  },
+  "requires_env": [],
+  "limits": {
+   "min_interval_minutes": null,
+   "max_requests_per_day": null,
+   "retention": null
+  },
+  "coverage": {
+   "complete": false,
+   "building_ids": [],
+   "note": "Lists some homes, never all of them."
+  },
+  "attribution": null
+ },
+ {
+  "schema_version": "1.0",
+  "id": "by-hand",
+  "name": "Added by hand",
+  "city_ids": [
+   "port-linden"
+  ],
+  "kind": "user",
+  "homepage": "https://example.com/port-linden",
+  "access": {
+   "method": "manual_entry",
+   "permission": "permitted",
+   "automated": false,
+   "basis": "Typed in by the person searching.",
+   "docs_url": null,
+   "terms_url": null,
+   "reviewed_on": "2027-01-05"
+  },
+  "requires_env": [],
+  "limits": {
+   "min_interval_minutes": null,
+   "max_requests_per_day": null,
+   "retention": null
+  },
+  "coverage": {
+   "complete": false,
+   "building_ids": [],
+   "note": null
+  },
+  "attribution": null
+ }
+]

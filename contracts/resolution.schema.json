@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "resolution.schema.json",
+  "title": "Resolution",
+  "description": "The person's own answer for one fact about one home, kept apart from what sources said. It never changes an observation, and removing it brings the question back.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "listing_id", "field", "value", "basis", "learned_on", "decided_at", "note", "evidence", "rent"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "listing_id": { "$ref": "common.schema.json#/$defs/id" },
+    "field": { "enum": ["rent.lease_months", "size.area"] },
+    "value": { "type": "number", "exclusiveMinimum": 0, "description": "Months, or floor area in the city's unit. One number the person is sure of." },
+    "basis": { "enum": ["asked", "in_writing", "seen"], "description": "How the person knows: they asked the building or agent, have it in writing, or checked it themselves. There is no value for a guess." },
+    "learned_on": { "$ref": "common.schema.json#/$defs/date" },
+    "decided_at": { "$ref": "common.schema.json#/$defs/timestamp", "description": "When the person settled it. What each source had said by then is in evidence." },
+    "note": { "type": ["string", "null"], "minLength": 1 },
+    "evidence": {
+      "type": "array",
+      "description": "What every source had said about this fact when the person settled it, so that anything new can be told apart.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "value", "words", "observed_at", "latest"],
+        "properties": {
+          "source_id": { "anyOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "type": "null" }] },
+          "value": { "type": ["number", "null"] },
+          "words": { "type": ["string", "null"], "minLength": 1 },
+          "observed_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+          "latest": { "type": "boolean", "description": "Whether this was the source's latest word at the time." }
+        }
+      }
+    },
+    "rent": {
+      "description": "The rent shown when a lease length was settled. A lease goes with its rent. Null for other fields, or when no rent was known.",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field", "amount", "source_id", "observed_at"],
+          "properties": {
+            "field": { "enum": ["rent.gross", "rent.net_effective"] },
+            "amount": { "type": "number", "minimum": 0 },
+            "source_id": { "anyOf": [{ "$ref": "common.schema.json#/$defs/id" }, { "type": "null" }] },
+            "observed_at": { "$ref": "common.schema.json#/$defs/timestamp" }
+          }
+        },
+        { "type": "null" }
+      ]
+    }
+  }
+}

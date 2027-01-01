@@ -1,0 +1,36 @@
+[
+  {
+    "schema_version": "1.0",
+    "city_id": "harbor-city",
+    "building_id": "gull-tower",
+    "kind": "flood_zone",
+    "dataset_id": "flood-map",
+    "as_of": "2030-01-01",
+    "match": {
+      "method": "footprint",
+      "confidence": "confirmed",
+      "note": null
+    },
+    "finding": "concern",
+    "summary": "Part of the lot is inside the mapped flood zone.",
+    "caveat": "The map covers lots, not individual homes. Ask about past flooding.",
+    "url": null
+  },
+  {
+    "schema_version": "1.0",
+    "city_id": "harbor-city",
+    "building_id": "quay-house",
+    "kind": "building_facts",
+    "dataset_id": "footprints",
+    "as_of": "2030-01-01",
+    "match": {
+      "method": "address",
+      "confidence": "rejected",
+      "note": "The record is a one-story shed, so the address lookup found another building."
+    },
+    "finding": "unknown",
+    "summary": "No usable record.",
+    "caveat": "Look the building up by its official number.",
+    "url": null
+  }
+]

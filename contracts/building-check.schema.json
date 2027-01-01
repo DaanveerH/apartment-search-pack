@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "building-check.schema.json",
+  "title": "Building check",
+  "description": "Provisional. What one public dataset says about one building, and how sure we are it is the right building. Shown beside the shortlist, never part of the score.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "city_id",
+    "building_id",
+    "kind",
+    "dataset_id",
+    "as_of",
+    "match",
+    "finding",
+    "summary",
+    "caveat",
+    "url"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "city_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "building_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "kind": {
+      "enum": [
+        "building_facts",
+        "housing_violations",
+        "flood_zone",
+        "contaminated_site",
+        "noise_complaints",
+        "construction",
+        "other"
+      ]
+    },
+    "dataset_id": {
+      "$ref": "common.schema.json#/$defs/id",
+      "description": "A dataset in the city pack."
+    },
+    "as_of": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "confidence",
+        "note"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "official_id",
+            "footprint",
+            "address",
+            "distance"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "confirmed",
+            "likely",
+            "rejected"
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "finding": {
+      "description": "'no_record' means the dataset lists nothing. It never means safe.",
+      "enum": [
+        "concern",
+        "no_record",
+        "information",
+        "unknown"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "caveat": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What this dataset cannot tell you."
+    },
+    "url": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

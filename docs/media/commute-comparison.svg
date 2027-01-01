@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="610" viewBox="0 80 1440 610" role="img" aria-labelledby="title description" stroke-linejoin="round">
+<title id="title">Missed departures and the 40-minute limit</title><desc id="description">Fictional door-to-door commutes. A takes 22 minutes by ferry plus 26 minutes if the first ferry is missed, for 48 minutes. B takes 28 minutes by tram plus 8 minutes after a missed tram, for 36 minutes. Only B meets the limit.</desc>
+<rect x="0" y="0" width="1440" height="810" rx="0" fill="#fff5dc"/>
+<polyline fill="none" stroke="#0c2333" stroke-width="3" points="1034,263 1034,569" stroke-dasharray="6 6"/>
+<text x="1034" y="247" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#0c2333" letter-spacing="2">40 MIN LIMIT</text>
+<text x="1290" y="247" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#0c2333" letter-spacing="2">TOTAL</text>
+<text x="79" y="357" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="start" fill="#0c2333">A   Ferry</text>
+<rect x="314" y="298" width="864" height="90" rx="15" fill="#0c2333"/>
+<rect x="318" y="302" width="388" height="82" rx="11" fill="#ffd065"/>
+<text x="334" y="356" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="start" fill="#0c2333">22 min</text>
+<g transform="translate(944,343) scale(1.0000)" opacity="1.000">
+<text x="0" y="12" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#fff8e8">+26</text>
+</g>
+<polyline fill="none" stroke="#fff8e8" stroke-width="3" points="1034,298 1034,388" stroke-dasharray="6 6"/>
+<g transform="translate(1290,343) scale(1.0000)" opacity="1.000">
+<text x="0" y="12" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" text-anchor="middle" fill="#0c2333">48 min</text>
+</g>
+<text x="79" y="511" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" text-anchor="start" fill="#0c2333">B   Tram</text>
+<rect x="314" y="452" width="648" height="90" rx="15" fill="#0c2333"/>
+<rect x="318" y="456" width="496" height="82" rx="11" fill="#66efd1"/>
+<text x="334" y="510" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" text-anchor="start" fill="#0c2333">28 min</text>
+<g transform="translate(890,497) scale(1.0000)" opacity="1.000">
+<text x="0" y="12" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" text-anchor="middle" fill="#fff8e8">+8</text>
+</g>
+<g transform="translate(1290,497) scale(1.0000)" opacity="1.000">
+<text x="0" y="12" font-family="Arial, Helvetica, sans-serif" font-size="35" font-weight="700" text-anchor="middle" fill="#0c2333">36 min</text>
+</g>
+<rect x="350" y="608" width="28" height="28" rx="5" fill="#efba55"/>
+<rect x="364" y="608" width="14" height="28" rx="3" fill="#4ad8b3"/>
+<text x="395" y="632" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" fill="#0c2333">Typical trip</text>
+<rect x="764" y="608" width="28" height="28" rx="5" fill="#0c2333"/>
+<text x="809" y="632" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="400" text-anchor="start" fill="#0c2333">Extra wait</text>
+<rect x="0" y="680" width="1440" height="10" rx="0" fill="#0c2333"/>
+<text x="72" y="155" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#0c2333" letter-spacing="2">FICTIONAL COMMUTES</text>
+<text x="1368" y="160" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" text-anchor="end" fill="#0c2333">What if you miss one departure?</text>
+</svg>

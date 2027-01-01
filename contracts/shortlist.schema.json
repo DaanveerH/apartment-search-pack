@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shortlist.schema.json",
+  "title": "Shortlist",
+  "description": "Homes judged against one set of preferences, with every point and every open question explained.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "city_id",
+    "preferences_id",
+    "generated_at",
+    "entries",
+    "changes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "city_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "preferences_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "generated_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "listing_id",
+          "rank",
+          "verdict",
+          "gates",
+          "score",
+          "score_parts",
+          "monthly_cost",
+          "interest",
+          "note"
+        ],
+        "properties": {
+          "listing_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "rank": {
+            "description": "Fit, then check, then miss; higher score first within each; then listing id.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "verdict": {
+            "enum": [
+              "fit",
+              "check",
+              "miss"
+            ],
+            "description": "miss: a gate is false. check: none is false but one is null. fit: all true."
+          },
+          "gates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "result",
+                "note"
+              ],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "^(availability|budget|qualify|move_in|lease|bedrooms|size|area|excluded|feature:[a-z_]+|commute:[a-z0-9._:-]+)$"
+                },
+                "result": {
+                  "$ref": "common.schema.json#/$defs/tri"
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "answered_by": {
+                  "const": "you",
+                  "description": "Present when the result rests on the person's own answer instead of a source. See the resolution contract."
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "over_limits": {
+            "type": "array",
+            "description": "Limits this home is above that only mark it, because the person chose not to rule such homes out. They do not affect the verdict.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "note"
+              ],
+              "properties": {
+                "key": {
+                  "enum": [
+                    "budget",
+                    "qualify"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "score_parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "label",
+                "points",
+                "max",
+                "note"
+              ],
+              "properties": {
+                "key": {
+                  "$ref": "common.schema.json#/$defs/id"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "points": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "monthly_cost": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "interest": {
+            "enum": [
+              "none",
+              "interested",
+              "favorite",
+              "visiting",
+              "passed"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "at",
+          "type",
+          "listing_id",
+          "source_id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "at": {
+            "$ref": "common.schema.json#/$defs/timestamp"
+          },
+          "type": {
+            "enum": [
+              "new",
+              "price",
+              "status",
+              "gone",
+              "back",
+              "note"
+            ]
+          },
+          "listing_id": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_id": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "What moved since earlier checks, newest first."
+    }
+  }
+}

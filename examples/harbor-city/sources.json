@@ -1,0 +1,161 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "gull-tower-api",
+    "name": "Gull Tower leasing API",
+    "city_ids": [
+      "harbor-city"
+    ],
+    "kind": "official_building",
+    "homepage": "https://gull-tower-api.example.com",
+    "access": {
+      "method": "documented_api",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "The building publishes developer documentation and its terms allow personal use.",
+      "docs_url": "https://gull-tower-api.example.com/developers",
+      "terms_url": "https://gull-tower-api.example.com/terms",
+      "reviewed_on": "2030-01-05"
+    },
+    "requires_env": [
+      "GULL_TOWER_API_KEY"
+    ],
+    "limits": {
+      "min_interval_minutes": 60,
+      "max_requests_per_day": null,
+      "retention": "Keep no more than 30 days."
+    },
+    "coverage": {
+      "complete": true,
+      "building_ids": [
+        "gull-tower"
+      ],
+      "note": null
+    },
+    "attribution": "Listings from Gull Tower"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "harbor-feed",
+    "name": "Harbor Rentals feed",
+    "city_ids": [
+      "harbor-city"
+    ],
+    "kind": "aggregator",
+    "homepage": "https://harbor-feed.example.com",
+    "access": {
+      "method": "public_feed",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "The site publishes this RSS feed for readers.",
+      "docs_url": "https://harbor-feed.example.com/developers",
+      "terms_url": "https://harbor-feed.example.com/terms",
+      "reviewed_on": "2030-01-05"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 120,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "New listings only, so a missing home means nothing."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "bigportal",
+    "name": "Big Portal",
+    "city_ids": [
+      "harbor-city"
+    ],
+    "kind": "portal",
+    "homepage": "https://bigportal.example.com",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "No public API was found and the terms were not reviewed. Open it by hand.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": null
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": null
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "my-export",
+    "name": "Listings I exported",
+    "city_ids": [
+      "harbor-city"
+    ],
+    "kind": "user",
+    "homepage": null,
+    "access": {
+      "method": "user_export",
+      "permission": "permitted",
+      "automated": false,
+      "basis": "The person exported this file from their own account and chose it here.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": null
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": null
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "typed-in",
+    "name": "Added by hand",
+    "city_ids": [
+      "harbor-city"
+    ],
+    "kind": "user",
+    "homepage": null,
+    "access": {
+      "method": "manual_entry",
+      "permission": "permitted",
+      "automated": false,
+      "basis": "Typed in by the person.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": null
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": null
+    },
+    "attribution": null
+  }
+]

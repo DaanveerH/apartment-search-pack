@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "id": "hpd-buildings",
+  "name": "HPD Buildings",
+  "city_ids": ["new-york-city"],
+  "kind": "public_dataset",
+  "homepage": "https://data.cityofnewyork.us/d/kj4p-ruqc",
+  "access": {
+    "method": "documented_api",
+    "permission": "permitted",
+    "automated": true,
+    "basis": "NYC Open Data permits reuse of published datasets. Use the public Socrata 2.x API for building identifiers only.",
+    "docs_url": "https://dev.socrata.com/docs/endpoints.html",
+    "terms_url": "https://www.nyc.gov/main/terms-of-use",
+    "reviewed_on": "2026-12-31"
+  },
+  "requires_env": [],
+  "limits": {
+    "min_interval_minutes": 1440,
+    "max_requests_per_day": 1,
+    "retention": "Do not store raw responses."
+  },
+  "coverage": {
+    "complete": false,
+    "building_ids": [],
+    "note": "Buildings within HPD jurisdiction. Missing and multiple matches are inconclusive."
+  },
+  "attribution": "NYC Open Data, Department of Housing Preservation and Development, Buildings (kj4p-ruqc)."
+}

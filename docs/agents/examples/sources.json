@@ -1,0 +1,101 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "p-desk",
+    "name": "Pavilion leasing sheet",
+    "city_ids": [
+      "lumen-bay"
+    ],
+    "kind": "official_building",
+    "homepage": "https://pavilion.example/",
+    "access": {
+      "method": "manual_entry",
+      "permission": "permitted",
+      "automated": false,
+      "basis": "Fictional unit sheet supplied for manual review only.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": "2030-05-01"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": "Fictional exercise only."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [
+        "p"
+      ],
+      "note": "Only one unit was supplied. No inventory completeness claim."
+    },
+    "attribution": "Pavilion leasing sheet"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "bay-export",
+    "name": "Bay Homes export",
+    "city_ids": [
+      "lumen-bay"
+    ],
+    "kind": "portal",
+    "homepage": "https://homes.example/",
+    "access": {
+      "method": "user_export",
+      "permission": "permitted",
+      "automated": false,
+      "basis": "Renter supplied a fictional export for this comparison. No automated access.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": "2030-05-01"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": "Fictional exercise only."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [
+        "p"
+      ],
+      "note": "Only one unit was supplied. No inventory completeness claim."
+    },
+    "attribution": "Bay Homes export"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "directory",
+    "name": "Unreviewed directory",
+    "city_ids": [
+      "lumen-bay"
+    ],
+    "kind": "portal",
+    "homepage": "https://guide.example/",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Discovery lead only. No terms or programmatic permission established.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": "2030-05-01"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": "Fictional exercise only."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [
+        "p"
+      ],
+      "note": "Only one unit was supplied. No inventory completeness claim."
+    },
+    "attribution": "Unreviewed directory"
+  }
+]

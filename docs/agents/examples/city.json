@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "id": "lumen-bay",
+  "name": "Lumen Bay",
+  "synthetic": true,
+  "country": "ZZ",
+  "timezone": "UTC",
+  "locale": "en-US",
+  "currency": "USD",
+  "area_unit": "sqft",
+  "center": {
+    "lat": 0.18,
+    "lng": -22.4
+  },
+  "bounds": {
+    "south": 0.13,
+    "west": -22.44,
+    "north": 0.22,
+    "east": -22.34
+  },
+  "neighborhoods": [
+    {
+      "id": "quay",
+      "name": "Quay",
+      "location": {
+        "lat": 0.18,
+        "lng": -22.4
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "stop-a",
+      "name": "Public stop A",
+      "kind": "stop",
+      "location": {
+        "lat": 0.194,
+        "lng": -22.376
+      }
+    },
+    {
+      "id": "stop-b",
+      "name": "Public stop B",
+      "kind": "stop",
+      "location": {
+        "lat": 0.158,
+        "lng": -22.369
+      }
+    }
+  ],
+  "travel_modes": [
+    "walk",
+    "bus",
+    "bikeshare",
+    "ferry"
+  ],
+  "disruptions": [],
+  "datasets": [
+    {
+      "id": "practice-trips",
+      "kind": "timetable",
+      "name": "Fictional routes and timing notes",
+      "url": null,
+      "license": "Fictional example only",
+      "attribution": "Fictional May 7 timetable. Only the public bus and ferry segments have paths.",
+      "as_of": "2030-05-01",
+      "valid_until": null,
+      "path": null
+    },
+    {
+      "id": "practice-blocks",
+      "kind": "building_footprints",
+      "name": "Fictional block plan and floor counts",
+      "url": null,
+      "license": "Fictional example only",
+      "attribution": "Lumen Bay fictional block plan, May 1, 2030. Six floors at an assumed 3 m per floor.",
+      "as_of": "2030-05-01",
+      "valid_until": null,
+      "path": "footprints.geojson"
+    }
+  ],
+  "rental_notes": []
+}

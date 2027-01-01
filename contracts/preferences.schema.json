@@ -1,0 +1,537 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "preferences.schema.json",
+  "title": "Search preferences",
+  "description": "The result of the preference interview. Private: real ones live only in the workspace folder.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "city_id",
+    "updated_at",
+    "people",
+    "budget",
+    "move_in",
+    "lease_months",
+    "bedrooms",
+    "min_area",
+    "areas",
+    "wants",
+    "destinations",
+    "preferred_buildings",
+    "excluded_homes",
+    "weights",
+    "show_unconfirmed",
+    "contact",
+    "assumptions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "city_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "updated_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "people": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "comfort_max",
+        "hard_max",
+        "qualify_max",
+        "basis",
+        "include_required_fees"
+      ],
+      "properties": {
+        "currency": {
+          "$ref": "common.schema.json#/$defs/currency"
+        },
+        "comfort_max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "hard_max": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The most the household wants to pay. over_limit says what happens to a home above it."
+        },
+        "over_limit": {
+          "enum": [
+            "flag",
+            "rule_out"
+          ],
+          "description": "What happens to a home above hard_max or qualify_max. flag: it stays and is marked. rule_out: its gate is false. Absent means flag."
+        },
+        "qualify_max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Highest listed rent the household expects to qualify for. Store the result, not the income behind it."
+        },
+        "basis": {
+          "enum": [
+            "gross",
+            "net_effective"
+          ]
+        },
+        "include_required_fees": {
+          "type": "boolean"
+        }
+      }
+    },
+    "move_in": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "earliest",
+        "latest"
+      ],
+      "properties": {
+        "earliest": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latest": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "lease_months": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "strength": {
+          "enum": [
+            "must",
+            "prefer"
+          ],
+          "description": "must: a lease known to be outside these lengths rules the home out, and one that is not known is a question. prefer: it only moves the score. Absent means prefer."
+        }
+      }
+    },
+    "bedrooms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "min_area": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "min_area_strength": {
+      "enum": [
+        "must",
+        "prefer"
+      ],
+      "description": "must: a home known to be smaller than min_area is ruled out, and one whose size is not known is a question. prefer: size only moves the score. Absent means prefer."
+    },
+    "areas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "only",
+        "prefer",
+        "avoid",
+        "exclude"
+      ],
+      "properties": {
+        "only": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "prefer": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "description": "'only' and 'exclude' are vetoes. 'prefer' and 'avoid' move the score."
+    },
+    "wants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature",
+          "accept",
+          "strength"
+        ],
+        "properties": {
+          "feature": {
+            "enum": [
+              "outdoor",
+              "laundry",
+              "view",
+              "elevator",
+              "step_free",
+              "pets",
+              "furnished",
+              "cooling",
+              "dishwasher",
+              "parking"
+            ]
+          },
+          "accept": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "strength": {
+            "$ref": "common.schema.json#/$defs/strength"
+          }
+        }
+      }
+    },
+    "destinations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label",
+          "person_id",
+          "location",
+          "arrive_by",
+          "days",
+          "strength",
+          "max_typical_minutes",
+          "max_worst_case_minutes",
+          "allowed_modes",
+          "allow_mixed",
+          "max_transfers",
+          "max_walk_minutes"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "person_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "location": {
+            "$ref": "common.schema.json#/$defs/point"
+          },
+          "arrive_by": {
+            "anyOf": [
+              {
+                "$ref": "common.schema.json#/$defs/clock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "mon",
+                "tue",
+                "wed",
+                "thu",
+                "fri",
+                "sat",
+                "sun"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "strength": {
+            "$ref": "common.schema.json#/$defs/strength"
+          },
+          "max_typical_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "max_worst_case_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "description": "Slowest acceptable trip on a bad day. Null means the person set no bound."
+          },
+          "allowed_modes": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/mode"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "allow_mixed": {
+            "type": "boolean",
+            "description": "Whether one trip may combine two or more modes besides walking, such as bikeshare and ferry."
+          },
+          "max_transfers": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "max_walk_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "Total walking inside a trip that uses another mode."
+          }
+        }
+      }
+    },
+    "preferred_buildings": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "excluded_homes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "building_id",
+          "unit",
+          "reason"
+        ],
+        "properties": {
+          "building_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cost",
+        "commute",
+        "features",
+        "space",
+        "timing",
+        "area"
+      ],
+      "properties": {
+        "cost": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "commute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "features": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "space": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "timing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "area": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        }
+      }
+    },
+    "show_unconfirmed": {
+      "type": "boolean"
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "drafts_enabled",
+        "signature",
+        "follow_up_after_days"
+      ],
+      "properties": {
+        "drafts_enabled": {
+          "type": "boolean",
+          "description": "Off until the person turns it on. Drafts are never sent by this system."
+        },
+        "signature": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "follow_up_after_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "note"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "description": "Values filled in without an answer. Shown to the person until confirmed."
+    }
+  }
+}

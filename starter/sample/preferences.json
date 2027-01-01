@@ -1,0 +1,163 @@
+{
+ "schema_version": "1.0",
+ "id": "sample-search",
+ "city_id": "port-linden",
+ "updated_at": "2027-01-05T09:30:00+00:00",
+ "people": [
+  {
+   "id": "robin",
+   "label": "Robin"
+  },
+  {
+   "id": "sam",
+   "label": "Sam"
+  }
+ ],
+ "budget": {
+  "currency": "USD",
+  "comfort_max": 3200,
+  "hard_max": 3700,
+  "over_limit": "rule_out",
+  "qualify_max": 4000,
+  "basis": "net_effective",
+  "include_required_fees": true
+ },
+ "move_in": {
+  "earliest": "2027-02-01",
+  "latest": "2027-03-15"
+ },
+ "lease_months": {
+  "min": 12,
+  "max": null
+ },
+ "bedrooms": {
+  "min": 1,
+  "max": 2
+ },
+ "min_area": 550,
+ "areas": {
+  "only": [],
+  "prefer": [
+   "quill-point"
+  ],
+  "avoid": [
+   "low-meadow"
+  ],
+  "exclude": []
+ },
+ "wants": [
+  {
+   "feature": "pets",
+   "accept": [
+    "allowed",
+    "limited"
+   ],
+   "strength": "must"
+  },
+  {
+   "feature": "laundry",
+   "accept": [
+    "in_unit"
+   ],
+   "strength": "prefer"
+  },
+  {
+   "feature": "outdoor",
+   "accept": [
+    "private"
+   ],
+   "strength": "prefer"
+  },
+  {
+   "feature": "view",
+   "accept": [
+    "yes"
+   ],
+   "strength": "prefer"
+  }
+ ],
+ "destinations": [
+  {
+   "id": "library",
+   "label": "Harbor Library",
+   "person_id": "robin",
+   "location": {
+    "lat": 12.00208,
+    "lng": -44.997888
+   },
+   "arrive_by": "09:00",
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri"
+   ],
+   "strength": "must",
+   "max_typical_minutes": 22,
+   "max_worst_case_minutes": 30,
+   "allowed_modes": [
+    "walk",
+    "bikeshare",
+    "tram",
+    "bus",
+    "ferry"
+   ],
+   "allow_mixed": true,
+   "max_transfers": 1,
+   "max_walk_minutes": 12
+  },
+  {
+   "id": "workshop",
+   "label": "Eastbank Workshop",
+   "person_id": "sam",
+   "location": {
+    "lat": 12.004702,
+    "lng": -44.984939
+   },
+   "arrive_by": "08:30",
+   "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu"
+   ],
+   "strength": "must",
+   "max_typical_minutes": 26,
+   "max_worst_case_minutes": 38,
+   "allowed_modes": [
+    "walk",
+    "tram",
+    "bus",
+    "ferry"
+   ],
+   "allow_mixed": true,
+   "max_transfers": 1,
+   "max_walk_minutes": 12
+  }
+ ],
+ "preferred_buildings": [
+  "quill-tower"
+ ],
+ "excluded_homes": [],
+ "weights": {
+  "cost": 8,
+  "commute": 8,
+  "features": 6,
+  "space": 4,
+  "timing": 3,
+  "area": 4
+ },
+ "show_unconfirmed": true,
+ "contact": {
+  "drafts_enabled": false,
+  "signature": null,
+  "follow_up_after_days": 3
+ },
+ "assumptions": [
+  {
+   "field": "min_area",
+   "note": "Nobody gave a smallest size, so 550 sq ft was assumed."
+  }
+ ]
+}

@@ -1,0 +1,1046 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "nyc-open-data-building-records",
+    "name": "NYC Open Data property and building records",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "access": {
+      "method": "documented_api",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "NYC Open Data allows reuse under the city's terms, and public Socrata 2.x queries returned field names without credentials at review. Exclude contact details, narrative text and unit-level identifiers from outputs. No guaranteed quota was established.",
+      "docs_url": "https://www.nyc.gov/opendata/get-started/user-guides/filtering-and-exporting-open-data",
+      "terms_url": "https://www.nyc.gov/main/terms-of-use",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1440,
+      "max_requests_per_day": null,
+      "retention": "Keep the dataset ID, reference period and retrieval date. Exclude contact details, narrative text and unit-level identifiers from public outputs."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "PLUTO, building footprints, HPD buildings and multiple dwelling registrations cover the five boroughs; lot totals need not describe one structure."
+    },
+    "attribution": "City of New York / NYC Open Data"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "nyc-open-data-condition-records",
+    "name": "NYC Open Data building condition and permit records",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "access": {
+      "method": "documented_api",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "NYC Open Data allows reuse under the city's terms, and public Socrata 2.x queries returned field names without credentials at review. These are reports and filings, not findings of current conditions; align time windows and confirm the building ID. No guaranteed quota was established.",
+      "docs_url": "https://www.nyc.gov/opendata/get-started/user-guides/filtering-and-exporting-open-data",
+      "terms_url": "https://www.nyc.gov/main/terms-of-use",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1440,
+      "max_requests_per_day": null,
+      "retention": "Keep the dataset ID, reference period and retrieval date. Exclude contact details, narrative text and unit-level identifiers from public outputs."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "HPD complaints, violations and bedbug reports, NYC311 service requests, and DOB NOW and BIS permit records cover the five boroughs within each agency's jurisdiction."
+    },
+    "attribution": "City of New York / NYC Open Data"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "nyc-open-data-housing-connect",
+    "name": "NYC Open Data Housing Connect lotteries",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "access": {
+      "method": "documented_api",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "NYC Open Data allows reuse under the city's terms, and zero-row queries of both lottery tables returned field names without credentials at review. Data describes advertised opportunities since July 2020; verify current deadlines and eligibility on Housing Connect.",
+      "docs_url": "https://www.nyc.gov/opendata/get-started/user-guides/filtering-and-exporting-open-data",
+      "terms_url": "https://www.nyc.gov/main/terms-of-use",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1440,
+      "max_requests_per_day": null,
+      "retention": "Keep the dataset ID, reference period and retrieval date."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Two monthly tables, by lottery and by building. Mini-lotteries and Mitchell-Lama waiting-list lotteries are excluded."
+    },
+    "attribution": "City of New York / NYC Open Data"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "nyc-open-data-bike-routes",
+    "name": "NYC Open Data DOT bike routes",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.nyc.gov/opendata/get-started/FAQs",
+    "access": {
+      "method": "documented_api",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "NYC Open Data allows reuse under the city's terms, and a zero-row query returned field names without credentials at review. A mapped lane alone cannot establish a connected or currently passable route.",
+      "docs_url": "https://www.nyc.gov/opendata/get-started/user-guides/filtering-and-exporting-open-data",
+      "terms_url": "https://www.nyc.gov/main/terms-of-use",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1440,
+      "max_requests_per_day": null,
+      "retention": "Keep the dataset ID, reference period and retrieval date."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Five-borough GIS dataset listed for annual updates; inspect segment geometry, direction, status and retirement dates."
+    },
+    "attribution": "NYC Department of Transportation / NYC Open Data"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "nyc-open-data-stormwater",
+    "name": "NYC Stormwater GIS file",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://data.cityofnewyork.us/d/9i7c-xyvv",
+    "access": {
+      "method": "user_export",
+      "permission": "permitted",
+      "automated": false,
+      "basis": "Published as a separate user export under NYC Open Data rules. The inventory listed annual updates but showed a 2024-07-03 data date at review; check the map vintage and scenario before using it.",
+      "docs_url": "https://www.nyc.gov/opendata/get-started/user-guides/filtering-and-exporting-open-data",
+      "terms_url": "https://www.nyc.gov/main/terms-of-use",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Stormwater GIS file; neither the flood map nor this file predicts flooding inside a particular home."
+    },
+    "attribution": "City of New York / NYC Open Data"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "geosearch",
+    "name": "NYC Planning GeoSearch",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://geosearch.planninglabs.nyc/",
+    "access": {
+      "method": "documented_api",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Documented search and autocomplete worked without a key in examples, but pricing, bulk limits and retention terms were not established. Keep private queries local and check ambiguous matches against the borough and building before assigning an ID.",
+      "docs_url": "https://geosearch.planninglabs.nyc/docs/",
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": "Keep private queries local; retention terms were not established."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Searches the city's Property Address Directory; a point on a parcel may be far from the usable entrance."
+    },
+    "attribution": "NYC Department of City Planning"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "rentcast",
+    "name": "RentCast long-term rental listings",
+    "city_ids": ["new-york-city"],
+    "kind": "aggregator",
+    "homepage": "https://developers.rentcast.io/reference/rental-listings-long-term",
+    "access": {
+      "method": "documented_api",
+      "permission": "permission_required",
+      "automated": false,
+      "basis": "Requires an account, active plan and API key. Pricing at review was 50 free requests per month then $0.20 per request, with no hard monthly cap, so enforce a request budget locally. The license permits storage and analysis subject to restrictions; omit contact fields.",
+      "docs_url": "https://developers.rentcast.io/reference/getting-started-guide",
+      "terms_url": "https://www.rentcast.io/terms-api",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": ["RENTCAST_API_KEY"],
+    "limits": {
+      "min_interval_minutes": 1,
+      "max_requests_per_day": null,
+      "retention": "Limit fields to those needed for comparison; omit contact fields."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "US residential offerings; NYC unit coverage and accuracy by borough are unmeasured. Search pages hold up to 500 results and a listing marked active can already be leased."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "rebny-rls",
+    "name": "REBNY Residential Listing Service",
+    "city_ids": ["new-york-city"],
+    "kind": "aggregator",
+    "homepage": "https://www.rebny.com/rls/",
+    "access": {
+      "method": "partner_feed",
+      "permission": "permission_required",
+      "automated": false,
+      "basis": "Requires an approved provider or direct license covering the proposed use; hold without one. Fees, credentials and permitted fields depend on the agreement, and independent or unlisted rentals may be absent.",
+      "docs_url": "https://www.rebny.com/rls-technical-solutions/",
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Exclusive listings shared among participating residential brokerages; IDX, VOW and internal feeds have different audiences."
+    },
+    "attribution": "REBNY Residential Listing Service"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "engrain-sightmap",
+    "name": "Engrain SightMap",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": null,
+    "access": {
+      "method": "partner_feed",
+      "permission": "permission_required",
+      "automated": false,
+      "basis": "Partner documentation covers floor plans, units and expenses, but the license ties access to an approved product and key for authorized staff, with fees by agreement. Viewing a leasing map grants no API access.",
+      "docs_url": "https://developers.sightmap.com/docs/getting-floorplan-unit-expense-data",
+      "terms_url": "https://www.engrain.com/license-terms-and-conditions",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Only participating properties included in an agreement; no particular NYC portfolio or right to aggregate was established."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "yardi-rentcafe",
+    "name": "Yardi RentCafe",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": null,
+    "access": {
+      "method": "partner_feed",
+      "permission": "permission_required",
+      "automated": false,
+      "basis": "The integration program requires an existing RentCafe client relationship and annual fees by integration, and API terms limit data exchange to the agreed purpose for shared clients. Confirm fields, credentials, price and display rights in the agreement.",
+      "docs_url": "https://www.yardi.com/company/become-an-integration-partner/",
+      "terms_url": "https://resources.yardi.com/legal/rc-api-tou/",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Only participating properties included in an agreement."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "streeteasy",
+    "name": "StreetEasy",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://streeteasy.com/for-rent/nyc",
+    "access": {
+      "method": "link_only",
+      "permission": "not_permitted",
+      "automated": false,
+      "basis": "Public search for NYC rentals. Zillow Group terms prohibit automated queries; browse by hand or use saved-search email alerts.",
+      "docs_url": null,
+      "terms_url": "https://www.zillow.com/corporate/terms-of-use/",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC; a price can omit fees."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "zillow",
+    "name": "Zillow",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.zillow.com/new-york-ny/rentals/",
+    "access": {
+      "method": "link_only",
+      "permission": "not_permitted",
+      "automated": false,
+      "basis": "Public search for NYC rentals within a national portal. Zillow Group terms prohibit automated queries; saved searches and email subscriptions use account settings.",
+      "docs_url": null,
+      "terms_url": "https://www.zillow.com/corporate/terms-of-use/",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC within a national portal; cross-posts can represent one vacancy."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "apartments-com",
+    "name": "Apartments.com",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.apartments.com/new-york-ny/",
+    "access": {
+      "method": "link_only",
+      "permission": "not_permitted",
+      "automated": false,
+      "basis": "Terms restrict copying and unauthorized automated access. Browse property pages and floor plans by hand; a floor plan can cover several units.",
+      "docs_url": null,
+      "terms_url": "https://www.apartments.com/grow/about/terms-of-service",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC inventory; no alert price was verified."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "realtor-com",
+    "name": "Realtor.com",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.realtor.com/apartments/New-York_NY",
+    "access": {
+      "method": "link_only",
+      "permission": "not_permitted",
+      "automated": false,
+      "basis": "Terms require express written permission for automated access. Public web pages can be read by hand for a second look at price and availability; rental alert details were unverified.",
+      "docs_url": null,
+      "terms_url": "https://www.realtor.com/terms-of-service/",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC inventory."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "listings-project",
+    "name": "Listings Project",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.listingsproject.com/real-estate/new-york-city/rentals",
+    "access": {
+      "method": "link_only",
+      "permission": "not_permitted",
+      "automated": false,
+      "basis": "Terms prohibit both manual and automated extraction. Read listings in place; a free membership includes weekly browsing and a newsletter.",
+      "docs_url": null,
+      "terms_url": "https://www.listingsproject.com/terms-of-use",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC rentals and shares."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "leasebreak",
+    "name": "Leasebreak",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.leasebreak.com/",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "User-posted listings for assignments, sublets, shares and shorter terms. Reuse rights were unverified; verify the right to sublet or assign, the remaining term and any approvals.",
+      "docs_url": null,
+      "terms_url": "https://www.leasebreak.com/terms-and-conditions",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC and nearby markets."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "craigslist-new-york",
+    "name": "Craigslist New York",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://newyork.craigslist.org/",
+    "access": {
+      "method": "link_only",
+      "permission": "not_permitted",
+      "automated": false,
+      "basis": "Terms restrict collection and third-party tools. Account-based email alerts can include edits and reposts; check jurisdiction, authenticity and duplication by hand.",
+      "docs_url": null,
+      "terms_url": "https://newyork.craigslist.org/about/terms.of.use/en",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Metro area housing categories."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "tf-cornerstone",
+    "name": "TF Cornerstone availabilities",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://tfc.com/availabilities",
+    "access": {
+      "method": "link_only",
+      "permission": "not_permitted",
+      "automated": false,
+      "basis": "Terms restrict use to personal purposes and prohibit automated monitoring. Only the landing page and indexed public descriptions were verified because the availability search relies on interactive rendering.",
+      "docs_url": null,
+      "terms_url": "https://tfc.com/terms",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Covers TF Cornerstone buildings only."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "two-trees",
+    "name": "Two Trees availabilities",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.twotreesny.com/availabilities",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Automated access terms were unresolved. Only the landing page and indexed public descriptions were verified because the availability search relies on interactive rendering.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Covers Two Trees buildings in Brooklyn and Manhattan."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "related-rentals",
+    "name": "Related Rentals",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.relatedrentals.com/apartment-rentals/new-york-city",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Site terms must be checked before any reuse; no renter-facing read license or search charge was established.",
+      "docs_url": null,
+      "terms_url": "https://www.relatedrentals.com/terms-use",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Covers the Related NYC portfolio, including Manhattan."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "housing-connect",
+    "name": "NYC Housing Connect",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://housingconnect.nyc.gov/PublicWeb/",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Manual discovery and application portal for five-borough rentals, re-rentals and homeownership opportunities; applications use NYC.ID and applying for city-subsidized affordable housing is free. No automated access path was verified, and applicant information must not be collected.",
+      "docs_url": "https://www.nyc.gov/site/hpd/services-and-information/housing-connect-rentals.page",
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Read the current notice for household size, income band and closing date; selection can take months."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "hpd-re-rentals",
+    "name": "HPD and HDC re-rental directories",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.nyc.gov/site/hpd/services-and-information/find-affordable-housing-re-rentals.page",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Public guidance and directory pages for city-supported housing returning to market, including HDC re-rentals at https://www.nychdc.com/find-re-rentals. Individual developments have different processes and a directory entry alone does not establish a vacancy.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "City-supported housing returning to market."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "hpd-mitchell-lama",
+    "name": "HPD Mitchell-Lama program",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.nyc.gov/site/hpd/services-and-information/mitchell-lama-program.page",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Public information on city-supervised rentals and co-ops. New lotteries use Housing Connect, the old Mitchell-Lama Connect portal was retired, and a waiting-list opening offers a chance to join a queue.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Check each development's rules and costs separately."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "hpd-voucher-search",
+    "name": "HPD voucher search guide",
+    "city_ids": ["new-york-city"],
+    "kind": "portal",
+    "homepage": "https://www.nyc.gov/site/hpd/services-and-information/section-8-housing-search-resources.page",
+    "access": {
+      "method": "link_only",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "Public NYC guidance on payment standards, utilities and searching with rental assistance. Check the issuing agency's current rules and the city's broker fee guidance.",
+      "docs_url": null,
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Guidance only; not a listing source."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "streeteasy-data-dashboard",
+    "name": "StreetEasy Data Dashboard",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://streeteasy.com/blog/data-dashboard/",
+    "access": {
+      "method": "user_export",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "The public page offers monthly historical reports by borough or neighborhood. Under Zillow Group terms, do not assume automated retrieval or redistribution rights.",
+      "docs_url": null,
+      "terms_url": "https://www.zillow.com/corporate/terms-of-use/",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Monthly historical reports; compare similar unit sizes and periods."
+    },
+    "attribution": null
+  },
+  {
+    "schema_version": "1.0",
+    "id": "hud-fair-market-rents",
+    "name": "HUD Fair Market Rents",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.huduser.gov/portal/datasets/fmr.html",
+    "access": {
+      "method": "public_feed",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "Public schedules and spreadsheets are listed for ingestion; the API needs an account, dataset registration and token, with usage limits under HUD's API terms. A benchmark cannot confirm a specific unit's asking rent or voucher approval.",
+      "docs_url": "https://www.huduser.gov/portal/datasets/fmr.html",
+      "terms_url": "https://www.huduser.gov/portal/dataset/api-terms-of-service.html",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1440,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Annual area-level gross rent benchmarks by bedroom size; pick the correct fiscal year and NYC geography."
+    },
+    "attribution": "U.S. Department of Housing and Urban Development"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "mta-schedules",
+    "name": "MTA GTFS schedules",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.mta.info/schedules",
+    "access": {
+      "method": "public_feed",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "MTA publishes static GTFS files without a key under feed terms that allow access without charge, require feeds to be preserved unchanged and permit subsets. Review separate licensing before distributing an app or using maps, symbols or branding.",
+      "docs_url": "https://www.mta.info/developers",
+      "terms_url": "https://www.mta.info/developers/terms-and-conditions",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 60,
+      "max_requests_per_day": null,
+      "retention": "Preserve feeds unchanged; subsets may be used. Host data off MTA servers if serving others and avoid claims of endorsement, completeness, timeliness or accuracy."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Subway, bus, Long Island Rail Road and Metro-North schedules. The regular subway file omits most temporary changes, bus schedules omit detours, and railroad files incorporate many changes about 7 to 10 days ahead."
+    },
+    "attribution": "Metropolitan Transportation Authority"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "mta-realtime",
+    "name": "MTA GTFS Realtime and service alerts",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://api.mta.info/",
+    "access": {
+      "method": "public_feed",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "Public GTFS Realtime feed checks succeeded without a key. No guaranteed quota, freshness or continuing keyless access was established; warn users if real-time information lags by more than one minute.",
+      "docs_url": "https://api.mta.info/",
+      "terms_url": "https://www.mta.info/developers/terms-and-conditions",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1,
+      "max_requests_per_day": null,
+      "retention": "Avoid claims of endorsement, completeness, timeliness or accuracy."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "GTFS Realtime for subway and commuter rail plus service alerts across modes; the MTA uses some custom protocol extensions."
+    },
+    "attribution": "Metropolitan Transportation Authority"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "mta-bus-time",
+    "name": "MTA Bus Time developer API",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://bt.mta.info/wiki/Developers/Index",
+    "access": {
+      "method": "documented_api",
+      "permission": "permission_required",
+      "automated": false,
+      "basis": "Free developer access requires registration and a key, and approved account access was not tested. Bus alerts in a general feed do not supply vehicle positions or arrival predictions.",
+      "docs_url": "https://bt.mta.info/wiki/Developers/Index",
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": ["MTA_BUS_TIME_API_KEY"],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC buses."
+    },
+    "attribution": "Metropolitan Transportation Authority"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "mta-elevator-escalator",
+    "name": "MTA elevator and escalator feeds",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.mta.info/developers/display-elevators-NYCT",
+    "access": {
+      "method": "documented_api",
+      "permission": "permission_required",
+      "automated": false,
+      "basis": "MTA directs developers to create an account, and exact access entitlements were not tested. Combine equipment IDs, accessible paths and direction notes; estimated repairs may change.",
+      "docs_url": "https://www.mta.info/developers/display-elevators-NYCT",
+      "terms_url": null,
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC subway station equipment and current outages."
+    },
+    "attribution": "Metropolitan Transportation Authority"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "open-ny-subway-geography",
+    "name": "Open NY MTA subway geography",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://data.ny.gov/developers",
+    "access": {
+      "method": "documented_api",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "Open NY terms grant revocable use, restrict improper purposes and prohibit unauthorized collection; use only the published export or API and check permitted use separately before commercial reuse. Public 2.x APIs returned field names without a key or payment.",
+      "docs_url": "https://data.ny.gov/developers",
+      "terms_url": "https://data.ny.gov/dataset/OPEN-NY-Terms-Of-Use/77gx-ii52",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1440,
+      "max_requests_per_day": null,
+      "retention": null
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Stations, complexes and 2024 entrances and exits; treat the entrance file as a snapshot and check closures and step-free access separately."
+    },
+    "attribution": "State of New York / Open NY"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "nyc-ferry-feeds",
+    "name": "NYC Ferry developer feeds",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://www.ferry.nyc/developer-tools/",
+    "access": {
+      "method": "public_feed",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "NYC Ferry publishes its own static GTFS, trip updates and service alerts with no key, fee or quota listed, and public feed access was observed. The developer grant is revocable and nontransferable; limit integration to the supplied tools and review site terms.",
+      "docs_url": "https://www.ferry.nyc/developer-tools/",
+      "terms_url": "https://www.ferry.nyc/legal/",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 60,
+      "max_requests_per_day": null,
+      "retention": "Rights to republish raw feeds or reuse site content and marks were not established."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC Ferry routes only; use a separate feed identifier from MTA and other ferry operators. Missing predictions leave real-time service unknown."
+    },
+    "attribution": "NYC Ferry"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "citibike-gbfs",
+    "name": "Citi Bike GBFS",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://citibikenyc.com/system-data",
+    "access": {
+      "method": "public_feed",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "The live GBFS discovery file and its station and vehicle feeds returned JSON without a key at review, advertising version 2.3 and a 60-second cache interval. The data license is royalty-free and limited and restricts mining and extraction, standalone redistribution, rider identification, endorsements and marks.",
+      "docs_url": "https://citibikenyc.com/system-data",
+      "terms_url": "https://citibikenyc.com/data-sharing-policy",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1,
+      "max_requests_per_day": null,
+      "retention": "Do not redistribute standalone data; check the license before publishing any derived product."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Stations in Manhattan, Brooklyn, Queens and the Bronx plus parts of New Jersey; follow each feed's ttl and treat missing or stale reports as unknown."
+    },
+    "attribution": "Citi Bike"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "citibike-trips",
+    "name": "Citi Bike trip history",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://citibikenyc.com/system-data",
+    "access": {
+      "method": "user_export",
+      "permission": "unclear",
+      "automated": false,
+      "basis": "The operator hub links to trip CSVs and monthly operating reports, but the data license restricts mining, extraction and standalone redistribution. Check the license before publishing any derived product.",
+      "docs_url": "https://citibikenyc.com/system-data",
+      "terms_url": "https://citibikenyc.com/data-sharing-policy",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": "Check the data license before publishing any derived product; standalone redistribution is restricted."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Completed rides omit unsuccessful attempts and cannot reconstruct empty or full stations; file layouts vary and one month can span several CSVs."
+    },
+    "attribution": "Citi Bike"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "osm-geofabrik",
+    "name": "OpenStreetMap New York extract via Geofabrik",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://download.geofabrik.de/north-america/us/new-york/index.html",
+    "access": {
+      "method": "public_feed",
+      "permission": "permitted",
+      "automated": true,
+      "basis": "Public New York State PBF extract for walking and cycling networks with no key or charge shown. ODbL requires attribution and can impose share-alike obligations for derivative databases; use bulk extracts for large jobs.",
+      "docs_url": "https://download.geofabrik.de/north-america/us/new-york/index.html",
+      "terms_url": "https://www.openstreetmap.org/copyright",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": [],
+    "limits": {
+      "min_interval_minutes": 1440,
+      "max_requests_per_day": null,
+      "retention": "ODbL attribution; share-alike may apply to derivative databases."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "Statewide extract; include the full trip area for routes crossing state boundaries and check missing footways, stairs and access restrictions."
+    },
+    "attribution": "© OpenStreetMap contributors"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "google-routes",
+    "name": "Google Routes API",
+    "city_ids": ["new-york-city"],
+    "kind": "public_dataset",
+    "homepage": "https://developers.google.com/maps/documentation/routes/vehicles",
+    "access": {
+      "method": "documented_api",
+      "permission": "permission_required",
+      "automated": false,
+      "basis": "Requires billing and a key or OAuth. Usage is priced by request or matrix element with tier-specific allowances; follow storage, attribution and map rules and avoid sending private endpoints or building a route archive.",
+      "docs_url": "https://developers.google.com/maps/documentation/routes/vehicles",
+      "terms_url": "https://developers.google.com/maps/documentation/routes/policies",
+      "reviewed_on": "2026-12-31"
+    },
+    "requires_env": ["GOOGLE_MAPS_API_KEY"],
+    "limits": {
+      "min_interval_minutes": null,
+      "max_requests_per_day": null,
+      "retention": "Avoid sending private endpoints or building a route archive; follow storage, attribution and map rules."
+    },
+    "coverage": {
+      "complete": false,
+      "building_ids": [],
+      "note": "NYC route and ferry completeness untested; walking and cycling warning requirements apply."
+    },
+    "attribution": "Google"
+  }
+]

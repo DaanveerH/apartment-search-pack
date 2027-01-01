@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source.schema.json",
+  "title": "Listing source",
+  "description": "One entry in a city's source directory: what it covers, how we may read it, and on what basis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "city_ids",
+    "kind",
+    "homepage",
+    "access",
+    "requires_env",
+    "limits",
+    "coverage",
+    "attribution"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "city_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "kind": {
+      "enum": [
+        "official_building",
+        "portal",
+        "aggregator",
+        "public_dataset",
+        "user"
+      ]
+    },
+    "homepage": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "permission",
+        "automated",
+        "basis",
+        "docs_url",
+        "terms_url",
+        "reviewed_on"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "documented_api",
+            "public_feed",
+            "partner_feed",
+            "email_alert",
+            "user_export",
+            "manual_entry",
+            "link_only"
+          ],
+          "description": "'partner_feed' is data a building or manager gave written permission to read. 'link_only' means we only open the page for a person. An address that merely backs a web page is not a documented API."
+        },
+        "permission": {
+          "enum": [
+            "permitted",
+            "permission_required",
+            "not_permitted",
+            "unclear"
+          ]
+        },
+        "automated": {
+          "type": "boolean",
+          "description": "True only when software may fetch it on a schedule."
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Plain sentence: why this access is allowed, or what is still unknown."
+        },
+        "docs_url": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/url"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "terms_url": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/url"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_on": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "requires_env": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/env_name"
+      },
+      "uniqueItems": true
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_interval_minutes",
+        "max_requests_per_day",
+        "retention"
+      ],
+      "properties": {
+        "min_interval_minutes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "max_requests_per_day": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "retention": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "complete",
+        "building_ids",
+        "note"
+      ],
+      "properties": {
+        "complete": {
+          "type": "boolean",
+          "description": "True only when one read lists every available unit in building_ids, so absence means something."
+        },
+        "building_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "attribution": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    }
+  }
+}

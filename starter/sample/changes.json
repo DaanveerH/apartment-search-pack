@@ -1,0 +1,34 @@
+[
+ {
+  "id": "change-1",
+  "at": "2027-01-05T07:00:00+00:00",
+  "type": "status",
+  "listing_id": "canal-house:2b",
+  "source_id": "sample-leasing",
+  "text": "Canal House 2B was missing from the building's full list for the first time."
+ },
+ {
+  "id": "change-2",
+  "at": "2027-01-05T07:00:00+00:00",
+  "type": "price",
+  "listing_id": "quill-tower:5a",
+  "source_id": "sample-leasing",
+  "text": "Quill Tower 5A dropped from $3,350 to $3,180."
+ },
+ {
+  "id": "change-3",
+  "at": "2027-01-05T07:00:00+00:00",
+  "type": "new",
+  "listing_id": "depot-flats:3c",
+  "source_id": "sample-portal",
+  "text": "Depot Flats 3C is new."
+ },
+ {
+  "id": "change-4",
+  "at": "2027-01-04T07:00:00+00:00",
+  "type": "new",
+  "listing_id": "linden-row:6e",
+  "source_id": "by-hand",
+  "text": "Linden Row 6E was added by hand."
+ }
+]

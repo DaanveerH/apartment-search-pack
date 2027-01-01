@@ -1,0 +1,117 @@
+{
+ "schema_version": "1.0",
+ "id": "port-linden",
+ "name": "Port Linden (sample)",
+ "synthetic": true,
+ "country": "XX",
+ "timezone": "UTC",
+ "locale": "en-US",
+ "currency": "USD",
+ "area_unit": "sqft",
+ "center": {
+  "lat": 12.000904,
+  "lng": -44.998622
+ },
+ "bounds": {
+  "south": 11.981917,
+  "west": -45.022959,
+  "north": 12.016275,
+  "east": -44.977959
+ },
+ "neighborhoods": [
+  {
+   "id": "quill-point",
+   "name": "Quill Point",
+   "location": {
+    "lat": 12.000542,
+    "lng": -45.006429
+   }
+  },
+  {
+   "id": "lantern-hill",
+   "name": "Lantern Hill",
+   "location": {
+    "lat": 12.008861,
+    "lng": -45.000551
+   }
+  },
+  {
+   "id": "orchard-steps",
+   "name": "Orchard Steps",
+   "location": {
+    "lat": 11.991863,
+    "lng": -44.997612
+   }
+  },
+  {
+   "id": "low-meadow",
+   "name": "Low Meadow",
+   "location": {
+    "lat": 11.993128,
+    "lng": -45.015612
+   }
+  },
+  {
+   "id": "saltworks",
+   "name": "Saltworks",
+   "location": {
+    "lat": 11.999458,
+    "lng": -44.986224
+   }
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "harbor-library",
+   "name": "Harbor Library",
+   "kind": "library",
+   "location": {
+    "lat": 12.00208,
+    "lng": -44.997888
+   }
+  },
+  {
+   "id": "city-pier",
+   "name": "City Pier",
+   "kind": "ferry landing",
+   "location": {
+    "lat": 11.999458,
+    "lng": -44.995959
+   }
+  }
+ ],
+ "travel_modes": [
+  "walk",
+  "bike",
+  "bikeshare",
+  "tram",
+  "bus",
+  "ferry"
+ ],
+ "disruptions": [
+  {
+   "id": "ferry-winter-works",
+   "effect": "delays",
+   "from": "2027-01-04",
+   "until": "2027-04-01",
+   "text": "Pier works: boats may run up to 15 minutes late.",
+   "url": "https://example.com/port-linden/ferry"
+  }
+ ],
+ "datasets": [
+  {
+   "id": "sample-timetable",
+   "kind": "timetable",
+   "name": "Invented timetable for the sample city",
+   "url": null,
+   "license": "Made for this project",
+   "attribution": null,
+   "as_of": "2027-01-05",
+   "valid_until": null,
+   "path": null
+  }
+ ],
+ "rental_notes": [
+  "This city is invented. In a real city pack, these notes say how fees, deposits and applications usually work and where to check it."
+ ]
+}

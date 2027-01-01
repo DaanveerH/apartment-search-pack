@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "id": "may-search",
+  "city_id": "lumen-bay",
+  "updated_at": "2030-05-01T09:00:00Z",
+  "people": [
+    {
+      "id": "a",
+      "label": "Traveler A"
+    },
+    {
+      "id": "b",
+      "label": "Traveler B"
+    }
+  ],
+  "budget": {
+    "currency": "USD",
+    "comfort_max": 2300,
+    "hard_max": 2500,
+    "over_limit": "rule_out",
+    "qualify_max": 2500,
+    "basis": "gross",
+    "include_required_fees": true
+  },
+  "move_in": {
+    "earliest": "2030-05-06",
+    "latest": "2030-05-07"
+  },
+  "lease_months": {
+    "min": 12,
+    "max": 12
+  },
+  "bedrooms": {
+    "min": 1,
+    "max": 1
+  },
+  "min_area": null,
+  "areas": {
+    "only": [
+      "quay"
+    ],
+    "prefer": [],
+    "avoid": [],
+    "exclude": []
+  },
+  "wants": [
+    {
+      "feature": "laundry",
+      "accept": [
+        "in_unit"
+      ],
+      "strength": "must"
+    },
+    {
+      "feature": "outdoor",
+      "accept": [
+        "private"
+      ],
+      "strength": "prefer"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "stop-a",
+      "label": "Public stop A",
+      "person_id": "a",
+      "location": {
+        "lat": 0.194,
+        "lng": -22.376
+      },
+      "arrive_by": "09:00",
+      "days": [
+        "tue"
+      ],
+      "strength": "must",
+      "max_typical_minutes": 35,
+      "max_worst_case_minutes": 45,
+      "allowed_modes": [
+        "walk",
+        "bus",
+        "bikeshare"
+      ],
+      "allow_mixed": false,
+      "max_transfers": 1,
+      "max_walk_minutes": 15
+    },
+    {
+      "id": "stop-b",
+      "label": "Public stop B",
+      "person_id": "b",
+      "location": {
+        "lat": 0.158,
+        "lng": -22.369
+      },
+      "arrive_by": "08:45",
+      "days": [
+        "tue"
+      ],
+      "strength": "must",
+      "max_typical_minutes": 40,
+      "max_worst_case_minutes": null,
+      "allowed_modes": [
+        "bus",
+        "ferry"
+      ],
+      "allow_mixed": false,
+      "max_transfers": 1,
+      "max_walk_minutes": 15
+    }
+  ],
+  "preferred_buildings": [],
+  "excluded_homes": [
+    {
+      "building_id": "q",
+      "unit": "4B",
+      "reason": "Passed after a visit."
+    }
+  ],
+  "weights": {
+    "cost": 4,
+    "commute": 4,
+    "features": 2,
+    "space": 0,
+    "timing": 0,
+    "area": 0
+  },
+  "show_unconfirmed": true,
+  "contact": {
+    "drafts_enabled": true,
+    "signature": null,
+    "follow_up_after_days": 2
+  },
+  "assumptions": []
+}

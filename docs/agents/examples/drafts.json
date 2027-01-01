@@ -1,0 +1,72 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "ask-4b",
+    "listing_id": "p-4b",
+    "kind": "tour_request",
+    "channel": "email",
+    "to": {
+      "name": null,
+      "role": "Leasing desk",
+      "email": "tours@pavilion.example",
+      "phone": null,
+      "url": null,
+      "observation_id": "o-desk"
+    },
+    "subject": "Pavilion 4B viewing",
+    "body": "Hello, is Pavilion 4B still available, and does it have a washer and dryer inside the apartment? If so, would Saturday, May 4 at 14:00 UTC work for a tour? Thank you.",
+    "asks": [
+      "features.laundry"
+    ],
+    "facts_used": [
+      {
+        "field": "building.name",
+        "observation_id": "o-export"
+      },
+      {
+        "field": "unit",
+        "observation_id": "o-export"
+      }
+    ],
+    "status": "sent_by_user",
+    "created_at": "2030-05-01T11:00:00Z",
+    "marked_sent_at": "2030-05-01T11:10:00Z",
+    "follows": null,
+    "follow_up_on": "2030-05-03"
+  },
+  {
+    "schema_version": "1.0",
+    "id": "again-4b",
+    "listing_id": "p-4b",
+    "kind": "follow_up",
+    "channel": "email",
+    "to": {
+      "name": null,
+      "role": "Leasing desk",
+      "email": "tours@pavilion.example",
+      "phone": null,
+      "url": null,
+      "observation_id": "o-desk"
+    },
+    "subject": "Following up on Pavilion 4B",
+    "body": "Hello, I am following up on Pavilion 4B. Could you confirm whether the washer and dryer are inside the apartment and whether a visit is possible? Thank you.",
+    "asks": [
+      "features.laundry"
+    ],
+    "facts_used": [
+      {
+        "field": "building.name",
+        "observation_id": "o-export"
+      },
+      {
+        "field": "unit",
+        "observation_id": "o-export"
+      }
+    ],
+    "status": "draft",
+    "created_at": "2030-05-03T11:30:00Z",
+    "marked_sent_at": null,
+    "follows": "ask-4b",
+    "follow_up_on": null
+  }
+]

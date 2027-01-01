@@ -1,0 +1,5320 @@
+[
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "quill-tower",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 7,
+     "typical": 9,
+     "worst": 15
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -45.004592,
+        12.001718
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Harbor Library dock",
+      "minutes": {
+       "best": 4,
+       "typical": 5,
+       "worst": 7
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -44.997888,
+        12.001718
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Harbor Library dock",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998347,
+        12.00208
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 10,
+     "typical": 11,
+     "worst": 12
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 11,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 10,
+       "typical": 11,
+       "worst": 12
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -44.997888,
+        12.001718
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 7,
+     "typical": 12,
+     "worst": 18
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:45",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 4,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 2,
+       "typical": 3,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Quill Point",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 3,
+       "worst": 4
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bus-14",
+    "door_to_door": {
+     "best": 8,
+     "typical": 16,
+     "worst": 24
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:41",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 4,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 2,
+       "typical": 3,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "bus",
+      "line": "14",
+      "from": "Quill Point",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#1D5FBF",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "quill-tower",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 12,
+     "typical": 18,
+     "worst": 25
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:09",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 5,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 2,
+       "typical": 3,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Quill Point",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 7,
+       "typical": 8,
+       "worst": 9
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bus-14-2",
+    "door_to_door": {
+     "best": 15,
+     "typical": 20,
+     "worst": 42
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "08:07",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 5,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 2,
+       "typical": 3,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.001718
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "bus",
+      "line": "14",
+      "from": "Quill Point",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#1D5FBF",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 28,
+     "typical": 31,
+     "worst": 36
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 31,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 28,
+       "typical": 31,
+       "worst": 36
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -44.995895,
+        12.001718
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bikeshare-ferry",
+    "door_to_door": {
+     "best": 26,
+     "typical": 36,
+     "worst": null
+    },
+    "worst_basis": "unknown",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 1,
+    "walk_minutes": 16,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -45.004592,
+        12.001718
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "City Pier",
+      "minutes": {
+       "best": 5,
+       "typical": 7,
+       "worst": 10
+      },
+      "color": null,
+      "path": [
+       [
+        -45.005143,
+        12.001718
+       ],
+       [
+        -44.995959,
+        12.001718
+       ],
+       [
+        -44.995959,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "ferry",
+      "line": "Ferry",
+      "from": "City Pier",
+      "to": "Saltworks Pier",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#0B7285",
+      "path": [
+       [
+        -44.995959,
+        11.999458
+       ],
+       [
+        -44.990265,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Saltworks Pier",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 13,
+       "typical": 15,
+       "worst": 17
+      },
+      "color": null,
+      "path": [
+       [
+        -44.990265,
+        11.999458
+       ],
+       [
+        -44.984939,
+        11.999458
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": [
+     {
+      "id": "ferry-winter-works",
+      "effect": "delays",
+      "from": "2027-01-04",
+      "until": "2027-04-01",
+      "text": "Pier works: boats may run up to 15 minutes late.",
+      "url": "https://example.com/port-linden/ferry"
+     }
+    ]
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "canal-house",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 9,
+     "typical": 12,
+     "worst": 20
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -45.007347,
+        11.998915
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Harbor Library dock",
+      "minutes": {
+       "best": 6,
+       "typical": 8,
+       "worst": 12
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -44.997888,
+        11.998915
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Harbor Library dock",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998347,
+        12.00208
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 10,
+     "typical": 14,
+     "worst": 21
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:43",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 6,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -45.005878,
+        11.998915
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Quill Point",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 3,
+       "worst": 4
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 17,
+     "typical": 18,
+     "worst": 21
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 18,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 17,
+       "typical": 18,
+       "worst": 21
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -44.997888,
+        11.998915
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bus-14",
+    "door_to_door": {
+     "best": 11,
+     "typical": 18,
+     "worst": 27
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:39",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 6,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -45.005878,
+        11.998915
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "bus",
+      "line": "14",
+      "from": "Quill Point",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#1D5FBF",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "canal-house",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 15,
+     "typical": 20,
+     "worst": 28
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:07",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 7,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -45.005878,
+        11.998915
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Quill Point",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 7,
+       "typical": 8,
+       "worst": 9
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bus-14-2",
+    "door_to_door": {
+     "best": 18,
+     "typical": 22,
+     "worst": 45
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "08:05",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 7,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -45.005878,
+        11.998915
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "bus",
+      "line": "14",
+      "from": "Quill Point",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#1D5FBF",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bikeshare-ferry",
+    "door_to_door": {
+     "best": 27,
+     "typical": 36,
+     "worst": null
+    },
+    "worst_basis": "unknown",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 1,
+    "walk_minutes": 16,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -45.007347,
+        11.998915
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "City Pier",
+      "minutes": {
+       "best": 6,
+       "typical": 7,
+       "worst": 11
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -44.995959,
+        11.998915
+       ],
+       [
+        -44.995959,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "ferry",
+      "line": "Ferry",
+      "from": "City Pier",
+      "to": "Saltworks Pier",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#0B7285",
+      "path": [
+       [
+        -44.995959,
+        11.999458
+       ],
+       [
+        -44.990265,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Saltworks Pier",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 13,
+       "typical": 15,
+       "worst": 17
+      },
+      "color": null,
+      "path": [
+       [
+        -44.990265,
+        11.999458
+       ],
+       [
+        -44.984939,
+        11.999458
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": [
+     {
+      "id": "ferry-winter-works",
+      "effect": "delays",
+      "from": "2027-01-04",
+      "until": "2027-04-01",
+      "text": "Pier works: boats may run up to 15 minutes late.",
+      "url": "https://example.com/port-linden/ferry"
+     }
+    ]
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 35,
+     "typical": 39,
+     "worst": 45
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 39,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 35,
+       "typical": 39,
+       "worst": 45
+      },
+      "color": null,
+      "path": [
+       [
+        -45.007898,
+        11.998915
+       ],
+       [
+        -44.995895,
+        11.998915
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "lantern-court",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 7,
+     "typical": 9,
+     "worst": 15
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -44.998439,
+        12.008137
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Harbor Library dock",
+      "minutes": {
+       "best": 4,
+       "typical": 5,
+       "worst": 7
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -44.997888,
+        12.008137
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Harbor Library dock",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998347,
+        12.00208
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 9,
+     "typical": 10,
+     "worst": 12
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 10,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 9,
+       "typical": 10,
+       "worst": 12
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -44.997888,
+        12.008137
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 7,
+     "typical": 12,
+     "worst": 16
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:45",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 4,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Lantern Hill stop",
+      "minutes": {
+       "best": 2,
+       "typical": 3,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -45.0,
+        12.008137
+       ],
+       [
+        -45.0,
+        12.009042
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Lantern Hill",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -45.0,
+        12.009042
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "lantern-court",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "tram-1-2",
+    "door_to_door": {
+     "best": 14,
+     "typical": 18,
+     "worst": 34
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "08:09",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 5,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Lantern Hill stop",
+      "minutes": {
+       "best": 2,
+       "typical": 3,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -45.0,
+        12.008137
+       ],
+       [
+        -45.0,
+        12.009042
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Lantern Hill",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -45.0,
+        12.009042
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 18,
+     "typical": 23,
+     "worst": 31
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:04",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 13,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Library Square stop",
+      "minutes": {
+       "best": 10,
+       "typical": 11,
+       "worst": 12
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -44.998163,
+        12.008137
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 28,
+     "typical": 31,
+     "worst": 36
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 31,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 28,
+       "typical": 31,
+       "worst": 36
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -44.995895,
+        12.008137
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 26,
+     "typical": 33,
+     "worst": 40
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "07:54",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 25,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Lantern Hill stop",
+      "minutes": {
+       "best": 2,
+       "typical": 3,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.99899,
+        12.008137
+       ],
+       [
+        -45.0,
+        12.008137
+       ],
+       [
+        -45.0,
+        12.009042
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Lantern Hill",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -45.0,
+        12.009042
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 20,
+       "typical": 22,
+       "worst": 25
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.995895,
+        12.001447
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "hilltop-house",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 9,
+     "typical": 11,
+     "worst": 19
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -45.001194,
+        12.010127
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Harbor Library dock",
+      "minutes": {
+       "best": 6,
+       "typical": 7,
+       "worst": 11
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -44.997888,
+        12.010127
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Harbor Library dock",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998347,
+        12.00208
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 9,
+     "typical": 13,
+     "worst": 18
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:44",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 5,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Lantern Hill stop",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -45.0,
+        12.010127
+       ],
+       [
+        -45.0,
+        12.009042
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Lantern Hill",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -45.0,
+        12.009042
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 15,
+     "typical": 17,
+     "worst": 19
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 17,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 15,
+       "typical": 17,
+       "worst": 19
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -44.997888,
+        12.010127
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "hilltop-house",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "tram-1-2",
+    "door_to_door": {
+     "best": 16,
+     "typical": 19,
+     "worst": 36
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "08:08",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 6,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Lantern Hill stop",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -45.0,
+        12.010127
+       ],
+       [
+        -45.0,
+        12.009042
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Lantern Hill",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -45.0,
+        12.009042
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 24,
+     "typical": 29,
+     "worst": 39
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "07:58",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 19,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Library Square stop",
+      "minutes": {
+       "best": 16,
+       "typical": 17,
+       "worst": 20
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -44.998163,
+        12.010127
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 28,
+     "typical": 34,
+     "worst": 42
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "07:53",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 26,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Lantern Hill stop",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -45.0,
+        12.010127
+       ],
+       [
+        -45.0,
+        12.009042
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Lantern Hill",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -45.0,
+        12.009042
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 20,
+       "typical": 22,
+       "worst": 25
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.995895,
+        12.001447
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 34,
+     "typical": 38,
+     "worst": 43
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 38,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 34,
+       "typical": 38,
+       "worst": 43
+      },
+      "color": null,
+      "path": [
+       [
+        -45.001745,
+        12.010127
+       ],
+       [
+        -44.995895,
+        12.010127
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "orchard-mews",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 10,
+     "typical": 13,
+     "worst": 22
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.994306,
+        11.989331
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Harbor Library dock",
+      "minutes": {
+       "best": 7,
+       "typical": 9,
+       "worst": 14
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.997888,
+        11.989331
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Harbor Library dock",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998347,
+        12.00208
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 13,
+     "typical": 17,
+     "worst": 23
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:40",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 9,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Orchard Steps stop",
+      "minutes": {
+       "best": 7,
+       "typical": 8,
+       "worst": 9
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.997245,
+        11.989331
+       ],
+       [
+        -44.997245,
+        11.992405
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Orchard Steps",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -44.997245,
+        11.992405
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 20,
+     "typical": 22,
+     "worst": 26
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 22,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 20,
+       "typical": 22,
+       "worst": 26
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.997888,
+        11.989331
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "orchard-mews",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "tram-1-2",
+    "door_to_door": {
+     "best": 20,
+     "typical": 23,
+     "worst": 41
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "08:04",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 10,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Orchard Steps stop",
+      "minutes": {
+       "best": 7,
+       "typical": 8,
+       "worst": 9
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.997245,
+        11.989331
+       ],
+       [
+        -44.997245,
+        11.992405
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Orchard Steps",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -44.997245,
+        11.992405
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 28,
+     "typical": 34,
+     "worst": 44
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "07:53",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 24,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Library Square stop",
+      "minutes": {
+       "best": 20,
+       "typical": 22,
+       "worst": 25
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.998163,
+        11.989331
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bikeshare-ferry",
+    "door_to_door": {
+     "best": 26,
+     "typical": 36,
+     "worst": null
+    },
+    "worst_basis": "unknown",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 1,
+    "walk_minutes": 16,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.994306,
+        11.989331
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "City Pier",
+      "minutes": {
+       "best": 5,
+       "typical": 7,
+       "worst": 10
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.995959,
+        11.989331
+       ],
+       [
+        -44.995959,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "ferry",
+      "line": "Ferry",
+      "from": "City Pier",
+      "to": "Saltworks Pier",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#0B7285",
+      "path": [
+       [
+        -44.995959,
+        11.999458
+       ],
+       [
+        -44.990265,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Saltworks Pier",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 13,
+       "typical": 15,
+       "worst": 17
+      },
+      "color": null,
+      "path": [
+       [
+        -44.990265,
+        11.999458
+       ],
+       [
+        -44.984939,
+        11.999458
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": [
+     {
+      "id": "ferry-winter-works",
+      "effect": "delays",
+      "from": "2027-01-04",
+      "until": "2027-04-01",
+      "text": "Pier works: boats may run up to 15 minutes late.",
+      "url": "https://example.com/port-linden/ferry"
+     }
+    ]
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 33,
+     "typical": 37,
+     "worst": 43
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 37,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 33,
+       "typical": 37,
+       "worst": 43
+      },
+      "color": null,
+      "path": [
+       [
+        -44.994857,
+        11.989331
+       ],
+       [
+        -44.995895,
+        11.989331
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "linden-row",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 7,
+     "typical": 9,
+     "worst": 16
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.997704,
+        11.994213
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Harbor Library dock",
+      "minutes": {
+       "best": 4,
+       "typical": 5,
+       "worst": 8
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.997888,
+        11.994213
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Harbor Library dock",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998347,
+        12.00208
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 10,
+     "typical": 12,
+     "worst": 13
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 12,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 10,
+       "typical": 12,
+       "worst": 13
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.997888,
+        11.994213
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 10,
+     "typical": 13,
+     "worst": 19
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:44",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 5,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Orchard Steps stop",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.997245,
+        11.994213
+       ],
+       [
+        -44.997245,
+        11.992405
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Orchard Steps",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -44.997245,
+        11.992405
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "linden-row",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "tram-1-2",
+    "door_to_door": {
+     "best": 17,
+     "typical": 19,
+     "worst": 37
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "08:08",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 6,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Orchard Steps stop",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.997245,
+        11.994213
+       ],
+       [
+        -44.997245,
+        11.992405
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Orchard Steps",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -44.997245,
+        11.992405
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 17,
+     "typical": 22,
+     "worst": 31
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:05",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 12,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Library Square stop",
+      "minutes": {
+       "best": 9,
+       "typical": 10,
+       "worst": 12
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.998163,
+        11.994213
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 29,
+     "typical": 32,
+     "worst": 37
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 32,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 29,
+       "typical": 32,
+       "worst": 37
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.995895,
+        11.994213
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 29,
+     "typical": 34,
+     "worst": 43
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "07:53",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 26,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Orchard Steps stop",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998255,
+        11.994213
+       ],
+       [
+        -44.997245,
+        11.994213
+       ],
+       [
+        -44.997245,
+        11.992405
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Orchard Steps",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -44.997245,
+        11.992405
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 20,
+       "typical": 22,
+       "worst": 25
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.995895,
+        12.001447
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "saltworks-lofts",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 14,
+     "typical": 16,
+     "worst": 18
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 16,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 14,
+       "typical": 16,
+       "worst": 18
+      },
+      "color": null,
+      "path": [
+       [
+        -44.989163,
+        12.000542
+       ],
+       [
+        -44.990274,
+        12.000542
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.997888,
+        12.001872
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 16,
+     "typical": 20,
+     "worst": 28
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:37",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 10,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank stop",
+      "minutes": {
+       "best": 9,
+       "typical": 9,
+       "worst": 11
+      },
+      "color": null,
+      "path": [
+       [
+        -44.989163,
+        12.000542
+       ],
+       [
+        -44.985673,
+        12.000542
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Eastbank",
+      "to": "Library Square",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "ferry",
+    "door_to_door": {
+     "best": 16,
+     "typical": 22,
+     "worst": null
+    },
+    "worst_basis": "unknown",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 9,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Saltworks Pier",
+      "minutes": {
+       "best": 3,
+       "typical": 3,
+       "worst": 4
+      },
+      "color": null,
+      "path": [
+       [
+        -44.989163,
+        12.000542
+       ],
+       [
+        -44.990265,
+        12.000542
+       ],
+       [
+        -44.990265,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "ferry",
+      "line": "Ferry",
+      "from": "Saltworks Pier",
+      "to": "City Pier",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#0B7285",
+      "path": [
+       [
+        -44.990265,
+        11.999458
+       ],
+       [
+        -44.995959,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "City Pier",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 6,
+       "typical": 6,
+       "worst": 7
+      },
+      "color": null,
+      "path": [
+       [
+        -44.995959,
+        11.999458
+       ],
+       [
+        -44.997888,
+        11.999458
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": [
+     {
+      "id": "ferry-winter-works",
+      "effect": "delays",
+      "from": "2027-01-04",
+      "until": "2027-04-01",
+      "text": "Pier works: boats may run up to 15 minutes late.",
+      "url": "https://example.com/port-linden/ferry"
+     }
+    ]
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "saltworks-lofts",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 7,
+     "typical": 9,
+     "worst": 16
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.989163,
+        12.000542
+       ],
+       [
+        -44.988612,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Eastbank Workshop dock",
+      "minutes": {
+       "best": 4,
+       "typical": 5,
+       "worst": 8
+      },
+      "color": null,
+      "path": [
+       [
+        -44.989163,
+        12.000542
+       ],
+       [
+        -44.984939,
+        12.000542
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank Workshop dock",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985398,
+        12.004702
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 11,
+     "typical": 12,
+     "worst": 14
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 12,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 11,
+       "typical": 12,
+       "worst": 14
+      },
+      "color": null,
+      "path": [
+       [
+        -44.989163,
+        12.000542
+       ],
+       [
+        -44.984939,
+        12.000542
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "meadow-terrace",
+  "destination_id": "library",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "09:00",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bikeshare",
+    "door_to_door": {
+     "best": 17,
+     "typical": 21,
+     "worst": 34
+    },
+    "worst_basis": "observed_range",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 2,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -45.017633,
+        11.990868
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "Harbor Library dock",
+      "minutes": {
+       "best": 14,
+       "typical": 17,
+       "worst": 26
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -44.997888,
+        11.990868
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Harbor Library dock",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998347,
+        12.00208
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bus-14",
+    "door_to_door": {
+     "best": 18,
+     "typical": 26,
+     "worst": 36
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:31",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 9,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Low Meadow stop",
+      "minutes": {
+       "best": 7,
+       "typical": 8,
+       "worst": 9
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -45.015061,
+        11.990868
+       ],
+       [
+        -45.015061,
+        11.99349
+       ]
+      ]
+     },
+     {
+      "mode": "bus",
+      "line": "14",
+      "from": "Low Meadow",
+      "to": "Library Square",
+      "minutes": {
+       "best": 9,
+       "typical": 9,
+       "worst": 11
+      },
+      "color": "#1D5FBF",
+      "path": [
+       [
+        -45.015061,
+        11.99349
+       ],
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1",
+    "door_to_door": {
+     "best": 34,
+     "typical": 40,
+     "worst": 50
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:17",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 32,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Orchard Steps stop",
+      "minutes": {
+       "best": 28,
+       "typical": 31,
+       "worst": 36
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -44.997245,
+        11.990868
+       ],
+       [
+        -44.997245,
+        11.992405
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Orchard Steps",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -44.997245,
+        11.992405
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 33,
+     "typical": 40,
+     "worst": 51
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "08:17",
+    "arrive_at": "08:57",
+    "transfers": 0,
+    "walk_minutes": 32,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 28,
+       "typical": 31,
+       "worst": 36
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -45.005878,
+        11.990868
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Quill Point",
+      "to": "Library Square",
+      "minutes": {
+       "best": 3,
+       "typical": 3,
+       "worst": 4
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Library Square stop",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.001447
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 40,
+     "typical": 44,
+     "worst": 51
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 44,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Harbor Library",
+      "minutes": {
+       "best": 40,
+       "typical": 44,
+       "worst": 51
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -44.997888,
+        11.990868
+       ],
+       [
+        -44.997888,
+        12.00208
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ },
+ {
+  "schema_version": "1.0",
+  "city_id": "port-linden",
+  "building_id": "meadow-terrace",
+  "destination_id": "workshop",
+  "computed_at": "2027-01-05T09:30:00+00:00",
+  "service_date": "2027-01-05",
+  "arrive_by": "08:30",
+  "provider": {
+   "id": "sample-trips",
+   "name": "Invented sample timetable",
+   "data_as_of": "2027-01-05",
+   "attribution": null
+  },
+  "options": [
+   {
+    "id": "bus-14-2",
+    "door_to_door": {
+     "best": 25,
+     "typical": 30,
+     "worst": 54
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "07:57",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 10,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Low Meadow stop",
+      "minutes": {
+       "best": 7,
+       "typical": 8,
+       "worst": 9
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -45.015061,
+        11.990868
+       ],
+       [
+        -45.015061,
+        11.99349
+       ]
+      ]
+     },
+     {
+      "mode": "bus",
+      "line": "14",
+      "from": "Low Meadow",
+      "to": "Library Square",
+      "minutes": {
+       "best": 9,
+       "typical": 9,
+       "worst": 11
+      },
+      "color": "#1D5FBF",
+      "path": [
+       [
+        -45.015061,
+        11.99349
+       ],
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-2",
+    "door_to_door": {
+     "best": 38,
+     "typical": 46,
+     "worst": 58
+    },
+    "worst_basis": "frequency",
+    "evidence": "scheduled",
+    "depart_at": "07:41",
+    "arrive_at": "08:27",
+    "transfers": 0,
+    "walk_minutes": 33,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Quill Point stop",
+      "minutes": {
+       "best": 28,
+       "typical": 31,
+       "worst": 36
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -45.005878,
+        11.990868
+       ],
+       [
+        -45.005878,
+        12.000542
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Quill Point",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 7,
+       "typical": 8,
+       "worst": 9
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -45.005878,
+        12.000542
+       ],
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "tram-1-2",
+    "door_to_door": {
+     "best": 41,
+     "typical": 46,
+     "worst": 68
+    },
+    "worst_basis": "missed_connection",
+    "evidence": "scheduled",
+    "depart_at": "07:41",
+    "arrive_at": "08:27",
+    "transfers": 1,
+    "walk_minutes": 33,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Orchard Steps stop",
+      "minutes": {
+       "best": 28,
+       "typical": 31,
+       "worst": 36
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -44.997245,
+        11.990868
+       ],
+       [
+        -44.997245,
+        11.992405
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "1",
+      "from": "Orchard Steps",
+      "to": "Library Square",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 5
+      },
+      "color": "#7A3E9D",
+      "path": [
+       [
+        -44.997245,
+        11.992405
+       ],
+       [
+        -44.998163,
+        12.001447
+       ]
+      ]
+     },
+     {
+      "mode": "tram",
+      "line": "2",
+      "from": "Library Square",
+      "to": "Eastbank",
+      "minutes": {
+       "best": 5,
+       "typical": 5,
+       "worst": 6
+      },
+      "color": "#B4430F",
+      "path": [
+       [
+        -44.998163,
+        12.001447
+       ],
+       [
+        -44.985673,
+        12.003797
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Eastbank stop",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 2,
+       "typical": 2,
+       "worst": 3
+      },
+      "color": null,
+      "path": [
+       [
+        -44.985673,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.003797
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   },
+   {
+    "id": "bikeshare-ferry",
+    "door_to_door": {
+     "best": 34,
+     "typical": 46,
+     "worst": null
+    },
+    "worst_basis": "unknown",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 1,
+    "walk_minutes": 16,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Bike dock",
+      "minutes": {
+       "best": 1,
+       "typical": 1,
+       "worst": 1
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -45.017633,
+        11.990868
+       ]
+      ]
+     },
+     {
+      "mode": "bikeshare",
+      "line": "Sample Bikes",
+      "from": "Bike dock",
+      "to": "City Pier",
+      "minutes": {
+       "best": 13,
+       "typical": 17,
+       "worst": 25
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -44.995959,
+        11.990868
+       ],
+       [
+        -44.995959,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "ferry",
+      "line": "Ferry",
+      "from": "City Pier",
+      "to": "Saltworks Pier",
+      "minutes": {
+       "best": 4,
+       "typical": 4,
+       "worst": 4
+      },
+      "color": "#0B7285",
+      "path": [
+       [
+        -44.995959,
+        11.999458
+       ],
+       [
+        -44.990265,
+        11.999458
+       ]
+      ]
+     },
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Saltworks Pier",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 13,
+       "typical": 15,
+       "worst": 17
+      },
+      "color": null,
+      "path": [
+       [
+        -44.990265,
+        11.999458
+       ],
+       [
+        -44.984939,
+        11.999458
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": [
+     {
+      "id": "ferry-winter-works",
+      "effect": "delays",
+      "from": "2027-01-04",
+      "until": "2027-04-01",
+      "text": "Pier works: boats may run up to 15 minutes late.",
+      "url": "https://example.com/port-linden/ferry"
+     }
+    ]
+   },
+   {
+    "id": "walk",
+    "door_to_door": {
+     "best": 58,
+     "typical": 65,
+     "worst": 74
+    },
+    "worst_basis": "assumed_buffer",
+    "evidence": "estimated",
+    "depart_at": null,
+    "arrive_at": null,
+    "transfers": 0,
+    "walk_minutes": 65,
+    "legs": [
+     {
+      "mode": "walk",
+      "line": null,
+      "from": "Home",
+      "to": "Eastbank Workshop",
+      "minutes": {
+       "best": 58,
+       "typical": 65,
+       "worst": 74
+      },
+      "color": null,
+      "path": [
+       [
+        -45.018184,
+        11.990868
+       ],
+       [
+        -44.995895,
+        11.990868
+       ],
+       [
+        -44.995895,
+        12.001872
+       ],
+       [
+        -44.990274,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.002929
+       ],
+       [
+        -44.984939,
+        12.004702
+       ]
+      ]
+     }
+    ],
+    "disruptions": []
+   }
+  ],
+  "note": "Sample times. A real search needs real street and timetable data."
+ }
+]

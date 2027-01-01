@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "id": "example-single",
+  "city_id": "lindenstadt",
+  "updated_at": "2030-03-04T08:00:00+01:00",
+  "people": [
+    {
+      "id": "person-1",
+      "label": "Person 1"
+    }
+  ],
+  "budget": {
+    "currency": "EUR",
+    "comfort_max": null,
+    "hard_max": 1250,
+    "qualify_max": null,
+    "basis": "gross",
+    "include_required_fees": true
+  },
+  "move_in": {
+    "earliest": "2030-04-15",
+    "latest": "2030-05-15"
+  },
+  "lease_months": {
+    "min": 12,
+    "max": null
+  },
+  "bedrooms": {
+    "min": 1,
+    "max": null
+  },
+  "min_area": 45,
+  "areas": {
+    "only": [],
+    "prefer": [],
+    "avoid": [],
+    "exclude": []
+  },
+  "wants": [],
+  "destinations": [
+    {
+      "id": "office",
+      "label": "Office",
+      "person_id": "person-1",
+      "location": {
+        "lat": 1.0,
+        "lng": -25.02
+      },
+      "arrive_by": "09:00",
+      "days": [
+        "tue",
+        "thu"
+      ],
+      "strength": "must",
+      "max_typical_minutes": 30,
+      "max_worst_case_minutes": 40,
+      "allowed_modes": [
+        "bike",
+        "tram"
+      ],
+      "allow_mixed": false,
+      "max_transfers": 0,
+      "max_walk_minutes": 10
+    }
+  ],
+  "preferred_buildings": [],
+  "excluded_homes": [],
+  "weights": {
+    "cost": 8,
+    "commute": 8,
+    "features": 7,
+    "space": 3,
+    "timing": 4,
+    "area": 3
+  },
+  "show_unconfirmed": true,
+  "contact": {
+    "drafts_enabled": false,
+    "signature": null,
+    "follow_up_after_days": null
+  },
+  "assumptions": []
+}
