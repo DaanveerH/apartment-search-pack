@@ -20,6 +20,7 @@ python3 -B -m unittest discover -s starter/tests
 python3 -B -m unittest discover -s cities/tests -t .
 python3 -B -m unittest discover -s adapters/tests -t .
 (cd visualization && node --test tests/*.test.mjs)
+(cd modeling && node --test tests/*.test.mjs)
 python3 -B -m aptsearch validate examples/harbor-city examples/lindenstadt docs/agents/examples starter/sample cities/new-york-city
 python3 -B starter/sample/build.py --check
 python3 -B starter/start.py --check

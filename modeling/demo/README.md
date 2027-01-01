@@ -2,6 +2,10 @@
 
 A browser-native, zero-dependency WebGL2 demo that builds an entire waterfront city scene strictly in JavaScript from the pack's sample GeoJSON data (`starter/sample/surroundings.json` and `starter/sample/ground.json`). No external 3D asset files, no image files, no build step, and no network requests.
 
+![Daylight view of the code-modeled waterfront city](media/code-modeled-city-day.jpg)
+
+![Dusk view with illuminated windows and street lamps](media/code-modeled-city-dusk.jpg)
+
 ## How to run
 
 From the repository root, start a local static HTTP server:
