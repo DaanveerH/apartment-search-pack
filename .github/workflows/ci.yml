@@ -83,6 +83,10 @@ jobs:
         working-directory: visualization
         run: node --test tests/*.test.mjs
 
+      - name: Modeling tests
+        working-directory: modeling
+        run: node --test tests/*.test.mjs
+
       - name: Validate examples, sample and New York City pack
         run: python3 -B -m aptsearch validate examples/harbor-city examples/lindenstadt docs/agents/examples starter/sample cities/new-york-city
 
