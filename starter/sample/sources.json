@@ -4,10 +4,10 @@
   "id": "sample-leasing",
   "name": "Sample leasing list",
   "city_ids": [
-   "port-linden"
+   "williamsburg-sample"
   ],
   "kind": "official_building",
-  "homepage": "https://example.com/port-linden",
+  "homepage": "https://example.com/williamsburg-sample",
   "access": {
    "method": "user_export",
    "permission": "permitted",
@@ -26,9 +26,9 @@
   "coverage": {
    "complete": true,
    "building_ids": [
-    "quill-tower",
-    "canal-house",
-    "lantern-court"
+    "riverbend-tower",
+    "wythe-brickworks",
+    "berry-court"
    ],
    "note": null
   },
@@ -39,10 +39,10 @@
   "id": "sample-portal",
   "name": "Sample portal alert",
   "city_ids": [
-   "port-linden"
+   "williamsburg-sample"
   ],
   "kind": "portal",
-  "homepage": "https://example.com/port-linden",
+  "homepage": "https://example.com/williamsburg-sample",
   "access": {
    "method": "email_alert",
    "permission": "permitted",
@@ -70,10 +70,10 @@
   "id": "by-hand",
   "name": "Added by hand",
   "city_ids": [
-   "port-linden"
+   "williamsburg-sample"
   ],
   "kind": "user",
-  "homepage": "https://example.com/port-linden",
+  "homepage": "https://example.com/williamsburg-sample",
   "access": {
    "method": "manual_entry",
    "permission": "permitted",

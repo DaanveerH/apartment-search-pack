@@ -1,6 +1,6 @@
 // Keeps the renderer in step with the scene model, on whichever host draws the frames.
 import { area, inRing, simplify } from './geo.js';
-import { Mesh, wire, meshSurroundings, meshGround, FLAT } from './mesh.js';
+import { Mesh, wire, meshSurroundings, meshGround, prismsOf, FLAT } from './mesh.js';
 import { calm } from './stage.js';
 
 const STYLE = { walk: { dash: [3, 6], width: 3 }, bike: { dash: [14, 6], width: 3.4 }, bikeshare: { dash: [14, 6], width: 3.4 }, scooter: { dash: [14, 6], width: 3.4 } };
@@ -8,10 +8,21 @@ const STYLE = { walk: { dash: [3, 6], width: 3 }, bike: { dash: [14, 6], width: 
 export class Scene3D {
   constructor(city, model) { this.city = city; this.model = model; this.keys = new Map(); this.now = new Map(); this.last = 0; this.first = true; this.stats = {}; }
 
+  decks = [];
+  placeHeights = new Map();
+
   setContext({ surroundings, ground }) {
     const { city, model } = this, { meshes, stats } = meshSurroundings(surroundings, model.frame, [...model.sites.values()].filter((s) => s.ring));
     for (const k of [...city.tiles.keys()]) if (!meshes.has(k)) city.dropTile(k);
     for (const [k, m] of meshes) city.setTile(k, m);
+    this.decks = [];
+    this.placeHeights.clear();
+    for (const f of surroundings?.features || []) {
+      const { route_deck, place_id, height_m } = f.properties || {};
+      if (!Number.isFinite(height_m) || height_m <= 0) continue;
+      if (route_deck === true) this.decks.push(...prismsOf(f.geometry, model.frame, height_m));
+      if (place_id) this.placeHeights.set(place_id, Math.max(this.placeHeights.get(place_id) || 0, height_m));
+    }
     this.stats = stats; city.setGround(meshGround(ground, model.frame));
   }
   /** Rebuild only buildings whose shape or height changed. Returns true when outlines moved. */
@@ -55,13 +66,26 @@ export class Scene3D {
   /** Height on screen right now, in metres, while a building may still be moving. */
   heightOf(id) { const n = this.now.get(id); return n ? n.s.height * this.city.scaleAt(n.rise) : 0; }
 
+  // Only explicitly marked surfaces can carry a route. Ordinary rooftops never lift a path.
+  deckHeight(x, y) {
+    if (this.city.around.hidden) return 0;
+    let z = 0;
+    for (const { rings, h } of this.decks) {
+      if (h > z && inRing(x, y, rings[0]) && !rings.slice(1).some((ring) => inRing(x, y, ring))) z = h;
+    }
+    return z;
+  }
   routes() {
     const { city, model } = this;
     for (const id of [...city.lines.keys()]) if (id.startsWith('path:')) city.dropLine(id);
     model.routes.forEach((r) => {
       const mine = !model.selected || r.building_id === model.selected;
       if (model.selected && !mine) return;
-      r.parts.forEach((p, i) => city.setLine(`path:${r.id}:${i}`, { pts: p.points.map(([x, y]) => [x, y, 1.2]), style: { ...(STYLE[p.mode] || { width: 4.2 }), casing: true, color: p.color || 'route' } }));
+      r.parts.forEach((p, i) => {
+        const pts = p.points.map(([x, y]) => [x, y, 1.2 + this.deckHeight(x, y)]);
+        const elevated = pts.some((v) => v[2] > 1.2);
+        city.setLine(`path:${r.id}:${i}`, { pts, style: { ...(STYLE[p.mode] || { width: 4.2 }), casing: true, color: p.color || 'route', elevated } });
+      });
     });
   }
   /** The highlighted or muted building under a point on the screen. */
@@ -94,7 +118,17 @@ export class Scene3D {
   }
   marks() {
     const { model } = this, lift = { destination: 12, landmark: 12, stop: 3, neighborhood: 6 }, weigh = { destination: 9, stop: 4, landmark: 3, neighborhood: 1 };
-    const lines = model.routes.filter((r) => !model.selected || r.building_id === model.selected).flatMap((r) => r.parts.flatMap((p, i) => { if (!p.line) return []; const m = p.points[Math.floor((p.points.length - 1) / 2)], n = p.points[Math.ceil((p.points.length - 1) / 2)]; return [{ id: `line:${r.id}:${i}`, kind: 'line', name: p.line, at: [(m[0] + n[0]) / 2, (m[1] + n[1]) / 2, 2], weight: 6 }]; }));
-    return [...model.scene.places.map((p) => ({ id: 'place:' + p.id, kind: p.kind, name: p.name, at: [...model.frame.toLocal(p.location.lng, p.location.lat), lift[p.kind] ?? 3], weight: weigh[p.kind] ?? 1 })), ...lines];
+    const around = model.around(), scale = around.hidden ? 0 : around.scale;
+    const lines = model.routes.filter((r) => !model.selected || r.building_id === model.selected).flatMap((r) => r.parts.flatMap((p, i) => {
+      if (!p.line) return [];
+      const m = p.points[Math.floor((p.points.length - 1) / 2)], n = p.points[Math.ceil((p.points.length - 1) / 2)];
+      const x = (m[0] + n[0]) / 2, y = (m[1] + n[1]) / 2;
+      return [{ id: `line:${r.id}:${i}`, kind: 'line', name: p.line, at: [x, y, 2 + scale * this.deckHeight(x, y)], weight: 6 }];
+    }));
+    const places = model.scene.places.map((p) => {
+      const z = (lift[p.kind] ?? 3) + scale * (this.placeHeights.get(p.id) || 0);
+      return { id: 'place:' + p.id, kind: p.kind, name: p.name, at: [...model.frame.toLocal(p.location.lng, p.location.lat), z], weight: weigh[p.kind] ?? 1 };
+    });
+    return [...places, ...lines];
   }
 }

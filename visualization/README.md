@@ -9,7 +9,11 @@ cd visualization
 python3 -m http.server 8000 --bind 127.0.0.1     # then open http://127.0.0.1:8000/demo/
 ```
 
-The demo city is invented and its coordinates are open ocean. `node demo/make-city.mjs` rebuilds it, with the same result every time.
+The demo is a hand-drawn approximation of Williamsburg, Brooklyn, and the Lower East Side across the East River. **All nine sample buildings, listings, prices, destinations and journeys are fictional.** Street positions, landmark dimensions and transit paths are schematic. The demo reads no search results or private files.
+
+Choose **Domino Refinery** for a close-up of the brick shell and nine-tier glass vault, or **Bridge** for the steel towers and suspension cables. **Dusk** switches the lighting. **Reset** returns to the opening view. The surrounding model starts at 70% height. **True heights** restores its modeled dimensions. Run `node demo/make-city.mjs` to regenerate the three data files deterministically.
+
+Public design references include [PAU’s refinery project](https://pau.studio/work/the-domino-sugar-refinery-reimagined/), [Domino Park’s Artifact Walk](https://www.dominopark.com/news/golden-hour-bliss-domino-park-is-nyc-s-ultimate-sunset-spot) and [NYC DOT’s bridge description](https://www.nyc.gov/html/dot/html/infrastructure/williamsburg-bridge.shtml).
 
 ## Use it
 
@@ -29,12 +33,18 @@ view.destroy();
 
 | Option | Meaning |
 | --- | --- |
-| `surroundings` | GeoJSON polygons of other buildings, with `height_m` and, if known, `base_m` and `building_id` |
+| `surroundings` | GeoJSON polygons of other buildings, with `height_m` and optional `base_m`, `building_id` and `material` |
 | `ground` | GeoJSON with `kind`: `water`, `park` or `pier` polygons, `road` lines with `width_m` |
 | `tiles` | `{ zoom, load(z, x, y) }`, where `load` returns the bytes of an OpenMapTiles vector tile, or null. Your page does the fetching and must add the tile credit to `attributions` |
 | `mode` | `"auto"`, or `"plan"` for the flat map |
 | `spotlight` | Default true, see below |
 | `onSelect`, `onHover` | Called for what the person does, never for calls from code |
+
+A surroundings feature can use `material` values `default`, `brick`, `glass`, `steel` or `landmark` (limestone). Missing or unrecognized values use plaster. Stack polygons with `base_m` and `height_m` measured from the same ground level. Every material follows the scene’s scale, opacity and visibility. The flat plan uses the same material families.
+
+Two optional GeoJSON properties help with layered scenes. A `place_id` matching a scene place lifts its 3D label above the highest associated polygon. A polygon marked `route_deck: true` carries route vertices inside its outline at its modeled height. Include vertices on either side of a span and at grade changes, since the renderer interpolates between points.
+
+Use `view.lookAt(camera)` with the same center, zoom, pitch and bearing fields as the scene camera to visit a 3D viewpoint without changing the reset position.
 
 Also on the view: `hover`, `fit`, `reset`, `topDown`, `setTrueHeights`, `setSpotlight`, `setTheme`, `mode` (`"3d"` or `"plan"`), `available`, `problems`, and `on("select" | "hover" | "ready" | "error" | "change", fn)`, which returns a function that stops listening. A scene that cannot be read throws and leaves the current one in place.
 
@@ -83,7 +93,7 @@ Without axe-core the two accessibility scans print `skip`. `--shots FOLDER` save
 - A scene gives home floors but not the number of floors or a storey height.
 - A building cut by a tile edge is drawn in pieces. Only the nine tiles around the starting view are loaded.
 - Very long buildings, over about 1.6 km from the middle of their block, are left out and counted.
-- Not carried over from the earlier map: the view from a home's window, walking directions, transit and bike-station layers, and a modeled bridge. The window view needs true surroundings, so it should not be combined with scaling.
+- Not carried over from the earlier map: the view from a home's window, walking directions, and transit and bike-station layers. The window view needs true surroundings, so it should not be combined with scaling.
 
 ## Where the code comes from
 

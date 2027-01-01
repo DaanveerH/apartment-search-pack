@@ -1,7 +1,7 @@
-// Draws the plaster model: buildings, their shadows, highlighted buildings and routes.
+// Draws the architectural model: buildings, their shadows, highlighted buildings and routes.
 // Every mesh holds true heights. Only the uniform u_k squeezes them, so a drawn height can
 // always be traced back to the real one. The host is either stage.js or a MapLibre map.
-import { THEMES, rgb, mix } from './palette.js';
+import { THEMES, rgb, mix, materialOf } from './palette.js';
 import { SUN, SHADOW, Q } from './sun.js';
 
 const HEAD = '#version 300 es\nprecision highp float;\n';
@@ -18,6 +18,7 @@ void main(){
 const FACE_FS = HEAD + `
 in vec3 v_n; in vec2 v_uz; in float v_seed, v_dist; out vec4 o;
 uniform vec3 u_roof,u_lit,u_shade,u_haze,u_sun,u_slab; uniform vec3 u_fog; uniform float u_dusk,u_alpha,u_tint,u_glow;
+uniform bool u_glass, u_steel, u_brick;
 uniform vec3 u_floors[12]; uniform int u_nf;
 float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float rooms(vec2 g, vec2 w, vec2 n){
@@ -31,16 +32,41 @@ void main(){
   else {
     float l = dot(n.xy, normalize(u_sun.xy))*0.5+0.5;
     c = mix(u_shade,u_lit,smoothstep(0.12,0.86,l))*(1.0+v_seed*0.00012);
-    c *= mix(mix(0.86,0.93,u_tint),1.0,smoothstep(0.0,16.0,z));
-    float fz = fwidth(z/3.1), f = fract(z/3.1);
-    float line = 1.0-smoothstep(0.0,max(fz*1.2,0.015),min(f,1.0-f));
-    c *= 1.0 - line*0.07*(1.0-smoothstep(0.12,0.3,fz))*(1.0-u_dusk*0.4);
-    if(u_dusk>0.5){
+    // Contact shade in real metres. The top ramp is independent of height compression.
+    float occlusion = 0.19*exp(-z*0.17) + 0.13*exp(-z*1.3);
+    c *= 1.0 - occlusion*(1.0-0.62*u_tint);
+    bool windows = v_n.z >= 0.0 && !u_steel;
+    float top = v_n.z < 0.0 ? v_n.z + 2.0 : v_n.z;
+    float rim = 1.0-smoothstep(0.0, max(0.015, fwidth(top)*1.35), 1.0-top);
+    vec2 grid = v_uz / vec2(u_glass ? 2.55 : 3.4, 3.1);
+    vec2 fw = max(fwidth(grid), vec2(0.001));
+    vec2 seam = abs(fract(grid+0.5)-0.5);
+    vec2 bars = (1.0-smoothstep(vec2(0.0), max(vec2(0.045),fw*0.9), seam))
+                *(1.0-smoothstep(vec2(0.16),vec2(0.52),fw));
+    if(u_glass){
+      // At grazing angles the top panes pick up more sky. Fine glazing bars fade before aliasing.
+      float grazing = clamp(fwidth(v_dist)/max(0.001,fwidth(v_uz.x)),0.0,1.0);
+      float sky = smoothstep(0.18,1.0,top)*(0.22+0.28*grazing*grazing);
+      c = mix(c, u_roof, sky);
+      c += 0.026*sin(v_uz.x*0.21+z*0.045+v_seed);
+      c += u_dusk*vec3(0.22,0.105,0.025)*(1.0-top)*0.65;
+      c *= 1.0 - max(bars.x,bars.y*0.75)*0.35;
+    } else if(!u_steel){
+      c *= 1.0 - bars.y*0.085;
+      if(windows && u_tint<0.5){
+        vec2 pane = smoothstep(vec2(0.18)-fw*0.45, vec2(0.18)+fw*0.45, seam);
+        c *= 1.0 - (u_brick ? 0.34 : 0.14)*pane.x*pane.y*(1.0-smoothstep(0.22,0.74,max(fw.x,fw.y)));
+      }
+    }
+    c = mix(c, u_roof*1.08, rim*(u_steel ? 0.32 : 0.62));
+    if(u_dusk>0.5 && windows){
       // Lit rooms. Far away the grid doubles in size step by step, so the skyline keeps its sparkle.
-      vec2 g = vec2(v_uz.x/3.4, z/3.1); vec2 w0 = fwidth(g);
+      vec2 g = grid, w0 = fw;
       float lod = max(0.0, log2(max(w0.x,w0.y)/0.4)), near = floor(lod);
       float warm = mix(rooms(g/exp2(near),w0/exp2(near),n.xy), rooms(g/exp2(near+1.0),w0/exp2(near+1.0),n.xy), fract(lod));
-      c += vec3(1.0,0.76,0.42)*warm*(u_tint>0.5?0.16:0.8)*step(3.0,z)*(1.0-0.3*smoothstep(1.0,5.0,lod));
+      float light = warm*step(3.0,z)*(1.0-0.3*smoothstep(1.0,5.0,lod));
+      if(u_glass) c = mix(c,vec3(1.0,0.82,0.48),light);
+      else c += vec3(1.0,0.68,0.28)*light*(u_tint>0.5?0.16:0.9);
     }
     for(int i=0;i<u_nf;i++){
       vec3 s = u_floors[i]; float e = fwidth(z)*0.8;
@@ -61,7 +87,10 @@ in float v_dist; out vec4 o; uniform vec3 u_c; uniform float u_a; uniform vec2 u
 void main(){ float a = u_a*(1.0-smoothstep(u_fade.x,u_fade.y,v_dist)); o = vec4(u_c*a,a); }`;
 const SHADE_VS = HEAD + `
 layout(location=0) in vec4 a_pos; uniform mat4 u_m; uniform vec2 u_at,u_dir; uniform float u_q,u_ppm,u_k; out float v_dist;
-void main(){ vec2 p = a_pos.xy*u_q+u_at+u_dir*a_pos.z*u_q*u_k; gl_Position = u_m*vec4(p,0.0,1.0); v_dist = gl_Position.w/u_ppm; }`;
+void main(){
+  vec2 p = a_pos.xy*u_q+u_at+u_dir*a_pos.z*u_q*u_k;
+  gl_Position = u_m*vec4(p,0.0,1.0); v_dist = gl_Position.w/u_ppm;
+}`;
 const LINE_VS = HEAD + `
 layout(location=0) in vec3 a_a; layout(location=1) in vec3 a_b; layout(location=2) in float a_len;
 uniform mat4 u_m; uniform vec2 u_px; uniform float u_w,u_ppm,u_k; out vec2 v_d; out float v_side,v_dist;
@@ -86,11 +115,23 @@ void main(){
 }`;
 
 const GROUND_VS = HEAD + `
-layout(location=0) in vec2 a_pos; uniform mat4 u_m; uniform float u_ppm; out float v_dist;
-void main(){ gl_Position = u_m*vec4(a_pos,0.0,1.0); v_dist = gl_Position.w/u_ppm; }`;
+layout(location=0) in vec2 a_pos; uniform mat4 u_m; uniform float u_ppm; out float v_dist; out vec2 v_xy;
+void main(){ v_xy = a_pos; gl_Position = u_m*vec4(a_pos,0.0,1.0); v_dist = gl_Position.w/u_ppm; }`;
 const GROUND_FS = HEAD + `
 in float v_dist; out vec4 o; uniform vec3 u_c,u_haze,u_fog;
-void main(){ o = vec4(mix(u_c,u_haze,smoothstep(u_fog.x,u_fog.y,v_dist)),1.0); }`;
+in vec2 v_xy; uniform bool u_water;
+void main(){
+  vec3 c = u_c;
+  if(u_water){
+    // Fixed in map space, so the engraved ripples follow the water while panning.
+    vec2 p = v_xy;
+    float phase = p.y*0.67 + p.x*0.16 + 1.8*sin(p.x*0.08 + p.y*0.025) + sin(p.y*0.18);
+    float crest = pow(max(0.0,cos(phase)), 9.0)*(1.0-smoothstep(0.5,2.7,fwidth(phase)));
+    float fleck = smoothstep(0.25,0.9,sin(p.x*0.23+sin(p.y*0.31)) + cos(p.y*0.14));
+    c += vec3(0.78,0.92,1.0)*(crest*(0.015+fleck*0.077)+0.006*sin(phase*0.22));
+  }
+  o = vec4(mix(c,u_haze,smoothstep(u_fog.x,u_fog.y,v_dist)),1.0);
+}`;
 
 function program(gl, vs, fs) {
   const p = gl.createProgram();
@@ -234,12 +275,14 @@ export class City {
     const t = THEMES[this.theme];
     gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
     const u = this.use(this.floor, (v) => { gl.uniform3fv(v.u_haze, rgb(t.haze)); gl.uniform3fv(v.u_fog, this.fog); });
-    for (const g of this.ground) { gl.uniform3fv(u.u_c, rgb(t[g.kind])); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLES, 0, g.n); }
+    for (const g of this.ground) { gl.uniform1i(u.u_water, g.kind === 'water'); gl.uniform3fv(u.u_c, rgb(t[g.kind])); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLES, 0, g.n); }
     gl.bindVertexArray(null); gl.depthMask(true); gl.enable(gl.BLEND);
   }
   drawShadows(gl) {
     if (!this.mf) return;
     const t = THEMES[this.theme], { around } = this;
+    const { lit, rest } = this.split(), contextVisible = !around.hidden && around.opacity > 0;
+    if (!contextVisible && !lit.length) return;
     // Every shadow pixel is written once: the first one also writes depth, the rest then fail.
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LESS); gl.disable(gl.CULL_FACE);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -249,9 +292,8 @@ export class City {
       if (!g?.ns || !a) return;
       gl.uniform1f(u.u_k, k); gl.uniform1f(u.u_a, t.shadowAlpha * a); gl.uniform2fv(u.u_at, g.at); gl.bindVertexArray(g.shade); gl.drawElements(gl.TRIANGLES, g.ns, gl.UNSIGNED_INT, 0);
     };
-    const { lit, rest } = this.split();
     for (const [, c] of lit) cast(c.g, this.scaleAt(c.look.rise), 1);
-    if (!around.hidden) for (const g of [...this.tiles.values(), ...rest.map(([, c]) => c.g)]) cast(g, around.scale, around.opacity);
+    if (contextVisible) for (const g of [...this.tiles.values(), ...rest.map(([, c]) => c.g)]) cast(g, around.scale, around.opacity);
     gl.bindVertexArray(null);
   }
   split() { const list = [...this.sites].filter(([, c]) => c.g); return { lit: list.filter(([, c]) => c.look.rise > 0), rest: list.filter(([, c]) => !(c.look.rise > 0)) }; }
@@ -262,31 +304,49 @@ export class City {
     gl.uniform2fv(u.u_dash, dash); gl.uniform2fv(u.u_fade, fade); gl.uniform1f(u.u_k, k);
     gl.bindVertexArray(l.vao); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, l.n);
   }
-  // Plaster colours, faded towards the ground for muted buildings.
-  plaster() { const t = THEMES[this.theme], land = rgb(t.land); return [t.roof, t.lit, t.shade].map((c) => mix(rgb(c), land, this.around.mute)); }
+  plaster(material = 'default') {
+    const t = THEMES[this.theme], land = rgb(t.land), accent = t.materials[material];
+    const mute = this.around.mute * (accent ? 0.23 : 1);
+    return (accent || [t.roof, t.lit, t.shade]).map((c) => mix(rgb(c), land, mute));
+  }
   begin(gl) {
     const t = THEMES[this.theme], dusk = this.theme === 'dusk' ? 1 : 0;
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.CULL_FACE);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
-    const [roof, lit, shade] = this.plaster();
     const u = this.use(this.face, (v) => {
       gl.uniform3fv(v.u_haze, rgb(t.haze)); gl.uniform3fv(v.u_sun, SUN); gl.uniform3fv(v.u_fog, this.fog); gl.uniform1f(v.u_dusk, dusk); gl.uniform3fv(v.u_slab, rgb(t.slab));
-      gl.uniform3fv(v.u_roof, roof); gl.uniform3fv(v.u_lit, lit); gl.uniform3fv(v.u_shade, shade); gl.uniform1f(v.u_tint, 0); gl.uniform1f(v.u_alpha, 1); gl.uniform1i(v.u_nf, 0); gl.uniform1f(v.u_glow, 0);
+      gl.uniform1f(v.u_tint, 0); gl.uniform1f(v.u_alpha, 1); gl.uniform1i(v.u_nf, 0); gl.uniform1f(v.u_glow, 0);
     });
     const faces = (g, k) => { gl.uniform1f(u.u_k, k); gl.uniform2fv(u.u_at, g.at); gl.bindVertexArray(g.faces); gl.drawElements(gl.TRIANGLES, g.nf, gl.UNSIGNED_INT, 0); };
-    return { t, dusk, u, faces };
+    const surface = (key) => {
+      const [roof, lit, shade] = this.plaster(key);
+      gl.uniform3fv(u.u_roof, roof); gl.uniform3fv(u.u_lit, lit); gl.uniform3fv(u.u_shade, shade);
+      gl.uniform1i(u.u_glass, key === 'glass'); gl.uniform1i(u.u_steel, key === 'steel'); gl.uniform1i(u.u_brick, key === 'brick');
+    };
+    surface('default');
+    return { t, dusk, u, faces, surface };
   }
   drawModel(gl) {
     const { around } = this;
-    if (!this.mf || around.hidden) return;
-    const { t, u, faces } = this.begin(gl), all = [...this.tiles.values(), ...this.split().rest.map(([, c]) => c.g)];
+    if (!this.mf || around.hidden || around.opacity === 0) return;
+    const all = [...this.tiles.values(), ...this.split().rest.map(([, c]) => c.g)];
     if (!all.length) return;
+    const { t, u, faces, surface } = this.begin(gl);
+    const batches = new Map();
+    for (const g of all) {
+      const key = materialOf(g.src?.material);
+      if (!batches.has(key)) batches.set(key, []);
+      batches.get(key).push(g);
+    }
     // Faded buildings: settle which surface is in front first, so walls behind do not add up.
     const faded = around.opacity < 1;
     if (faded) { gl.colorMask(false, false, false, false); for (const g of all) faces(g, around.scale); gl.colorMask(true, true, true, true); gl.depthMask(false); }
     gl.uniform1f(u.u_alpha, around.opacity);
-    for (const g of all) faces(g, around.scale);
+    for (const [key, batch] of batches) {
+      surface(key);
+      for (const g of batch) faces(g, around.scale);
+    }
     gl.disable(gl.POLYGON_OFFSET_FILL);
     const e = this.use(this.edge);
     gl.uniform3fv(e.u_c, rgb(t.edge)); gl.uniform1f(e.u_a, t.edgeAlpha * around.opacity * (1 - around.mute * 0.4)); gl.uniform2fv(e.u_fade, this.edgeFade); gl.uniform1f(e.u_k, around.scale);
@@ -327,7 +387,14 @@ export class City {
       const at = (d) => [d[0] / this.ppm, d[1] / this.ppm];
       for (const hidden of [true, false]) {
         gl.depthFunc(hidden ? gl.GREATER : gl.LEQUAL);
-        for (const [id, l] of paths) { const s = l.src.style, w = s.width || 3, a = s.alpha ?? 1; if (s.casing) this.stroke(id, rgb(t.panel), (hidden ? 0.25 : 0.9) * a, w + 2.6); this.stroke(id, rgb(t[s.color] || s.color), (hidden ? 0.5 : 1) * a, w, { dash: s.dash ? at(s.dash) : [0, 0] }); }
+        for (const [id, l] of paths) {
+          const s = l.src.style, w = s.width || 3, a = s.alpha ?? 1;
+          const color = rgb(t[s.color] || s.color), ink = dusk && s.color !== 'route' ? mix(color, [1, 1, 1], 0.42) : color;
+          const dash = s.dash ? at(s.dash) : [0, 0], k = s.elevated ? this.around.scale : 1;
+          if (dusk && !hidden) this.stroke(id, ink, 0.22 * a, w + 6, { dash, k });
+          if (s.casing) this.stroke(id, rgb(t.panel), (hidden ? 0.25 : 0.9) * a, w + 2.6, { k });
+          this.stroke(id, ink, (hidden ? 0.5 : 1) * a, w, { dash, k });
+        }
       }
       gl.depthFunc(gl.LEQUAL);
     }

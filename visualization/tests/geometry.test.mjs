@@ -6,14 +6,18 @@ import { meshSurroundings, meshGround, prismsOf, Mesh, FLAT } from '../src/mesh.
 import { matrixOf, groundAt, frameOn } from '../src/camera.js';
 import { readCity } from '../src/tiles.js';
 import { Q } from '../src/sun.js';
+import { Scene3D } from '../src/scene3d.js';
+import { SceneModel } from '../src/model.js';
 import { City } from '../src/city.js';
 
+const load = (n) => JSON.parse(readFileSync(new URL(`../demo/data/${n}`, import.meta.url)));
+const scene = load('map-scene.json');
 const near = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} is not within ${tol} of ${b}`);
 const square = (frame, x, y, w, extra) => ({ type: 'Feature', properties: extra, geometry: { type: 'Polygon', coordinates: [[[x, y], [x + w, y], [x + w, y + w], [x, y + w], [x, y]].map((p) => frame.toLngLat(...p))] } });
 const top = (mesh) => { const v = new Int16Array(mesh.verts); let h = 0; for (let i = 2; i < v.length; i += 6) h = Math.max(h, v[i]); return h * Q; };
 
 test('the local frame is true to scale and reversible in any city', () => {
-  for (const c of [{ lat: 0.01, lng: -30 }, { lat: 52.5, lng: 13.4 }, { lat: -33.9, lng: 151.2 }]) {
+  for (const c of [scene.camera.center, { lat: 52.5, lng: 13.4 }, { lat: -33.9, lng: 151.2 }]) {
     const f = createFrame(c), [lng, lat] = f.toLngLat(500, -300), [x, y] = f.toLocal(lng, lat); near(x, 500, 1e-3); near(y, -300, 1e-3);
     near(f.toLocal(c.lng, c.lat + 0.001)[1], 111.2, 0.3); near(f.ppmFor(f.zoomFor(0.7)), 0.7, 1e-9);
   }
@@ -23,6 +27,44 @@ test('the local frame is true to scale and reversible in any city', () => {
 test('meshes hold the true height, whatever is drawn', () => {
   const f = createFrame({ lat: 0, lng: -30 }), { meshes, stats } = meshSurroundings({ features: [square(f, 10, 10, 20, { height_m: 42.5 }), square(f, 60, 10, 20, { height_m: null }), square(f, 0, 0, 0.2, { height_m: 9 })] }, f);
   near(top([...meshes.values()][0]), 42.5, Q); assert.deepEqual(stats, { drawn: 2, unknownHeight: 1, replaced: 0, skipped: 1 }); assert.ok(FLAT < 1);
+});
+
+test('surroundings batch by material within each cell and retain the original stats', () => {
+  const f = createFrame(scene.camera.center);
+  const materials = ['default', 'brick', 'glass', 'steel', 'landmark', 'glass'];
+  const features = materials.map((material, i) => square(f, 10 + i * 40, 20, 12, { height_m: 10 + i, material }));
+  features.push(square(f, 830, 20, 12, { height_m: 50, material: 'brick' }));
+  const { stats, meshes } = meshSurroundings({ features }, f);
+  assert.ok(meshes instanceof Map);
+  assert.deepEqual(stats, { drawn: 7, unknownHeight: 0, replaced: 0, skipped: 0 });
+  assert.equal(meshes.size, 6);
+  const all = [...meshes.values()];
+  assert.deepEqual(new Set(all.map((m) => m.material)), new Set(materials));
+  assert.deepEqual(all.filter((m) => m.material === 'brick').map(top), [11, 50]);
+  assert.equal(top(all.find((m) => m.material === 'glass')), 15);
+});
+
+test('omitted and unsupported materials use the same packed mesh as explicit default', () => {
+  const f = createFrame(scene.camera.center);
+  const pack = (materials) => meshSurroundings({ features: materials.map((props, i) =>
+    square(f, 10 + i * 40, 20, 12, { height_m: i ? null : 23, ...props })) }, f);
+  const legacy = pack([{}, {}, {}]);
+  assert.equal(legacy.meshes.size, 1);
+  assert.equal([...legacy.meshes.values()][0].material, 'default');
+  assert.deepEqual(legacy.stats, { drawn: 3, unknownHeight: 2, replaced: 0, skipped: 0 });
+  assert.deepEqual(pack([{ material: 'default' }, { material: 'marble' }, { material: '__proto__' }]), legacy);
+});
+
+test('hidden and zero-opacity context skip both surfaces and shadows', () => {
+  const city = new City(createFrame(scene.camera.center));
+  city.setMatrix(new Float64Array(16), 1);
+  city.tiles.set('one', { ns: 1, src: { material: 'glass' } });
+  const gl = new Proxy({}, { get: (_, name) => () => assert.fail('unexpected draw call: ' + name) });
+  for (const state of [{ hidden: true, opacity: 1 }, { hidden: false, opacity: 0 }]) {
+    Object.assign(city.around, state);
+    city.drawModel(gl);
+    city.drawShadows(gl);
+  }
 });
 
 test('a listed building is not drawn twice, by id or by place', () => {
@@ -50,10 +92,57 @@ test('the camera, its inverse and the framing agree', () => {
   for (const p of pts) { const [x, y] = see(fit, ...p); assert.ok(x > -2 && x < W + 2 && y > -2 && y < H + 2); }
 });
 
-test('demo ground and surroundings all draw', () => {
-  const load = (n) => JSON.parse(readFileSync(new URL(`../demo/data/${n}`, import.meta.url))), f = createFrame({ lat: 0.01, lng: -30 });
-  const { stats } = meshSurroundings(load('surroundings.geojson'), f); assert.equal(stats.skipped, 0); assert.ok(stats.drawn > 1000);
+test('demo ground and surroundings all draw with the listed buildings in place', () => {
+  const model = new SceneModel(scene), f = createFrame(scene.camera.center), buildings = load('surroundings.geojson');
+  const { stats } = meshSurroundings(buildings, f, [...model.sites.values()]);
+  assert.ok(stats.drawn > 1000);
+  assert.deepEqual(stats, { drawn: buildings.features.length, unknownHeight: 0, replaced: 0, skipped: 0 });
   assert.deepEqual(meshGround(load('ground.geojson'), f).map((g) => g.kind), ['water', 'park', 'pier', 'road']);
+});
+
+test('the vault narrows above its masonry shell and the bridge spans the river at deck height', () => {
+  const features = load('surroundings.geojson').features;
+  const shell = features.find((f) => f.properties.name === 'Domino Sugar Refinery');
+  assert.equal(shell.properties.material, 'brick');
+  assert.equal(shell.geometry.coordinates.length, 2);
+  const vault = features.filter((f) => f.properties.name?.endsWith('glass vault'));
+  assert.equal(vault.length, 9);
+  const frame = createFrame(scene.camera.center);
+  let base = 38, lastArea = Infinity;
+  for (const f of vault) {
+    assert.equal(f.properties.material, 'glass');
+    assert.equal(f.properties.base_m, base);
+    assert.ok(f.properties.height_m > base);
+    const footprint = area(prismsOf(f.geometry, frame, 1)[0].rings[0]);
+    assert.ok(footprint < lastArea);
+    base = f.properties.height_m;
+    lastArea = footprint;
+  }
+  assert.equal(base, 68);
+  const deck = features.find((f) => f.properties.name === 'Williamsburg Bridge');
+  assert.equal(deck.properties.material, 'steel');
+  assert.deepEqual([deck.properties.base_m, deck.properties.height_m], [38, 43]);
+  const mesh = [...meshSurroundings({ features: [deck] }, frame).meshes.values()][0];
+  const shadowZ = [...mesh.shade].filter((_, i) => i % 4 === 2).map((z) => z * Q);
+  assert.deepEqual(new Set(shadowZ), new Set([38, 43]));
+});
+
+test('only designated decks lift routes and hiding the context returns paths to grade', () => {
+  const model = new SceneModel(structuredClone(scene)), city = new City(model.frame), solid = new Scene3D(city, model);
+  const selected = load('surroundings.geojson').features.filter((f) => f.properties.route_deck || f.properties.place_id);
+  selected.push(square(model.frame, 0, 0, 20, { height_m: 60, material: 'steel' }));
+  solid.setContext({ surroundings: { features: selected } });
+  solid.routes();
+  assert.equal(solid.deckHeight(10, 10), 0);
+  const elevated = () => [...city.lines.values()].filter((l) => l.src.style.elevated);
+  const marker = () => solid.marks().find((m) => m.id === 'place:refinery');
+  near(marker().at[2], 12 + 68 * scene.surroundings.height_scale, 0.01);
+  assert.equal(elevated().filter((l) => l.src.pts.some((p) => p[2] > 43)).length, 2);
+  model.scene.surroundings.opacity = 0;
+  Object.assign(city.around, model.around());
+  solid.routes();
+  assert.equal(elevated().length, 0);
+  assert.equal(marker().at[2], 12);
 });
 
 // A tiny vector tile, written by hand: enough to prove the reader against the published format.

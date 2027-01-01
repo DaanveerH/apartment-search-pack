@@ -1,49 +1,49 @@
 {
  "schema_version": "1.0",
- "city_id": "tideline-demo",
- "generated_at": "2030-01-10T09:00:00-02:00",
+ "city_id": "williamsburg-demo",
+ "generated_at": "2030-01-10T09:00:00-05:00",
  "theme": "day",
  "camera": {
   "center": {
-   "lat": 0.010062,
-   "lng": -29.998039
+   "lat": 40.7145,
+   "lng": -73.9645
   },
-  "zoom": 15.3,
-  "pitch": 60,
-  "bearing": 32
+  "zoom": 15.9,
+  "pitch": 65,
+  "bearing": 250
  },
  "buildings": [
   {
-   "building_id": "tern-tower",
-   "name": "Tern Tower",
-   "label": "2 from $3,480",
+   "building_id": "harbor-wisp",
+   "name": "Harbor Wisp",
+   "label": "2 from $4,250",
    "location": {
-    "lat": 0.008121,
-    "lng": -30.001803
+    "lng": -73.964181,
+    "lat": 40.717223
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -30.001937,
-       0.007889
+       -73.964514,
+       40.717135
       ],
       [
-       -30.00156,
-       0.00801
+       -73.964034,
+       40.716981
       ],
       [
-       -30.00167,
-       0.008352
+       -73.963849,
+       40.717312
       ],
       [
-       -30.002046,
-       0.008231
+       -73.964329,
+       40.717466
       ],
       [
-       -30.001937,
-       0.007889
+       -73.964514,
+       40.717135
       ]
      ]
     ]
@@ -54,12 +54,12 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "tern-tower-22d",
+     "listing_id": "harbor-wisp-22d",
      "floor": 22,
      "floor_estimated": false
     },
     {
-     "listing_id": "tern-tower-9a",
+     "listing_id": "harbor-wisp-9a",
      "floor": 9,
      "floor_estimated": true
     }
@@ -67,58 +67,58 @@
    "badge": null
   },
   {
-   "building_id": "saltbox-lofts",
-   "name": "Saltbox Lofts",
-   "label": "$2,890",
+   "building_id": "kiln-paper-lofts",
+   "name": "Kiln Paper Lofts",
+   "label": "$3,650",
    "location": {
-    "lat": 0.011414,
-    "lng": -29.999651
+    "lng": -73.96521,
+    "lat": 40.712168
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -29.999904,
-       0.011172
+       -73.965671,
+       40.71215
       ],
       [
-       -29.999305,
-       0.011364
+       -73.964907,
+       40.711904
       ],
       [
-       -29.999398,
-       0.011655
+       -73.96475,
+       40.712185
       ],
       [
-       -29.999997,
-       0.011463
+       -73.965513,
+       40.712431
       ],
       [
-       -29.999904,
-       0.011172
+       -73.965671,
+       40.71215
       ]
      ],
      [
       [
-       -29.999746,
-       0.011327
+       -73.96538,
+       40.712164
       ],
       [
-       -29.999779,
-       0.011429
+       -73.965324,
+       40.712263
       ],
       [
-       -29.999556,
-       0.0115
+       -73.965041,
+       40.712172
       ],
       [
-       -29.999523,
-       0.011398
+       -73.965096,
+       40.712072
       ],
       [
-       -29.999746,
-       0.011327
+       -73.96538,
+       40.712164
       ]
      ]
     ]
@@ -129,7 +129,7 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "saltbox-lofts-6f",
+     "listing_id": "kiln-paper-lofts-6f",
      "floor": 6,
      "floor_estimated": false
     }
@@ -137,36 +137,36 @@
    "badge": "1"
   },
   {
-   "building_id": "pavilion-court",
-   "name": "Pavilion Court",
-   "label": "$3,120",
+   "building_id": "cobalt-weave",
+   "name": "Cobalt Weave",
+   "label": "$3,950",
    "location": {
-    "lat": 0.015172,
-    "lng": -29.996044
+    "lng": -73.961979,
+    "lat": 40.714719
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -29.996232,
-       0.014905
+       -73.962397,
+       40.714639
       ],
       [
-       -29.995736,
-       0.015064
+       -73.961764,
+       40.714436
       ],
       [
-       -29.995857,
-       0.01544
+       -73.96156,
+       40.714799
       ],
       [
-       -29.996353,
-       0.015281
+       -73.962193,
+       40.715003
       ],
       [
-       -29.996232,
-       0.014905
+       -73.962397,
+       40.714639
       ]
      ]
     ]
@@ -177,7 +177,7 @@
    "confirmed": false,
    "homes": [
     {
-     "listing_id": "pavilion-court-11b",
+     "listing_id": "cobalt-weave-11b",
      "floor": 11,
      "floor_estimated": true
     }
@@ -185,36 +185,36 @@
    "badge": null
   },
   {
-   "building_id": "kestrel-house",
-   "name": "Kestrel House",
-   "label": "$3,300",
+   "building_id": "folio-house",
+   "name": "Folio House",
+   "label": "$4,100",
    "location": {
-    "lat": 0.007157,
-    "lng": -29.996684
+    "lng": -73.963932,
+    "lat": 40.71445
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -29.9968,
-       0.006931
+       -73.964243,
+       40.714355
       ],
       [
-       -29.996458,
-       0.007041
+       -73.963806,
+       40.714214
       ],
       [
-       -29.996568,
-       0.007383
+       -73.963621,
+       40.714545
       ],
       [
-       -29.99691,
-       0.007273
+       -73.964058,
+       40.714685
       ],
       [
-       -29.9968,
-       0.006931
+       -73.964243,
+       40.714355
       ]
      ]
     ]
@@ -225,7 +225,7 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "kestrel-house-17c",
+     "listing_id": "folio-house-17c",
      "floor": 17,
      "floor_estimated": false
     }
@@ -233,36 +233,36 @@
    "badge": null
   },
   {
-   "building_id": "mill-and-main",
-   "name": "Mill and Main",
-   "label": "$2,640",
+   "building_id": "dovetail-yard",
+   "name": "Dovetail Yard",
+   "label": "$3,350",
    "location": {
-    "lat": 0.011703,
-    "lng": -29.993329
+    "lng": -73.959599,
+    "lat": 40.715749
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -29.993557,
-       0.011441
+       -73.960052,
+       40.7157
       ],
       [
-       -29.992992,
-       0.011622
+       -73.959332,
+       40.715468
       ],
       [
-       -29.993102,
-       0.011964
+       -73.959147,
+       40.715799
       ],
       [
-       -29.993667,
-       0.011784
+       -73.959867,
+       40.716031
       ],
       [
-       -29.993557,
-       0.011441
+       -73.960052,
+       40.7157
       ]
      ]
     ]
@@ -273,7 +273,7 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "mill-and-main-4",
+     "listing_id": "dovetail-yard-4",
      "floor": 4,
      "floor_estimated": false
     }
@@ -281,36 +281,36 @@
    "badge": null
   },
   {
-   "building_id": "cooper-row",
-   "name": "Cooper Row",
-   "label": "$2,450",
+   "building_id": "sketchbook-row",
+   "name": "Sketchbook Row",
+   "label": "$3,150",
    "location": {
-    "lat": 0.009197,
-    "lng": -29.995734
+    "lng": -73.963257,
+    "lat": 40.712437
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -29.99608,
-       0.008954
+       -73.963813,
+       40.712479
       ],
       [
-       -29.995311,
-       0.009201
+       -73.962831,
+       40.712163
       ],
       [
-       -29.995387,
-       0.00944
+       -73.962701,
+       40.712395
       ],
       [
-       -29.996157,
-       0.009193
+       -73.963683,
+       40.712711
       ],
       [
-       -29.99608,
-       0.008954
+       -73.963813,
+       40.712479
       ]
      ]
     ]
@@ -321,7 +321,7 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "cooper-row-2",
+     "listing_id": "sketchbook-row-2",
      "floor": 2,
      "floor_estimated": false
     }
@@ -329,36 +329,36 @@
    "badge": null
   },
   {
-   "building_id": "foundry-12",
-   "name": "Foundry 12",
-   "label": "$2,975",
+   "building_id": "inkbell-works",
+   "name": "Inkbell Works",
+   "label": "$3,500",
    "location": {
-    "lat": 0.014096,
-    "lng": -30.002114
+    "lng": -73.961802,
+    "lat": 40.718254
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -30.002316,
-       0.013843
+       -73.962222,
+       40.718193
       ],
       [
-       -30.001802,
-       0.014007
+       -73.961567,
+       40.717983
       ],
       [
-       -30.001912,
-       0.014349
+       -73.961382,
+       40.718314
       ],
       [
-       -30.002425,
-       0.014185
+       -73.962037,
+       40.718524
       ],
       [
-       -30.002316,
-       0.013843
+       -73.962222,
+       40.718193
       ]
      ]
     ]
@@ -369,7 +369,7 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "foundry-12-3r",
+     "listing_id": "inkbell-works-3r",
      "floor": 3,
      "floor_estimated": true
     }
@@ -377,12 +377,12 @@
    "badge": null
   },
   {
-   "building_id": "lark-annex",
-   "name": "Lark Annex",
+   "building_id": "pipit-annex",
+   "name": "Pipit Annex",
    "label": "Ask rent",
    "location": {
-    "lat": 0.015317,
-    "lng": -29.992884
+    "lng": -73.960877,
+    "lat": 40.713467
    },
    "footprint": null,
    "height_m": null,
@@ -391,7 +391,7 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "lark-annex-1",
+     "listing_id": "pipit-annex-1",
      "floor": null,
      "floor_estimated": false
     }
@@ -399,36 +399,36 @@
    "badge": null
   },
   {
-   "building_id": "granite-point",
-   "name": "Granite Point",
-   "label": "$4,900",
+   "building_id": "glint-spire",
+   "name": "Glint Spire",
+   "label": "$6,800",
    "location": {
-    "lat": 0.008233,
-    "lng": -29.990614
+    "lng": -73.962903,
+    "lat": 40.719506
    },
    "footprint": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       -29.990748,
-       0.007974
+       -73.963261,
+       40.719396
       ],
       [
-       -29.990355,
-       0.0081
+       -73.962759,
+       40.719235
       ],
       [
-       -29.990481,
-       0.008493
+       -73.962546,
+       40.719615
       ],
       [
-       -29.990874,
-       0.008367
+       -73.963048,
+       40.719776
       ],
       [
-       -29.990748,
-       0.007974
+       -73.963261,
+       40.719396
       ]
      ]
     ]
@@ -439,7 +439,7 @@
    "confirmed": true,
    "homes": [
     {
-     "listing_id": "granite-point-30a",
+     "listing_id": "glint-spire-30a",
      "floor": 30,
      "floor_estimated": false
     }
@@ -449,14 +449,90 @@
  ],
  "surroundings": {
   "style": "scaled",
-  "opacity": 0.55,
-  "height_scale": 0.3,
-  "scale_note": "Other buildings are drawn at 30% of their height."
+  "opacity": 0.96,
+  "height_scale": 0.7,
+  "scale_note": "Other buildings are drawn at 70% of their height."
  },
  "routes": [
   {
-   "id": "tern-tower-studio",
-   "building_id": "tern-tower",
+   "id": "harbor-wisp-clinic",
+   "building_id": "harbor-wisp",
+   "destination_id": "clinic",
+   "parts": [
+    {
+     "mode": "walk",
+     "line": null,
+     "color": null,
+     "path": [
+      [
+       -73.964181,
+       40.717223
+      ],
+      [
+       -73.963968,
+       40.717604
+      ],
+      [
+       -73.964732,
+       40.71785
+      ],
+      [
+       -73.963454,
+       40.720132
+      ],
+      [
+       -73.965559,
+       40.720809
+      ]
+     ]
+    },
+    {
+     "mode": "ferry",
+     "line": "NYC Ferry",
+     "color": "#0879BC",
+     "path": [
+      [
+       -73.965559,
+       40.720809
+      ],
+      [
+       -73.966172,
+       40.721806
+      ],
+      [
+       -73.965221,
+       40.724701
+      ],
+      [
+       -73.964034,
+       40.727831
+      ],
+      [
+       -73.961637,
+       40.728524
+      ]
+     ]
+    },
+    {
+     "mode": "walk",
+     "line": null,
+     "color": null,
+     "path": [
+      [
+       -73.961637,
+       40.728524
+      ],
+      [
+       -73.959193,
+       40.727738
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kiln-paper-studio",
+   "building_id": "kiln-paper-lofts",
    "destination_id": "studio",
    "parts": [
     {
@@ -465,107 +541,47 @@
      "color": null,
      "path": [
       [
-       -30.001677,
-       0.007727
+       -73.96521,
+       40.712168
       ],
       [
-       -30.002404,
-       0.007494
+       -73.965423,
+       40.711787
       ],
       [
-       -30.002152,
-       0.006707
+       -73.963132,
+       40.71105
       ],
       [
-       -30.003051,
-       0.006419
-      ]
-     ]
-    },
-    {
-     "mode": "ferry",
-     "line": "Ferry B",
-     "color": "#1F6FB2",
-     "path": [
-      [
-       -30.003051,
-       0.006419
+       -73.963984,
+       40.709528
       ],
       [
-       -30.005493,
-       0.004769
-      ],
-      [
-       -30.004233,
-       0.000834
-      ],
-      [
-       -30.001157,
-       0.000951
-      ]
-     ]
-    },
-    {
-     "mode": "walk",
-     "line": null,
-     "color": null,
-     "path": [
-      [
-       -30.001157,
-       0.000951
-      ],
-      [
-       -30.000892,
-       0.002772
-      ],
-      [
-       -29.99362,
-       0.005101
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "saltbox-lofts-clinic",
-   "building_id": "saltbox-lofts",
-   "destination_id": "clinic",
-   "parts": [
-    {
-     "mode": "walk",
-     "line": null,
-     "color": null,
-     "path": [
-      [
-       -29.999525,
-       0.01102
-      ],
-      [
-       -29.998798,
-       0.011253
-      ],
-      [
-       -29.998546,
-       0.010466
+       -73.962835,
+       40.70872
       ]
      ]
     },
     {
      "mode": "subway",
-     "line": "Line 4",
-     "color": "#8A3FA0",
+     "line": "J/M/Z",
+     "color": "#AD5125",
      "path": [
       [
-       -29.998546,
-       0.010466
+       -73.962835,
+       40.70872
       ],
       [
-       -29.991274,
-       0.012795
+       -73.968105,
+       40.710415
       ],
       [
-       -29.992787,
-       0.017518
+       -73.977748,
+       40.713518
+      ],
+      [
+       -73.983552,
+       40.715385
       ]
      ]
     },
@@ -575,38 +591,62 @@
      "color": null,
      "path": [
       [
-       -29.992787,
-       0.017518
+       -73.983552,
+       40.715385
       ],
       [
-       -29.993039,
-       0.018305
+       -73.983226,
+       40.71644
       ]
      ]
     }
    ]
   },
   {
-   "id": "pavilion-court-clinic",
-   "building_id": "pavilion-court",
-   "destination_id": "clinic",
+   "id": "cobalt-weave-studio",
+   "building_id": "cobalt-weave",
+   "destination_id": "studio",
    "parts": [
     {
      "mode": "bike",
      "line": null,
-     "color": null,
+     "color": "#783EB0",
      "path": [
       [
-       -29.99617,
-       0.015566
+       -73.961979,
+       40.714719
       ],
       [
-       -29.992535,
-       0.01673
+       -73.962192,
+       40.714339
       ],
       [
-       -29.993039,
-       0.018305
+       -73.961428,
+       40.714093
+      ],
+      [
+       -73.963984,
+       40.709528
+      ],
+      [
+       -73.964034,
+       40.709223
+      ],
+      [
+       -73.968049,
+       40.710514
+      ],
+      [
+       -73.977693,
+       40.713617
+      ],
+      [
+       -73.982689,
+       40.715225
+      ],
+      [
+       -73.983226,
+       40.71644
       ]
      ]
     }
@@ -616,51 +656,87 @@
  "places": [
   {
    "id": "studio",
-   "name": "Studio",
+   "name": "Lower East Side Studio",
    "kind": "destination",
    "location": {
-    "lat": 0.005101,
-    "lng": -29.99362
+    "lng": -73.983226,
+    "lat": 40.71644
    }
   },
   {
    "id": "clinic",
-   "name": "Clinic",
+   "name": "Greenpoint Clinic",
    "kind": "destination",
    "location": {
-    "lat": 0.018305,
-    "lng": -29.993039
+    "lng": -73.959193,
+    "lat": 40.727738
    }
   },
   {
-   "id": "pier",
-   "name": "South Pier",
+   "id": "landing",
+   "name": "North Williamsburg",
    "kind": "stop",
    "location": {
-    "lat": 0.006419,
-    "lng": -30.003051
+    "lng": -73.965559,
+    "lat": 40.720809
    }
   },
   {
-   "id": "green",
-   "name": "Lantern Green",
+   "id": "refinery",
+   "name": "Domino Sugar Refinery",
    "kind": "landmark",
    "location": {
-    "lat": 0.013919,
-    "lng": -29.997247
+    "lng": -73.9675,
+    "lat": 40.7147
    }
   },
   {
-   "id": "tideline",
-   "name": "Tideline",
+   "id": "park",
+   "name": "Domino Park",
+   "kind": "landmark",
+   "location": {
+    "lng": -73.967712,
+    "lat": 40.716183
+   }
+  },
+  {
+   "id": "bridge",
+   "name": "Williamsburg Bridge",
+   "kind": "landmark",
+   "location": {
+    "lng": -73.972228,
+    "lat": 40.710961
+   }
+  },
+  {
+   "id": "river",
+   "name": "East River",
    "kind": "neighborhood",
    "location": {
-    "lat": 0.004244,
-    "lng": -29.999005
+    "lng": -73.971906,
+    "lat": 40.716488
+   }
+  },
+  {
+   "id": "brooklyn",
+   "name": "Williamsburg",
+   "kind": "neighborhood",
+   "location": {
+    "lng": -73.960055,
+    "lat": 40.715349
+   }
+  },
+  {
+   "id": "manhattan",
+   "name": "Lower East Side",
+   "kind": "neighborhood",
+   "location": {
+    "lng": -73.980737,
+    "lat": 40.71167
    }
   }
  ],
  "attributions": [
-  "Made-up city, synthetic data"
+  "Illustrative geography · Fictional listings and journeys"
  ]
 }

@@ -12,15 +12,17 @@ You need Python 3.11 or newer. There is nothing to install, no account and no ke
 | Windows | Double-click `starter/Start.bat` |
 | Any terminal | `python3 starter/start.py` |
 
-Your browser opens Port Linden, a made-up city with eleven homes. Stop with Ctrl+C or by closing the terminal window.
+Your browser opens a stylized, invented sample of Williamsburg, Brooklyn and the Domino Sugar Refinery on the East River, with the Lower East Side across the water and eleven invented homes. Every apartment, rent, price change and contact here is made up (`synthetic: true`). Stop with Ctrl+C or by closing the terminal window.
 
 Things to try:
 
-1. **Open Orchard Mews 2.** On a normal day Sam's trip is fast enough. If one connection is missed it is not, so the home is ruled out.
-2. **Change a limit.** Under Preferences, raise Sam's bad-day limit to 45 minutes and save. Orchard Mews comes back.
-3. **Look at an open question.** Lantern Court 3F never says whether pets are allowed, and two sources quote different rents. Both show as things to check, never as a yes or a no.
+1. **Open Southside Mews 2.** On a normal day Sam's trip is fast enough. If one connection is missed it is not, so the home is ruled out.
+2. **Change a limit.** Under Preferences, raise Sam's bad-day limit to 45 minutes and save. Southside Mews comes back.
+3. **Look at an open question.** Berry Court 3F never says whether pets are allowed, and two sources quote different rents. Both show as things to check, never as a yes or a no.
 4. **Mark a home.** Marked buildings stand out on the 3D map. The map says how much the others are lowered.
 5. **Draft a message.** Turn drafts on under Preferences. The draft asks about whatever nobody has said. You copy it and send it yourself; the app has no way to send.
+
+The 3D map shows the East River, Domino Park and its piers, the Domino Sugar Refinery's brick shell and smokestack with its stepped glass vault, the Williamsburg Bridge towers, deck and cables, and Williamsburg's rotated street grid across to the Lower East Side.
 
 **Setup > Reset the sample** puts everything back.
 

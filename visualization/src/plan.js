@@ -1,5 +1,6 @@
 // The same scene as a flat, north-up plan in SVG. Used when there is no WebGL 2, or on request.
 // Heights cannot be seen here, so every highlighted building carries its height as text.
+import { materialOf, MATERIALS } from './palette.js';
 import { prismsOf } from './mesh.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -23,8 +24,19 @@ export class Plan {
       const lines = g?.type === 'LineString' ? [g.coordinates] : g?.type === 'MultiLineString' ? g.coordinates : [];
       for (const l of lines) this.under.append(make('polyline', { points: this.points(l.map(([a, b]) => frame.toLocal(a, b))), class: 'cv-g-line', 'stroke-width': f.properties.width_m || 8 }));
     }
-    const a = this.model.around(); this.around = make('path', { class: 'cv-around', 'fill-rule': 'evenodd', d: a.hidden ? '' : (surroundings?.features || []).flatMap((f) => prismsOf(f.geometry, frame, 1)).map((p) => path(p.rings)).join('') });
-    this.under.append(this.around);
+    const a = this.model.around();
+    if (a.hidden || !a.opacity) return;
+    // One path per material. Nonzero winding keeps overlapping tiers solid and courtyards open.
+    const paths = new Map(MATERIALS.map((key) => [key, []]));
+    for (const f of surroundings?.features || []) {
+      const batch = paths.get(materialOf(f.properties?.material));
+      for (const p of prismsOf(f.geometry, frame, 1)) batch.push(path(p.rings));
+    }
+    const context = make('g', { opacity: a.opacity * 0.55 });
+    for (const [key, shapes] of paths) if (shapes.length) {
+      context.append(make('path', { fill: key === 'default' ? 'var(--cv-shade)' : `var(--cv-${key})`, d: shapes.join('') }));
+    }
+    this.under.append(context);
   }
   points(list) { return list.map(([x, y]) => `${x.toFixed(1)},${(-y).toFixed(1)}`).join(' '); }
   refresh() {

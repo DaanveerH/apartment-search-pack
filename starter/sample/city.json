@@ -1,82 +1,91 @@
 {
  "schema_version": "1.0",
- "id": "port-linden",
- "name": "Port Linden (sample)",
+ "id": "williamsburg-sample",
+ "name": "Williamsburg, Brooklyn (sample)",
  "synthetic": true,
- "country": "XX",
- "timezone": "UTC",
+ "country": "US",
+ "timezone": "America/New_York",
  "locale": "en-US",
  "currency": "USD",
  "area_unit": "sqft",
  "center": {
-  "lat": 12.000904,
-  "lng": -44.998622
+  "lat": 40.7145,
+  "lng": -73.9645
  },
  "bounds": {
-  "south": 11.981917,
-  "west": -45.022959,
-  "north": 12.016275,
-  "east": -44.977959
+  "south": 40.703496,
+  "west": -73.985596,
+  "north": 40.726448,
+  "east": -73.938545
  },
  "neighborhoods": [
   {
-   "id": "quill-point",
-   "name": "Quill Point",
+   "id": "south-williamsburg",
+   "name": "South Williamsburg",
    "location": {
-    "lat": 12.000542,
-    "lng": -45.006429
+    "lat": 40.708857,
+    "lng": -73.958593
    }
   },
   {
-   "id": "lantern-hill",
-   "name": "Lantern Hill",
+   "id": "northside",
+   "name": "Northside",
    "location": {
-    "lat": 12.008861,
-    "lng": -45.000551
+    "lat": 40.717873,
+    "lng": -73.956891
    }
   },
   {
-   "id": "orchard-steps",
-   "name": "Orchard Steps",
+   "id": "east-williamsburg",
+   "name": "East Williamsburg",
    "location": {
-    "lat": 11.991863,
-    "lng": -44.997612
+    "lat": 40.712291,
+    "lng": -73.948945
    }
   },
   {
-   "id": "low-meadow",
-   "name": "Low Meadow",
+   "id": "greenpoint-south",
+   "name": "South Greenpoint",
    "location": {
-    "lat": 11.993128,
-    "lng": -45.015612
+    "lat": 40.721957,
+    "lng": -73.955634
    }
   },
   {
-   "id": "saltworks",
-   "name": "Saltworks",
+   "id": "lower-east-side",
+   "name": "Lower East Side",
    "location": {
-    "lat": 11.999458,
-    "lng": -44.986224
+    "lat": 40.7155,
+    "lng": -73.981
    }
   }
  ],
  "landmarks": [
   {
-   "id": "harbor-library",
-   "name": "Harbor Library",
-   "kind": "library",
+   "id": "domino-sugar-refinery",
+   "name": "Domino Sugar Refinery",
+   "kind": "historic landmark",
    "location": {
-    "lat": 12.00208,
-    "lng": -44.997888
+    "lat": 40.7147,
+    "lng": -73.9675
    }
   },
   {
-   "id": "city-pier",
-   "name": "City Pier",
+   "id": "north-williamsburg-pier",
+   "name": "North Williamsburg Pier",
    "kind": "ferry landing",
    "location": {
-    "lat": 11.999458,
-    "lng": -44.995959
+    "lat": 40.719292,
+    "lng": -73.965501
+   }
+  },
+  {
+   "id": "williamsburg-bridge",
+   "name": "Williamsburg Bridge",
+   "kind": "bridge",
+   "location": {
+    "lat": 40.71195,
+    "lng": -73.972
    }
   }
  ],
@@ -84,7 +93,7 @@
   "walk",
   "bike",
   "bikeshare",
-  "tram",
+  "subway",
   "bus",
   "ferry"
  ],
@@ -94,15 +103,15 @@
    "effect": "delays",
    "from": "2027-01-04",
    "until": "2027-04-01",
-   "text": "Pier works: boats may run up to 15 minutes late.",
-   "url": "https://example.com/port-linden/ferry"
+   "text": "North Williamsburg ferry pier works: boats may run up to 15 minutes late.",
+   "url": "https://example.com/williamsburg-sample/ferry"
   }
  ],
  "datasets": [
   {
    "id": "sample-timetable",
    "kind": "timetable",
-   "name": "Invented timetable for the sample city",
+   "name": "Invented Williamsburg timetable for the sample city",
    "url": null,
    "license": "Made for this project",
    "attribution": null,
@@ -112,6 +121,6 @@
   }
  ],
  "rental_notes": [
-  "This city is invented. In a real city pack, these notes say how fees, deposits and applications usually work and where to check it."
+  "This city is invented for trying the app. In a real New York City pack, these notes say how fees, deposits, broker fees and applications usually work and where to check it."
  ]
 }

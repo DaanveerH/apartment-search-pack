@@ -16,7 +16,7 @@ const SHEET = new URL('./city-view.css', import.meta.url).href;
  * mount(element, scene, options) -> view
  *
  * scene         a map-scene document (contracts/map-scene.schema.json)
- * surroundings  GeoJSON polygons of the other buildings, properties {height_m, base_m, building_id}
+ * surroundings  GeoJSON polygons of the other buildings, properties {height_m, base_m, building_id, material, place_id, route_deck}
  * ground        GeoJSON shapes with properties.kind: water, park, pier (polygons) or road (lines, width_m)
  * tiles         {zoom, load(z, x, y)}: a promise of the bytes of a vector tile, or null. The host does the fetching
  * mode          'auto' or 'plan'
@@ -55,7 +55,8 @@ export function mount(container, scene, { surroundings = null, ground = null, ti
   const swap = button('Flat map', null, () => { plan ? start3d() : startPlan(null); refresh(); });
   const zoom = (f) => stage?.fly({ ppm: stage.cam.ppm * f }, 250), turn = (d) => stage?.fly({ bearing: stage.cam.bearing + d }, 350);
 
-  const home = () => { const c = model.scene.camera, [x, y] = model.frame.toLocal(c.center.lng, c.center.lat); return { x, y, ppm: model.frame.ppmFor(c.zoom), pitch: flat ? 0 : c.pitch, bearing: flat ? 0 : c.bearing }; };
+  const cameraAt = (c) => { const [x, y] = model.frame.toLocal(c.center.lng, c.center.lat); return { x, y, ppm: model.frame.ppmFor(c.zoom), pitch: flat ? 0 : c.pitch, bearing: flat ? 0 : c.bearing }; };
+  const home = () => cameraAt(model.scene.camera);
   // A scene's camera is meant for a wide map; a tall one opens on the highlighted buildings.
   const opening = () => { const [W, H] = stage.box(); return W < H ? around() : home(); };
   // The camera that shows every highlighted building, whatever the shape of the element.
@@ -154,6 +155,13 @@ export function mount(container, scene, { surroundings = null, ground = null, ti
     topDown(yes) { flat = !!yes; const { pitch, bearing } = home(); stage?.fly({ pitch, bearing }, 900); above.setAttribute('aria-pressed', String(flat)); },
     /** Show every highlighted building at once. */
     fit() { if (stage) frame(around, 1000); },
+    /** Visit a camera preset without changing the scene, selection or reset position. */
+    lookAt(camera) {
+      if (!stage) return;
+      flat = false;
+      frame(() => cameraAt(camera), 1000);
+      above.setAttribute('aria-pressed', 'false');
+    },
     reset() { flat = false; if (stage) frame(opening, 1000); above.setAttribute('aria-pressed', 'false'); },
     destroy() { if (dead) return; dead = true; sheet.removeEventListener('load', settle); stop(); events.clear(); root.remove(); },
   };

@@ -1,16 +1,16 @@
 [
  {
   "schema_version": "1.0",
-  "id": "quill-tower:12c",
-  "city_id": "port-linden",
+  "id": "riverbend-tower:12c",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "quill-tower",
-   "name": "Quill Tower",
-   "address": "14 Quill Street",
-   "neighborhood_id": "quill-point",
+   "id": "riverbend-tower",
+   "name": "Riverbend Tower",
+   "address": "12 Riverbend Way",
+   "neighborhood_id": "south-williamsburg",
    "location": {
-    "lat": 12.001718,
-    "lng": -45.005143
+    "lat": 40.713087,
+    "lng": -73.967039
    }
   },
   "unit": "12C",
@@ -49,13 +49,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "quill-tower:12c:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "riverbend-tower:12c:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/quill-tower"
+    "url": "https://example.com/williamsburg-sample/riverbend-tower"
    }
   ],
   "flags": [],
@@ -68,24 +68,24 @@
     "at": "2026-12-28T07:00:00+00:00",
     "gross": 3450,
     "net_effective": 3163,
-    "observation_id": "quill-tower:12c:o1"
+    "observation_id": "riverbend-tower:12c:o1"
    }
   ],
   "observations": [
    {
-    "id": "quill-tower:12c:o1",
+    "id": "riverbend-tower:12c:o1",
     "source_id": "sample-leasing",
     "source_key": null,
     "method": "user_export",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/quill-tower",
+    "url": "https://example.com/williamsburg-sample/riverbend-tower",
     "claims": {
-     "building.name": "Quill Tower",
-     "building.address": "14 Quill Street",
-     "building.neighborhood_id": "quill-point",
+     "building.name": "Riverbend Tower",
+     "building.address": "12 Riverbend Way",
+     "building.neighborhood_id": "south-williamsburg",
      "building.location": {
-      "lat": 12.001718,
-      "lng": -45.005143
+      "lat": 40.713087,
+      "lng": -73.967039
      },
      "unit": "12C",
      "floor": 12,
@@ -113,45 +113,45 @@
    }
   ],
   "field_sources": {
-   "building.name": "quill-tower:12c:o1",
-   "building.address": "quill-tower:12c:o1",
-   "building.neighborhood_id": "quill-tower:12c:o1",
-   "building.location": "quill-tower:12c:o1",
-   "unit": "quill-tower:12c:o1",
-   "floor": "quill-tower:12c:o1",
-   "rent.gross": "quill-tower:12c:o1",
-   "rent.net_effective": "quill-tower:12c:o1",
-   "rent.required_fees": "quill-tower:12c:o1",
-   "rent.concession": "quill-tower:12c:o1",
-   "rent.lease_months": "quill-tower:12c:o1",
-   "size.bedrooms": "quill-tower:12c:o1",
-   "size.bathrooms": "quill-tower:12c:o1",
-   "size.area": "quill-tower:12c:o1",
-   "available_from": "quill-tower:12c:o1",
-   "features.outdoor": "quill-tower:12c:o1",
-   "features.laundry": "quill-tower:12c:o1",
-   "features.view": "quill-tower:12c:o1",
-   "features.elevator": "quill-tower:12c:o1",
-   "features.step_free": "quill-tower:12c:o1",
-   "features.pets": "quill-tower:12c:o1",
-   "features.furnished": "quill-tower:12c:o1",
-   "features.cooling": "quill-tower:12c:o1",
-   "features.dishwasher": "quill-tower:12c:o1",
-   "features.parking": "quill-tower:12c:o1"
+   "building.name": "riverbend-tower:12c:o1",
+   "building.address": "riverbend-tower:12c:o1",
+   "building.neighborhood_id": "riverbend-tower:12c:o1",
+   "building.location": "riverbend-tower:12c:o1",
+   "unit": "riverbend-tower:12c:o1",
+   "floor": "riverbend-tower:12c:o1",
+   "rent.gross": "riverbend-tower:12c:o1",
+   "rent.net_effective": "riverbend-tower:12c:o1",
+   "rent.required_fees": "riverbend-tower:12c:o1",
+   "rent.concession": "riverbend-tower:12c:o1",
+   "rent.lease_months": "riverbend-tower:12c:o1",
+   "size.bedrooms": "riverbend-tower:12c:o1",
+   "size.bathrooms": "riverbend-tower:12c:o1",
+   "size.area": "riverbend-tower:12c:o1",
+   "available_from": "riverbend-tower:12c:o1",
+   "features.outdoor": "riverbend-tower:12c:o1",
+   "features.laundry": "riverbend-tower:12c:o1",
+   "features.view": "riverbend-tower:12c:o1",
+   "features.elevator": "riverbend-tower:12c:o1",
+   "features.step_free": "riverbend-tower:12c:o1",
+   "features.pets": "riverbend-tower:12c:o1",
+   "features.furnished": "riverbend-tower:12c:o1",
+   "features.cooling": "riverbend-tower:12c:o1",
+   "features.dishwasher": "riverbend-tower:12c:o1",
+   "features.parking": "riverbend-tower:12c:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "quill-tower:5a",
-  "city_id": "port-linden",
+  "id": "riverbend-tower:5a",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "quill-tower",
-   "name": "Quill Tower",
-   "address": "14 Quill Street",
-   "neighborhood_id": "quill-point",
+   "id": "riverbend-tower",
+   "name": "Riverbend Tower",
+   "address": "12 Riverbend Way",
+   "neighborhood_id": "south-williamsburg",
    "location": {
-    "lat": 12.001718,
-    "lng": -45.005143
+    "lat": 40.713087,
+    "lng": -73.967039
    }
   },
   "unit": "5A",
@@ -190,13 +190,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "quill-tower:5a:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "riverbend-tower:5a:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/quill-tower"
+    "url": "https://example.com/williamsburg-sample/riverbend-tower"
    }
   ],
   "flags": [],
@@ -209,30 +209,30 @@
     "at": "2026-12-22T07:00:00+00:00",
     "gross": 3350,
     "net_effective": null,
-    "observation_id": "quill-tower:5a:o1"
+    "observation_id": "riverbend-tower:5a:o1"
    },
    {
     "at": "2027-01-05T07:00:00+00:00",
     "gross": 3180,
     "net_effective": null,
-    "observation_id": "quill-tower:5a:o1"
+    "observation_id": "riverbend-tower:5a:o1"
    }
   ],
   "observations": [
    {
-    "id": "quill-tower:5a:o1",
+    "id": "riverbend-tower:5a:o1",
     "source_id": "sample-leasing",
     "source_key": null,
     "method": "user_export",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/quill-tower",
+    "url": "https://example.com/williamsburg-sample/riverbend-tower",
     "claims": {
-     "building.name": "Quill Tower",
-     "building.address": "14 Quill Street",
-     "building.neighborhood_id": "quill-point",
+     "building.name": "Riverbend Tower",
+     "building.address": "12 Riverbend Way",
+     "building.neighborhood_id": "south-williamsburg",
      "building.location": {
-      "lat": 12.001718,
-      "lng": -45.005143
+      "lat": 40.713087,
+      "lng": -73.967039
      },
      "unit": "5A",
      "floor": 5,
@@ -258,43 +258,43 @@
    }
   ],
   "field_sources": {
-   "building.name": "quill-tower:5a:o1",
-   "building.address": "quill-tower:5a:o1",
-   "building.neighborhood_id": "quill-tower:5a:o1",
-   "building.location": "quill-tower:5a:o1",
-   "unit": "quill-tower:5a:o1",
-   "floor": "quill-tower:5a:o1",
-   "rent.gross": "quill-tower:5a:o1",
-   "rent.required_fees": "quill-tower:5a:o1",
-   "rent.lease_months": "quill-tower:5a:o1",
-   "size.bedrooms": "quill-tower:5a:o1",
-   "size.bathrooms": "quill-tower:5a:o1",
-   "size.area": "quill-tower:5a:o1",
-   "available_from": "quill-tower:5a:o1",
-   "features.outdoor": "quill-tower:5a:o1",
-   "features.laundry": "quill-tower:5a:o1",
-   "features.view": "quill-tower:5a:o1",
-   "features.elevator": "quill-tower:5a:o1",
-   "features.step_free": "quill-tower:5a:o1",
-   "features.pets": "quill-tower:5a:o1",
-   "features.furnished": "quill-tower:5a:o1",
-   "features.cooling": "quill-tower:5a:o1",
-   "features.dishwasher": "quill-tower:5a:o1",
-   "features.parking": "quill-tower:5a:o1"
+   "building.name": "riverbend-tower:5a:o1",
+   "building.address": "riverbend-tower:5a:o1",
+   "building.neighborhood_id": "riverbend-tower:5a:o1",
+   "building.location": "riverbend-tower:5a:o1",
+   "unit": "riverbend-tower:5a:o1",
+   "floor": "riverbend-tower:5a:o1",
+   "rent.gross": "riverbend-tower:5a:o1",
+   "rent.required_fees": "riverbend-tower:5a:o1",
+   "rent.lease_months": "riverbend-tower:5a:o1",
+   "size.bedrooms": "riverbend-tower:5a:o1",
+   "size.bathrooms": "riverbend-tower:5a:o1",
+   "size.area": "riverbend-tower:5a:o1",
+   "available_from": "riverbend-tower:5a:o1",
+   "features.outdoor": "riverbend-tower:5a:o1",
+   "features.laundry": "riverbend-tower:5a:o1",
+   "features.view": "riverbend-tower:5a:o1",
+   "features.elevator": "riverbend-tower:5a:o1",
+   "features.step_free": "riverbend-tower:5a:o1",
+   "features.pets": "riverbend-tower:5a:o1",
+   "features.furnished": "riverbend-tower:5a:o1",
+   "features.cooling": "riverbend-tower:5a:o1",
+   "features.dishwasher": "riverbend-tower:5a:o1",
+   "features.parking": "riverbend-tower:5a:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "canal-house:2b",
-  "city_id": "port-linden",
+  "id": "wythe-brickworks:2b",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "canal-house",
-   "name": "Canal House",
-   "address": "3 Canal Walk",
-   "neighborhood_id": "quill-point",
+   "id": "wythe-brickworks",
+   "name": "Wythe Brickworks",
+   "address": "8 Wythe Brickworks Lane",
+   "neighborhood_id": "northside",
    "location": {
-    "lat": 11.998915,
-    "lng": -45.007898
+    "lat": 40.716027,
+    "lng": -73.96359
    }
   },
   "unit": "2B",
@@ -333,13 +333,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "canal-house:2b:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "wythe-brickworks:2b:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/canal-house"
+    "url": "https://example.com/williamsburg-sample/wythe-brickworks"
    }
   ],
   "flags": [
@@ -357,24 +357,24 @@
     "at": "2026-12-18T07:00:00+00:00",
     "gross": 2890,
     "net_effective": null,
-    "observation_id": "canal-house:2b:o1"
+    "observation_id": "wythe-brickworks:2b:o1"
    }
   ],
   "observations": [
    {
-    "id": "canal-house:2b:o1",
+    "id": "wythe-brickworks:2b:o1",
     "source_id": "sample-leasing",
     "source_key": null,
     "method": "user_export",
     "observed_at": "2027-01-03T08:00:00+00:00",
-    "url": "https://example.com/port-linden/canal-house",
+    "url": "https://example.com/williamsburg-sample/wythe-brickworks",
     "claims": {
-     "building.name": "Canal House",
-     "building.address": "3 Canal Walk",
-     "building.neighborhood_id": "quill-point",
+     "building.name": "Wythe Brickworks",
+     "building.address": "8 Wythe Brickworks Lane",
+     "building.neighborhood_id": "northside",
      "building.location": {
-      "lat": 11.998915,
-      "lng": -45.007898
+      "lat": 40.716027,
+      "lng": -73.96359
      },
      "unit": "2B",
      "floor": 2,
@@ -395,38 +395,38 @@
    }
   ],
   "field_sources": {
-   "building.name": "canal-house:2b:o1",
-   "building.address": "canal-house:2b:o1",
-   "building.neighborhood_id": "canal-house:2b:o1",
-   "building.location": "canal-house:2b:o1",
-   "unit": "canal-house:2b:o1",
-   "floor": "canal-house:2b:o1",
-   "rent.gross": "canal-house:2b:o1",
-   "rent.required_fees": "canal-house:2b:o1",
-   "rent.lease_months": "canal-house:2b:o1",
-   "size.bedrooms": "canal-house:2b:o1",
-   "size.bathrooms": "canal-house:2b:o1",
-   "size.area": "canal-house:2b:o1",
-   "available_from": "canal-house:2b:o1",
-   "features.outdoor": "canal-house:2b:o1",
-   "features.laundry": "canal-house:2b:o1",
-   "features.elevator": "canal-house:2b:o1",
-   "features.pets": "canal-house:2b:o1",
-   "features.dishwasher": "canal-house:2b:o1"
+   "building.name": "wythe-brickworks:2b:o1",
+   "building.address": "wythe-brickworks:2b:o1",
+   "building.neighborhood_id": "wythe-brickworks:2b:o1",
+   "building.location": "wythe-brickworks:2b:o1",
+   "unit": "wythe-brickworks:2b:o1",
+   "floor": "wythe-brickworks:2b:o1",
+   "rent.gross": "wythe-brickworks:2b:o1",
+   "rent.required_fees": "wythe-brickworks:2b:o1",
+   "rent.lease_months": "wythe-brickworks:2b:o1",
+   "size.bedrooms": "wythe-brickworks:2b:o1",
+   "size.bathrooms": "wythe-brickworks:2b:o1",
+   "size.area": "wythe-brickworks:2b:o1",
+   "available_from": "wythe-brickworks:2b:o1",
+   "features.outdoor": "wythe-brickworks:2b:o1",
+   "features.laundry": "wythe-brickworks:2b:o1",
+   "features.elevator": "wythe-brickworks:2b:o1",
+   "features.pets": "wythe-brickworks:2b:o1",
+   "features.dishwasher": "wythe-brickworks:2b:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "lantern-court:3f",
-  "city_id": "port-linden",
+  "id": "berry-court:3f",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "lantern-court",
-   "name": "Lantern Court",
-   "address": "88 Lantern Road",
-   "neighborhood_id": "lantern-hill",
+   "id": "berry-court",
+   "name": "Berry Court",
+   "address": "18 Berry Court",
+   "neighborhood_id": "south-williamsburg",
    "location": {
-    "lat": 12.008137,
-    "lng": -44.99899
+    "lat": 40.713876,
+    "lng": -73.963121
    }
   },
   "unit": "3F",
@@ -465,13 +465,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "lantern-court:3f:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "berry-court:3f:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/lantern-court"
+    "url": "https://example.com/williamsburg-sample/berry-court"
    }
   ],
   "flags": [],
@@ -479,8 +479,8 @@
    {
     "field": "rent.gross",
     "observation_ids": [
-     "lantern-court:3f:o1",
-     "lantern-court:3f:o2"
+     "berry-court:3f:o1",
+     "berry-court:3f:o2"
     ],
     "note": "The building says $2,950. The portal alert says $3,050."
    }
@@ -493,24 +493,24 @@
     "at": "2026-12-30T07:00:00+00:00",
     "gross": 2950,
     "net_effective": null,
-    "observation_id": "lantern-court:3f:o1"
+    "observation_id": "berry-court:3f:o1"
    }
   ],
   "observations": [
    {
-    "id": "lantern-court:3f:o1",
+    "id": "berry-court:3f:o1",
     "source_id": "sample-leasing",
     "source_key": null,
     "method": "user_export",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/lantern-court",
+    "url": "https://example.com/williamsburg-sample/berry-court",
     "claims": {
-     "building.name": "Lantern Court",
-     "building.address": "88 Lantern Road",
-     "building.neighborhood_id": "lantern-hill",
+     "building.name": "Berry Court",
+     "building.address": "18 Berry Court",
+     "building.neighborhood_id": "south-williamsburg",
      "building.location": {
-      "lat": 12.008137,
-      "lng": -44.99899
+      "lat": 40.713876,
+      "lng": -73.963121
      },
      "unit": "3F",
      "floor": 3,
@@ -530,12 +530,12 @@
     "note": null
    },
    {
-    "id": "lantern-court:3f:o2",
+    "id": "berry-court:3f:o2",
     "source_id": "sample-portal",
     "source_key": null,
     "method": "email_alert",
     "observed_at": "2027-01-04T18:20:00+00:00",
-    "url": "https://example.com/port-linden/lantern-court",
+    "url": "https://example.com/williamsburg-sample/berry-court",
     "claims": {
      "rent.gross": 3050
     },
@@ -543,38 +543,38 @@
    }
   ],
   "field_sources": {
-   "building.name": "lantern-court:3f:o1",
-   "building.address": "lantern-court:3f:o1",
-   "building.neighborhood_id": "lantern-court:3f:o1",
-   "building.location": "lantern-court:3f:o1",
-   "unit": "lantern-court:3f:o1",
-   "floor": "lantern-court:3f:o1",
-   "rent.gross": "lantern-court:3f:o1",
-   "rent.required_fees": "lantern-court:3f:o1",
-   "rent.lease_months": "lantern-court:3f:o1",
-   "size.bedrooms": "lantern-court:3f:o1",
-   "size.bathrooms": "lantern-court:3f:o1",
-   "size.area": "lantern-court:3f:o1",
-   "available_from": "lantern-court:3f:o1",
-   "features.outdoor": "lantern-court:3f:o1",
-   "features.laundry": "lantern-court:3f:o1",
-   "features.elevator": "lantern-court:3f:o1",
-   "features.cooling": "lantern-court:3f:o1",
-   "features.dishwasher": "lantern-court:3f:o1"
+   "building.name": "berry-court:3f:o1",
+   "building.address": "berry-court:3f:o1",
+   "building.neighborhood_id": "berry-court:3f:o1",
+   "building.location": "berry-court:3f:o1",
+   "unit": "berry-court:3f:o1",
+   "floor": "berry-court:3f:o1",
+   "rent.gross": "berry-court:3f:o1",
+   "rent.required_fees": "berry-court:3f:o1",
+   "rent.lease_months": "berry-court:3f:o1",
+   "size.bedrooms": "berry-court:3f:o1",
+   "size.bathrooms": "berry-court:3f:o1",
+   "size.area": "berry-court:3f:o1",
+   "available_from": "berry-court:3f:o1",
+   "features.outdoor": "berry-court:3f:o1",
+   "features.laundry": "berry-court:3f:o1",
+   "features.elevator": "berry-court:3f:o1",
+   "features.cooling": "berry-court:3f:o1",
+   "features.dishwasher": "berry-court:3f:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "lantern-court:7a",
-  "city_id": "port-linden",
+  "id": "berry-court:7a",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "lantern-court",
-   "name": "Lantern Court",
-   "address": "88 Lantern Road",
-   "neighborhood_id": "lantern-hill",
+   "id": "berry-court",
+   "name": "Berry Court",
+   "address": "18 Berry Court",
+   "neighborhood_id": "south-williamsburg",
    "location": {
-    "lat": 12.008137,
-    "lng": -44.99899
+    "lat": 40.713876,
+    "lng": -73.963121
    }
   },
   "unit": "7A",
@@ -613,13 +613,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "lantern-court:7a:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "berry-court:7a:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/lantern-court"
+    "url": "https://example.com/williamsburg-sample/berry-court"
    }
   ],
   "flags": [],
@@ -632,24 +632,24 @@
     "at": "2026-12-15T07:00:00+00:00",
     "gross": 3120,
     "net_effective": null,
-    "observation_id": "lantern-court:7a:o1"
+    "observation_id": "berry-court:7a:o1"
    }
   ],
   "observations": [
    {
-    "id": "lantern-court:7a:o1",
+    "id": "berry-court:7a:o1",
     "source_id": "sample-leasing",
     "source_key": null,
     "method": "user_export",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/lantern-court",
+    "url": "https://example.com/williamsburg-sample/berry-court",
     "claims": {
-     "building.name": "Lantern Court",
-     "building.address": "88 Lantern Road",
-     "building.neighborhood_id": "lantern-hill",
+     "building.name": "Berry Court",
+     "building.address": "18 Berry Court",
+     "building.neighborhood_id": "south-williamsburg",
      "building.location": {
-      "lat": 12.008137,
-      "lng": -44.99899
+      "lat": 40.713876,
+      "lng": -73.963121
      },
      "unit": "7A",
      "floor": 7,
@@ -669,37 +669,37 @@
    }
   ],
   "field_sources": {
-   "building.name": "lantern-court:7a:o1",
-   "building.address": "lantern-court:7a:o1",
-   "building.neighborhood_id": "lantern-court:7a:o1",
-   "building.location": "lantern-court:7a:o1",
-   "unit": "lantern-court:7a:o1",
-   "floor": "lantern-court:7a:o1",
-   "rent.gross": "lantern-court:7a:o1",
-   "rent.required_fees": "lantern-court:7a:o1",
-   "rent.lease_months": "lantern-court:7a:o1",
-   "size.bedrooms": "lantern-court:7a:o1",
-   "size.bathrooms": "lantern-court:7a:o1",
-   "size.area": "lantern-court:7a:o1",
-   "available_from": "lantern-court:7a:o1",
-   "features.laundry": "lantern-court:7a:o1",
-   "features.elevator": "lantern-court:7a:o1",
-   "features.pets": "lantern-court:7a:o1",
-   "features.dishwasher": "lantern-court:7a:o1"
+   "building.name": "berry-court:7a:o1",
+   "building.address": "berry-court:7a:o1",
+   "building.neighborhood_id": "berry-court:7a:o1",
+   "building.location": "berry-court:7a:o1",
+   "unit": "berry-court:7a:o1",
+   "floor": "berry-court:7a:o1",
+   "rent.gross": "berry-court:7a:o1",
+   "rent.required_fees": "berry-court:7a:o1",
+   "rent.lease_months": "berry-court:7a:o1",
+   "size.bedrooms": "berry-court:7a:o1",
+   "size.bathrooms": "berry-court:7a:o1",
+   "size.area": "berry-court:7a:o1",
+   "available_from": "berry-court:7a:o1",
+   "features.laundry": "berry-court:7a:o1",
+   "features.elevator": "berry-court:7a:o1",
+   "features.pets": "berry-court:7a:o1",
+   "features.dishwasher": "berry-court:7a:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "hilltop-house:8d",
-  "city_id": "port-linden",
+  "id": "northside-house:8d",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "hilltop-house",
-   "name": "Hilltop House",
-   "address": "120 Lantern Road",
-   "neighborhood_id": "lantern-hill",
+   "id": "northside-house",
+   "name": "Northside House",
+   "address": "40 Northside Row",
+   "neighborhood_id": "northside",
    "location": {
-    "lat": 12.010127,
-    "lng": -45.001745
+    "lat": 40.717189,
+    "lng": -73.959012
    }
   },
   "unit": "8D",
@@ -738,13 +738,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "hilltop-house:8d:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "northside-house:8d:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/hilltop-house"
+    "url": "https://example.com/williamsburg-sample/northside-house"
    }
   ],
   "flags": [],
@@ -757,24 +757,24 @@
     "at": "2026-12-29T07:00:00+00:00",
     "gross": 4150,
     "net_effective": null,
-    "observation_id": "hilltop-house:8d:o1"
+    "observation_id": "northside-house:8d:o1"
    }
   ],
   "observations": [
    {
-    "id": "hilltop-house:8d:o1",
+    "id": "northside-house:8d:o1",
     "source_id": "sample-portal",
     "source_key": null,
     "method": "email_alert",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/hilltop-house",
+    "url": "https://example.com/williamsburg-sample/northside-house",
     "claims": {
-     "building.name": "Hilltop House",
-     "building.address": "120 Lantern Road",
-     "building.neighborhood_id": "lantern-hill",
+     "building.name": "Northside House",
+     "building.address": "40 Northside Row",
+     "building.neighborhood_id": "northside",
      "building.location": {
-      "lat": 12.010127,
-      "lng": -45.001745
+      "lat": 40.717189,
+      "lng": -73.959012
      },
      "unit": "8D",
      "floor": 8,
@@ -799,42 +799,42 @@
    }
   ],
   "field_sources": {
-   "building.name": "hilltop-house:8d:o1",
-   "building.address": "hilltop-house:8d:o1",
-   "building.neighborhood_id": "hilltop-house:8d:o1",
-   "building.location": "hilltop-house:8d:o1",
-   "unit": "hilltop-house:8d:o1",
-   "floor": "hilltop-house:8d:o1",
-   "rent.gross": "hilltop-house:8d:o1",
-   "rent.required_fees": "hilltop-house:8d:o1",
-   "rent.lease_months": "hilltop-house:8d:o1",
-   "size.bedrooms": "hilltop-house:8d:o1",
-   "size.bathrooms": "hilltop-house:8d:o1",
-   "size.area": "hilltop-house:8d:o1",
-   "available_from": "hilltop-house:8d:o1",
-   "features.outdoor": "hilltop-house:8d:o1",
-   "features.laundry": "hilltop-house:8d:o1",
-   "features.view": "hilltop-house:8d:o1",
-   "features.elevator": "hilltop-house:8d:o1",
-   "features.step_free": "hilltop-house:8d:o1",
-   "features.pets": "hilltop-house:8d:o1",
-   "features.cooling": "hilltop-house:8d:o1",
-   "features.dishwasher": "hilltop-house:8d:o1",
-   "features.parking": "hilltop-house:8d:o1"
+   "building.name": "northside-house:8d:o1",
+   "building.address": "northside-house:8d:o1",
+   "building.neighborhood_id": "northside-house:8d:o1",
+   "building.location": "northside-house:8d:o1",
+   "unit": "northside-house:8d:o1",
+   "floor": "northside-house:8d:o1",
+   "rent.gross": "northside-house:8d:o1",
+   "rent.required_fees": "northside-house:8d:o1",
+   "rent.lease_months": "northside-house:8d:o1",
+   "size.bedrooms": "northside-house:8d:o1",
+   "size.bathrooms": "northside-house:8d:o1",
+   "size.area": "northside-house:8d:o1",
+   "available_from": "northside-house:8d:o1",
+   "features.outdoor": "northside-house:8d:o1",
+   "features.laundry": "northside-house:8d:o1",
+   "features.view": "northside-house:8d:o1",
+   "features.elevator": "northside-house:8d:o1",
+   "features.step_free": "northside-house:8d:o1",
+   "features.pets": "northside-house:8d:o1",
+   "features.cooling": "northside-house:8d:o1",
+   "features.dishwasher": "northside-house:8d:o1",
+   "features.parking": "northside-house:8d:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "orchard-mews:2",
-  "city_id": "port-linden",
+  "id": "southside-mews:2",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "orchard-mews",
-   "name": "Orchard Mews",
-   "address": "9 Orchard Lane",
-   "neighborhood_id": "orchard-steps",
+   "id": "southside-mews",
+   "name": "Southside Mews",
+   "address": "6 Southside Mews",
+   "neighborhood_id": "south-williamsburg",
    "location": {
-    "lat": 11.989331,
-    "lng": -44.994857
+    "lat": 40.7052,
+    "lng": -73.956328
    }
   },
   "unit": "2",
@@ -873,13 +873,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "orchard-mews:2:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "southside-mews:2:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/orchard-mews"
+    "url": "https://example.com/williamsburg-sample/southside-mews"
    }
   ],
   "flags": [],
@@ -892,24 +892,24 @@
     "at": "2026-12-27T07:00:00+00:00",
     "gross": 3300,
     "net_effective": null,
-    "observation_id": "orchard-mews:2:o1"
+    "observation_id": "southside-mews:2:o1"
    }
   ],
   "observations": [
    {
-    "id": "orchard-mews:2:o1",
+    "id": "southside-mews:2:o1",
     "source_id": "sample-portal",
     "source_key": null,
     "method": "email_alert",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/orchard-mews",
+    "url": "https://example.com/williamsburg-sample/southside-mews",
     "claims": {
-     "building.name": "Orchard Mews",
-     "building.address": "9 Orchard Lane",
-     "building.neighborhood_id": "orchard-steps",
+     "building.name": "Southside Mews",
+     "building.address": "6 Southside Mews",
+     "building.neighborhood_id": "south-williamsburg",
      "building.location": {
-      "lat": 11.989331,
-      "lng": -44.994857
+      "lat": 40.7052,
+      "lng": -73.956328
      },
      "unit": "2",
      "floor": 1,
@@ -931,39 +931,39 @@
    }
   ],
   "field_sources": {
-   "building.name": "orchard-mews:2:o1",
-   "building.address": "orchard-mews:2:o1",
-   "building.neighborhood_id": "orchard-mews:2:o1",
-   "building.location": "orchard-mews:2:o1",
-   "unit": "orchard-mews:2:o1",
-   "floor": "orchard-mews:2:o1",
-   "rent.gross": "orchard-mews:2:o1",
-   "rent.lease_months": "orchard-mews:2:o1",
-   "size.bedrooms": "orchard-mews:2:o1",
-   "size.bathrooms": "orchard-mews:2:o1",
-   "size.area": "orchard-mews:2:o1",
-   "available_from": "orchard-mews:2:o1",
-   "features.outdoor": "orchard-mews:2:o1",
-   "features.laundry": "orchard-mews:2:o1",
-   "features.view": "orchard-mews:2:o1",
-   "features.elevator": "orchard-mews:2:o1",
-   "features.step_free": "orchard-mews:2:o1",
-   "features.pets": "orchard-mews:2:o1",
-   "features.dishwasher": "orchard-mews:2:o1"
+   "building.name": "southside-mews:2:o1",
+   "building.address": "southside-mews:2:o1",
+   "building.neighborhood_id": "southside-mews:2:o1",
+   "building.location": "southside-mews:2:o1",
+   "unit": "southside-mews:2:o1",
+   "floor": "southside-mews:2:o1",
+   "rent.gross": "southside-mews:2:o1",
+   "rent.lease_months": "southside-mews:2:o1",
+   "size.bedrooms": "southside-mews:2:o1",
+   "size.bathrooms": "southside-mews:2:o1",
+   "size.area": "southside-mews:2:o1",
+   "available_from": "southside-mews:2:o1",
+   "features.outdoor": "southside-mews:2:o1",
+   "features.laundry": "southside-mews:2:o1",
+   "features.view": "southside-mews:2:o1",
+   "features.elevator": "southside-mews:2:o1",
+   "features.step_free": "southside-mews:2:o1",
+   "features.pets": "southside-mews:2:o1",
+   "features.dishwasher": "southside-mews:2:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "linden-row:6e",
-  "city_id": "port-linden",
+  "id": "roebling-walk:6e",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "linden-row",
-   "name": "Linden Row",
-   "address": "41 Linden Row",
-   "neighborhood_id": "orchard-steps",
+   "id": "roebling-walk",
+   "name": "Roebling Walk",
+   "address": "9 Roebling Walk",
+   "neighborhood_id": "south-williamsburg",
    "location": {
-    "lat": 11.994213,
-    "lng": -44.998255
+    "lat": 40.711209,
+    "lng": -73.959078
    }
   },
   "unit": "6E",
@@ -1001,7 +1001,7 @@
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/linden-row"
+    "url": "https://example.com/williamsburg-sample/roebling-walk"
    }
   ],
   "flags": [
@@ -1017,19 +1017,19 @@
   "price_history": [],
   "observations": [
    {
-    "id": "linden-row:6e:o1",
+    "id": "roebling-walk:6e:o1",
     "source_id": "by-hand",
     "source_key": null,
     "method": "manual_entry",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/linden-row",
+    "url": "https://example.com/williamsburg-sample/roebling-walk",
     "claims": {
-     "building.name": "Linden Row",
-     "building.address": "41 Linden Row",
-     "building.neighborhood_id": "orchard-steps",
+     "building.name": "Roebling Walk",
+     "building.address": "9 Roebling Walk",
+     "building.neighborhood_id": "south-williamsburg",
      "building.location": {
-      "lat": 11.994213,
-      "lng": -44.998255
+      "lat": 40.711209,
+      "lng": -73.959078
      },
      "unit": "6E",
      "floor": 6,
@@ -1045,33 +1045,33 @@
    }
   ],
   "field_sources": {
-   "building.name": "linden-row:6e:o1",
-   "building.address": "linden-row:6e:o1",
-   "building.neighborhood_id": "linden-row:6e:o1",
-   "building.location": "linden-row:6e:o1",
-   "unit": "linden-row:6e:o1",
-   "floor": "linden-row:6e:o1",
-   "size.bedrooms": "linden-row:6e:o1",
-   "size.bathrooms": "linden-row:6e:o1",
-   "size.area": "linden-row:6e:o1",
-   "features.outdoor": "linden-row:6e:o1",
-   "features.laundry": "linden-row:6e:o1",
-   "features.elevator": "linden-row:6e:o1",
-   "features.pets": "linden-row:6e:o1"
+   "building.name": "roebling-walk:6e:o1",
+   "building.address": "roebling-walk:6e:o1",
+   "building.neighborhood_id": "roebling-walk:6e:o1",
+   "building.location": "roebling-walk:6e:o1",
+   "unit": "roebling-walk:6e:o1",
+   "floor": "roebling-walk:6e:o1",
+   "size.bedrooms": "roebling-walk:6e:o1",
+   "size.bathrooms": "roebling-walk:6e:o1",
+   "size.area": "roebling-walk:6e:o1",
+   "features.outdoor": "roebling-walk:6e:o1",
+   "features.laundry": "roebling-walk:6e:o1",
+   "features.elevator": "roebling-walk:6e:o1",
+   "features.pets": "roebling-walk:6e:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "saltworks-lofts:4b",
-  "city_id": "port-linden",
+  "id": "refinery-row:4b",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "saltworks-lofts",
-   "name": "Saltworks Lofts",
-   "address": "2 Brine Yard",
-   "neighborhood_id": "saltworks",
+   "id": "refinery-row",
+   "name": "Refinery Row",
+   "address": "3 Refinery Row",
+   "neighborhood_id": "northside",
    "location": {
-    "lat": 12.000542,
-    "lng": -44.989163
+    "lat": 40.715964,
+    "lng": -73.965428
    }
   },
   "unit": "4B",
@@ -1110,13 +1110,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "saltworks-lofts:4b:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "refinery-row:4b:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/saltworks-lofts"
+    "url": "https://example.com/williamsburg-sample/refinery-row"
    }
   ],
   "flags": [],
@@ -1129,24 +1129,24 @@
     "at": "2027-01-02T07:00:00+00:00",
     "gross": 3390,
     "net_effective": null,
-    "observation_id": "saltworks-lofts:4b:o1"
+    "observation_id": "refinery-row:4b:o1"
    }
   ],
   "observations": [
    {
-    "id": "saltworks-lofts:4b:o1",
+    "id": "refinery-row:4b:o1",
     "source_id": "sample-portal",
     "source_key": null,
     "method": "email_alert",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/saltworks-lofts",
+    "url": "https://example.com/williamsburg-sample/refinery-row",
     "claims": {
-     "building.name": "Saltworks Lofts",
-     "building.address": "2 Brine Yard",
-     "building.neighborhood_id": "saltworks",
+     "building.name": "Refinery Row",
+     "building.address": "3 Refinery Row",
+     "building.neighborhood_id": "northside",
      "building.location": {
-      "lat": 12.000542,
-      "lng": -44.989163
+      "lat": 40.715964,
+      "lng": -73.965428
      },
      "unit": "4B",
      "floor": 4,
@@ -1171,42 +1171,42 @@
    }
   ],
   "field_sources": {
-   "building.name": "saltworks-lofts:4b:o1",
-   "building.address": "saltworks-lofts:4b:o1",
-   "building.neighborhood_id": "saltworks-lofts:4b:o1",
-   "building.location": "saltworks-lofts:4b:o1",
-   "unit": "saltworks-lofts:4b:o1",
-   "floor": "saltworks-lofts:4b:o1",
-   "rent.gross": "saltworks-lofts:4b:o1",
-   "rent.required_fees": "saltworks-lofts:4b:o1",
-   "rent.lease_months": "saltworks-lofts:4b:o1",
-   "size.bedrooms": "saltworks-lofts:4b:o1",
-   "size.bathrooms": "saltworks-lofts:4b:o1",
-   "size.area": "saltworks-lofts:4b:o1",
-   "available_from": "saltworks-lofts:4b:o1",
-   "features.outdoor": "saltworks-lofts:4b:o1",
-   "features.laundry": "saltworks-lofts:4b:o1",
-   "features.view": "saltworks-lofts:4b:o1",
-   "features.elevator": "saltworks-lofts:4b:o1",
-   "features.step_free": "saltworks-lofts:4b:o1",
-   "features.pets": "saltworks-lofts:4b:o1",
-   "features.cooling": "saltworks-lofts:4b:o1",
-   "features.dishwasher": "saltworks-lofts:4b:o1",
-   "features.parking": "saltworks-lofts:4b:o1"
+   "building.name": "refinery-row:4b:o1",
+   "building.address": "refinery-row:4b:o1",
+   "building.neighborhood_id": "refinery-row:4b:o1",
+   "building.location": "refinery-row:4b:o1",
+   "unit": "refinery-row:4b:o1",
+   "floor": "refinery-row:4b:o1",
+   "rent.gross": "refinery-row:4b:o1",
+   "rent.required_fees": "refinery-row:4b:o1",
+   "rent.lease_months": "refinery-row:4b:o1",
+   "size.bedrooms": "refinery-row:4b:o1",
+   "size.bathrooms": "refinery-row:4b:o1",
+   "size.area": "refinery-row:4b:o1",
+   "available_from": "refinery-row:4b:o1",
+   "features.outdoor": "refinery-row:4b:o1",
+   "features.laundry": "refinery-row:4b:o1",
+   "features.view": "refinery-row:4b:o1",
+   "features.elevator": "refinery-row:4b:o1",
+   "features.step_free": "refinery-row:4b:o1",
+   "features.pets": "refinery-row:4b:o1",
+   "features.cooling": "refinery-row:4b:o1",
+   "features.dishwasher": "refinery-row:4b:o1",
+   "features.parking": "refinery-row:4b:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "meadow-terrace:1r",
-  "city_id": "port-linden",
+  "id": "bushwick-edge:1r",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "meadow-terrace",
-   "name": "Meadow Terrace",
-   "address": "210 Meadow Avenue",
-   "neighborhood_id": "low-meadow",
+   "id": "bushwick-edge",
+   "name": "Bushwick Edge",
+   "address": "77 Bushwick Edge",
+   "neighborhood_id": "east-williamsburg",
    "location": {
-    "lat": 11.990868,
-    "lng": -45.018184
+    "lat": 40.705727,
+    "lng": -73.953264
    }
   },
   "unit": "1R",
@@ -1245,13 +1245,13 @@
    "role": "Leasing office",
    "email": "leasing@example.com",
    "phone": "555-0100",
-   "url": "https://example.com/port-linden/contact",
-   "observation_id": "meadow-terrace:1r:o1"
+   "url": "https://example.com/williamsburg-sample/contact",
+   "observation_id": "bushwick-edge:1r:o1"
   },
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/meadow-terrace"
+    "url": "https://example.com/williamsburg-sample/bushwick-edge"
    }
   ],
   "flags": [],
@@ -1264,24 +1264,24 @@
     "at": "2026-12-19T07:00:00+00:00",
     "gross": 2250,
     "net_effective": null,
-    "observation_id": "meadow-terrace:1r:o1"
+    "observation_id": "bushwick-edge:1r:o1"
    }
   ],
   "observations": [
    {
-    "id": "meadow-terrace:1r:o1",
+    "id": "bushwick-edge:1r:o1",
     "source_id": "sample-portal",
     "source_key": null,
     "method": "email_alert",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/meadow-terrace",
+    "url": "https://example.com/williamsburg-sample/bushwick-edge",
     "claims": {
-     "building.name": "Meadow Terrace",
-     "building.address": "210 Meadow Avenue",
-     "building.neighborhood_id": "low-meadow",
+     "building.name": "Bushwick Edge",
+     "building.address": "77 Bushwick Edge",
+     "building.neighborhood_id": "east-williamsburg",
      "building.location": {
-      "lat": 11.990868,
-      "lng": -45.018184
+      "lat": 40.705727,
+      "lng": -73.953264
      },
      "unit": "1R",
      "floor": 0,
@@ -1304,37 +1304,37 @@
    }
   ],
   "field_sources": {
-   "building.name": "meadow-terrace:1r:o1",
-   "building.address": "meadow-terrace:1r:o1",
-   "building.neighborhood_id": "meadow-terrace:1r:o1",
-   "building.location": "meadow-terrace:1r:o1",
-   "unit": "meadow-terrace:1r:o1",
-   "floor": "meadow-terrace:1r:o1",
-   "rent.gross": "meadow-terrace:1r:o1",
-   "rent.required_fees": "meadow-terrace:1r:o1",
-   "rent.lease_months": "meadow-terrace:1r:o1",
-   "size.bedrooms": "meadow-terrace:1r:o1",
-   "size.bathrooms": "meadow-terrace:1r:o1",
-   "size.area": "meadow-terrace:1r:o1",
-   "available_from": "meadow-terrace:1r:o1",
-   "features.outdoor": "meadow-terrace:1r:o1",
-   "features.laundry": "meadow-terrace:1r:o1",
-   "features.view": "meadow-terrace:1r:o1",
-   "features.elevator": "meadow-terrace:1r:o1",
-   "features.step_free": "meadow-terrace:1r:o1",
-   "features.pets": "meadow-terrace:1r:o1",
-   "features.parking": "meadow-terrace:1r:o1"
+   "building.name": "bushwick-edge:1r:o1",
+   "building.address": "bushwick-edge:1r:o1",
+   "building.neighborhood_id": "bushwick-edge:1r:o1",
+   "building.location": "bushwick-edge:1r:o1",
+   "unit": "bushwick-edge:1r:o1",
+   "floor": "bushwick-edge:1r:o1",
+   "rent.gross": "bushwick-edge:1r:o1",
+   "rent.required_fees": "bushwick-edge:1r:o1",
+   "rent.lease_months": "bushwick-edge:1r:o1",
+   "size.bedrooms": "bushwick-edge:1r:o1",
+   "size.bathrooms": "bushwick-edge:1r:o1",
+   "size.area": "bushwick-edge:1r:o1",
+   "available_from": "bushwick-edge:1r:o1",
+   "features.outdoor": "bushwick-edge:1r:o1",
+   "features.laundry": "bushwick-edge:1r:o1",
+   "features.view": "bushwick-edge:1r:o1",
+   "features.elevator": "bushwick-edge:1r:o1",
+   "features.step_free": "bushwick-edge:1r:o1",
+   "features.pets": "bushwick-edge:1r:o1",
+   "features.parking": "bushwick-edge:1r:o1"
   }
  },
  {
   "schema_version": "1.0",
-  "id": "depot-flats:3c",
-  "city_id": "port-linden",
+  "id": "bedford-annex:3c",
+  "city_id": "williamsburg-sample",
   "building": {
-   "id": "depot-flats",
-   "name": "Depot Flats",
-   "address": "Depot Street, number not published",
-   "neighborhood_id": "lantern-hill",
+   "id": "bedford-annex",
+   "name": "Bedford Annex",
+   "address": "Bedford Walk, number not published",
+   "neighborhood_id": "northside",
    "location": null
   },
   "unit": "3C",
@@ -1372,7 +1372,7 @@
   "links": [
    {
     "label": "Sample listing page",
-    "url": "https://example.com/port-linden/depot-flats"
+    "url": "https://example.com/williamsburg-sample/bedford-annex"
    }
   ],
   "flags": [
@@ -1390,21 +1390,21 @@
     "at": "2027-01-05T07:00:00+00:00",
     "gross": 2780,
     "net_effective": null,
-    "observation_id": "depot-flats:3c:o1"
+    "observation_id": "bedford-annex:3c:o1"
    }
   ],
   "observations": [
    {
-    "id": "depot-flats:3c:o1",
+    "id": "bedford-annex:3c:o1",
     "source_id": "sample-portal",
     "source_key": null,
     "method": "email_alert",
     "observed_at": "2027-01-05T07:00:00+00:00",
-    "url": "https://example.com/port-linden/depot-flats",
+    "url": "https://example.com/williamsburg-sample/bedford-annex",
     "claims": {
-     "building.name": "Depot Flats",
-     "building.address": "Depot Street, number not published",
-     "building.neighborhood_id": "lantern-hill",
+     "building.name": "Bedford Annex",
+     "building.address": "Bedford Walk, number not published",
+     "building.neighborhood_id": "northside",
      "unit": "3C",
      "floor": 3,
      "rent.gross": 2780,
@@ -1421,20 +1421,20 @@
    }
   ],
   "field_sources": {
-   "building.name": "depot-flats:3c:o1",
-   "building.address": "depot-flats:3c:o1",
-   "building.neighborhood_id": "depot-flats:3c:o1",
-   "unit": "depot-flats:3c:o1",
-   "floor": "depot-flats:3c:o1",
-   "rent.gross": "depot-flats:3c:o1",
-   "rent.lease_months": "depot-flats:3c:o1",
-   "size.bedrooms": "depot-flats:3c:o1",
-   "size.bathrooms": "depot-flats:3c:o1",
-   "size.area": "depot-flats:3c:o1",
-   "available_from": "depot-flats:3c:o1",
-   "features.laundry": "depot-flats:3c:o1",
-   "features.elevator": "depot-flats:3c:o1",
-   "features.pets": "depot-flats:3c:o1"
+   "building.name": "bedford-annex:3c:o1",
+   "building.address": "bedford-annex:3c:o1",
+   "building.neighborhood_id": "bedford-annex:3c:o1",
+   "unit": "bedford-annex:3c:o1",
+   "floor": "bedford-annex:3c:o1",
+   "rent.gross": "bedford-annex:3c:o1",
+   "rent.lease_months": "bedford-annex:3c:o1",
+   "size.bedrooms": "bedford-annex:3c:o1",
+   "size.bathrooms": "bedford-annex:3c:o1",
+   "size.area": "bedford-annex:3c:o1",
+   "available_from": "bedford-annex:3c:o1",
+   "features.laundry": "bedford-annex:3c:o1",
+   "features.elevator": "bedford-annex:3c:o1",
+   "features.pets": "bedford-annex:3c:o1"
   }
  }
 ]

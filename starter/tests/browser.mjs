@@ -65,7 +65,7 @@ check("the list, a home and its trips", {}, async (page) => {
   assert.ok(await page.getByText("Every home, person, price and trip here is invented").isVisible());
   await mapReady(page);
   await shot(page, "homes");
-  await page.getByRole("link", { name: "Quill Tower 12C" }).first().click();
+  await page.getByRole("link", { name: "Riverbend Tower 12C" }).first().click();
   await page.waitForFunction(() => document.activeElement?.id === "home-name");
   const way = page.locator(".way-row").first();
   await way.click();
@@ -75,7 +75,7 @@ check("the list, a home and its trips", {}, async (page) => {
   await accessible(page, "home");
 });
 check("a mark and a note stay after a reload", {}, async (page) => {
-  await open(page, "#/homes/lantern-court%3A3f");
+  await open(page, "#/homes/berry-court%3A3f");
   await page.locator(".marks").getByText("Interested", { exact: true }).click();
   await page.getByText("marked interested").waitFor();
   await page.getByLabel("Your note").fill("Ask about the elevator");
@@ -102,12 +102,12 @@ check("answers: a mistake is explained, a fix is saved, homes are judged again",
   assert.equal(await page.getByRole("button", { name: "Save answers" }).isDisabled(), true);
 });
 check("drafts are off, then reviewed, copied and marked as sent by hand", { permissions: ["clipboard-read", "clipboard-write"] }, async (page) => {
-  await open(page, "#/homes/lantern-court%3A3f");
+  await open(page, "#/homes/berry-court%3A3f");
   await page.getByRole("link", { name: "Turn on drafts" }).click();
   await page.locator("fieldset", { hasText: "messages" }).last().getByText("Yes").click();
   await page.getByRole("button", { name: "Save answers" }).click();
   await page.getByText("Every home was measured again").waitFor();
-  await open(page, "#/homes/lantern-court%3A3f");
+  await open(page, "#/homes/berry-court%3A3f");
   await page.getByRole("button", { name: "Draft a question" }).click();
   await page.getByLabel("Message").waitFor();
   await page.getByLabel("Message").fill(`${await page.getByLabel("Message").inputValue()}\nRobin`);
@@ -135,7 +135,7 @@ async function openTripForm(page, trip = sam(page)) {
   return trip.locator(".trip-add");
 }
 check("a trip you looked up changes the verdict, and can be removed", {}, async (page) => {
-  await open(page, "#/homes/orchard-mews%3A2");
+  await open(page, "#/homes/southside-mews%3A2");
   const verdict = page.locator(".row.chosen .verdict");
   assert.match(await verdict.innerText(), /Ruled out/);
   const form = await openTripForm(page);
@@ -167,7 +167,7 @@ check("a trip you looked up changes the verdict, and can be removed", {}, async 
   await own.getByText("Looked up today").waitFor();
   assert.doesNotMatch(await verdict.innerText(), /Ruled out/);
   await own.locator(".way-row").click();
-  await own.getByText("Walk from home to Eastbank Workshop, 12 min").waitFor();
+  await own.getByText("Walk from home to Northside Design Lab, 12 min").waitFor();
   await shot(page, "trip-added");
   await own.getByRole("button", { name: /^Remove/ }).click();
   await page.getByText("Trip removed.").waitFor();
@@ -338,12 +338,12 @@ check("a file of trips says what it could not read", {}, async (page) => {
   await open(page);
   await page.getByText("Add homes", { exact: true }).click();
   await page.getByText("Which columns a .csv needs").click();
-  await page.getByLabel("File of trips").setInputFiles({ name: "trips.csv", mimeType: "text/csv", buffer: Buffer.from("building,destination,legs,looked_up_on\nOrchard Mews,Eastbank Workshop,walk 14,2026-09-01\nNowhere,Eastbank Workshop,walk 3,2026-12-01\n") });
+  await page.getByLabel("File of trips").setInputFiles({ name: "trips.csv", mimeType: "text/csv", buffer: Buffer.from("building,destination,legs,looked_up_on\nSouthside Mews,Northside Design Lab,walk 14,2026-09-01\nNowhere,Northside Design Lab,walk 3,2026-12-01\n") });
   await page.getByRole("button", { name: "Read trips" }).click();
   await page.getByText("1 trip read, 1 saved.").waitFor();
   await page.getByText(/Row \d: no home in this search/).waitFor();
   await accessible(page, "trip file");
-  await open(page, "#/homes/orchard-mews%3A2");
+  await open(page, "#/homes/southside-mews%3A2");
   await page.locator(".way-own.stale", { hasText: "May be out of date" }).waitFor();
 });
 check("setup says what is missing", {}, async (page) => {
@@ -353,7 +353,7 @@ check("setup says what is missing", {}, async (page) => {
   await accessible(page, "setup");
 });
 check("dark theme", { colorScheme: "dark" }, async (page) => {
-  await open(page, "#/homes/orchard-mews%3A2");
+  await open(page, "#/homes/southside-mews%3A2");
   await mapReady(page);
   await shot(page, "dark");
   await accessible(page, "dark home");
@@ -364,7 +364,7 @@ check("a small phone", { viewport: { width: 375, height: 740 }, hasTouch: true, 
   await open(page);
   await fits(page, "the list");
   await shot(page, "phone-list");
-  await page.getByRole("link", { name: "Quill Tower 5A" }).click();
+  await page.getByRole("link", { name: "Riverbend Tower 5A" }).click();
   await page.getByRole("link", { name: "All homes" }).waitFor();
   await fits(page, "a home");
   await shot(page, "phone-home");

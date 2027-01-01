@@ -54,7 +54,7 @@ You’ll need **Python 3.11 or newer** and a local copy of this project. Open [S
 python3 -B starter/start.py
 ```
 
-The [starter](starter/) opens a fictional city in your browser. Select a building to see its routes, then try tightening a commute limit. The sample needs no accounts, API keys or network access. It saves your changes in `workspace/sample-search/`. Press Ctrl+C in the terminal to stop.
+The [starter](starter/) opens a Williamsburg, Brooklyn waterfront sample (including the Domino Sugar Refinery and Williamsburg Bridge) with fictional listings in your browser. Select a building to see its routes, then try tightening a commute limit. The sample needs no accounts, API keys or network access. It saves your changes in `workspace/sample-search/`. Press Ctrl+C in the terminal to stop.
 
 **Without running anything**, read the [Harbor City preferences](examples/harbor-city/preferences.json) and find the home marked `check` on the [shortlist](examples/harbor-city/shortlist.json). Its trip usually takes 29 minutes, but availability and the slowest trip are unconfirmed. The film uses a separate fictional example.
 

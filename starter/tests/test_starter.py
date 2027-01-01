@@ -62,26 +62,26 @@ class SampleTests(Folder):
 
     def test_unmeasured_and_uncertain_trips_stay_open(self):
         trips = self.search.trips()
-        self.assertIsNone(trips["depot-flats"]["library"]["answer"])
-        self.assertIsNone(trips["saltworks-lofts"]["library"]["judged"]["ferry"])      # delays announced, slowest time unknown
-        self.assertIs(trips["orchard-mews"]["workshop"]["answer"], False)               # fine on a normal day, too slow on a bad one
+        self.assertIsNone(trips["bedford-annex"]["les-studio"]["answer"])
+        self.assertIsNone(trips["refinery-row"]["les-studio"]["judged"]["ferry"])      # delays announced, slowest time unknown
+        self.assertIs(trips["southside-mews"]["design-lab"]["answer"], False)               # fine on a normal day, too slow on a bad one
 
 
 class SearchTests(Folder):
     def test_marks_survive_a_restart(self):
-        self.search.decide("quill-tower:5a", {"interest": "favorite"})
-        self.search.decide("quill-tower:5a", {"note": "  Ask about noise. "})
+        self.search.decide("riverbend-tower:5a", {"interest": "favorite"})
+        self.search.decide("riverbend-tower:5a", {"note": "  Ask about noise. "})
         again = Search(self.folder, self.bridge)
-        self.assertEqual(again.decisions["quill-tower:5a"], {"interest": "favorite", "note": "Ask about noise."})
-        self.assertEqual(next(e for e in again.shortlist()["entries"] if e["listing_id"] == "quill-tower:5a")["interest"], "favorite")
+        self.assertEqual(again.decisions["riverbend-tower:5a"], {"interest": "favorite", "note": "Ask about noise."})
+        self.assertEqual(next(e for e in again.shortlist()["entries"] if e["listing_id"] == "riverbend-tower:5a")["interest"], "favorite")
 
     def test_bad_marks_are_refused(self):
-        for id_, change in (("nowhere", {"interest": "favorite"}), ("quill-tower:5a", {"interest": "love"}), ("quill-tower:5a", {"rent": 1}), ("quill-tower:5a", {"note": 4})):
+        for id_, change in (("nowhere", {"interest": "favorite"}), ("riverbend-tower:5a", {"interest": "love"}), ("riverbend-tower:5a", {"rent": 1}), ("riverbend-tower:5a", {"note": 4})):
             with self.assertRaises(Refused):
                 self.search.decide(id_, change)
 
     def test_commute_limit_changes_the_verdict(self):
-        verdict = lambda: next(e for e in self.search.shortlist()["entries"] if e["listing_id"] == "quill-tower:12c")["verdict"]
+        verdict = lambda: next(e for e in self.search.shortlist()["entries"] if e["listing_id"] == "riverbend-tower:12c")["verdict"]
         self.assertEqual(verdict(), "fit")
         prefs = json.loads(json.dumps(self.search.docs["preferences"]))
         prefs["destinations"][1].update(max_typical_minutes=10, max_worst_case_minutes=12)
@@ -91,25 +91,25 @@ class SearchTests(Folder):
     def test_invalid_preferences_change_nothing(self):
         prefs = self.search.docs["preferences"]
         for bad in ({**prefs, "budget": {**prefs["budget"], "comfort_max": 9999}}, {**prefs, "id": "other"}, {**prefs, "areas": {**prefs["areas"], "prefer": ["atlantis"]}},
-                    {**prefs, "destinations": [{**prefs["destinations"][0], "allowed_modes": ["subway"]}]}, {}):
+                    {**prefs, "destinations": [{**prefs["destinations"][0], "allowed_modes": ["tram"]}]}, {}):
             with self.assertRaises(Refused):
                 self.search.set_preferences(bad)
         self.assertEqual(self.search.docs["preferences"], prefs)
 
     def test_drafts_stay_off_until_turned_on(self):
         with self.assertRaises(Refused) as caught:
-            self.search.add_draft("quill-tower:12c", "inquiry")
+            self.search.add_draft("riverbend-tower:12c", "inquiry")
         self.assertEqual(caught.exception.code, 403)
         self.assertEqual(self.search.docs["drafts"], [])
 
     def test_draft_life(self):
         self.turn_on_drafts(signature="Robin")
-        draft = self.search.add_draft("lantern-court:3f", "inquiry")
+        draft = self.search.add_draft("berry-court:3f", "inquiry")
         self.assertIn("features.pets", draft["asks"])
         id_ = draft["id"]
         self.search.edit_draft(id_, {"body": draft["body"] + "\n"})
         with self.assertRaises(Refused):
-            self.search.add_draft("lantern-court:3f", "follow_up", id_)
+            self.search.add_draft("berry-court:3f", "follow_up", id_)
         self.search.edit_draft(id_, {"status": "sent_by_user"})
         sent = self.search.docs["drafts"][0]
         self.assertTrue(sent["marked_sent_at"] and sent["follow_up_on"])
@@ -117,14 +117,14 @@ class SearchTests(Folder):
             self.search.edit_draft(id_, {"body": "changed"})
         with self.assertRaises(Refused):
             self.search.edit_draft(id_, {"to": None})
-        self.assertEqual(self.search.add_draft("lantern-court:3f", "follow_up", id_)["follows"], id_)
+        self.assertEqual(self.search.add_draft("berry-court:3f", "follow_up", id_)["follows"], id_)
         self.assertEqual(contracts.check_bundle(self.folder), [])
 
     def test_a_draft_never_stops_the_search_from_opening(self):
         """News about the home, or turning drafts off, makes an old draft history. It is not damage."""
         self.turn_on_drafts()
-        id_ = self.search.add_draft("hilltop-house:8d", "inquiry")["id"]
-        home = self.search.listing("hilltop-house:8d")
+        id_ = self.search.add_draft("northside-house:8d", "inquiry")["id"]
+        home = self.search.listing("northside-house:8d")
         self.search.add_homes({"home": {"address": home["building"]["address"], "unit": home["unit"], "rent": home["rent"]["gross"] + 50}})
         self.assertEqual(contracts.check_bundle(self.folder), [])
         with self.assertRaises(Refused):
@@ -136,9 +136,9 @@ class SearchTests(Folder):
 
     def test_private_answers_stay_out_of_drafts(self):
         self.turn_on_drafts()
-        self.search.decide("lantern-court:3f", {"note": "Secret note"})
-        text = json.dumps(self.search.add_draft("lantern-court:3f", "tour_request"))
-        for private in ("Secret note", "Robin", "Workshop", "3,700", "3700"):
+        self.search.decide("berry-court:3f", {"note": "Secret note"})
+        text = json.dumps(self.search.add_draft("berry-court:3f", "tour_request"))
+        for private in ("Secret note", "Robin", "Design Lab", "3,700", "3700"):
             self.assertNotIn(private, text)
 
     def test_adding_a_home_keeps_unknowns_unknown(self):
@@ -158,7 +158,7 @@ class SearchTests(Folder):
                 self.search.add_homes(bad)
 
     def test_a_preview_saves_nothing_and_columns_can_be_named(self):
-        rows = "address,unit,Asking,Colour\n8 Test Lane,1A,2900,red\nQuill Tower,,x,\n"
+        rows = "address,unit,Asking,Colour\n8 Test Lane,1A,2900,red\nRiverbend Tower,,x,\n"
         ask = {"name": "homes.csv", "text": rows, "exported_at": "2027-01-04", "preview": True}
         before = {p: p.read_bytes() for p in self.folder.rglob("*") if p.is_file()}
         first = self.search.add_homes(ask)
@@ -182,12 +182,12 @@ class SearchTests(Folder):
 
     def test_a_looked_up_trip_settles_the_question_and_can_be_taken_back(self):
         goal = self.search.docs["preferences"]["destinations"][0]
-        gate = lambda: next(g["result"] for e in self.search.shortlist()["entries"] if e["listing_id"] == "depot-flats:3c" for g in e["gates"] if g["key"] == f"commute:{goal['id']}")
+        gate = lambda: next(g["result"] for e in self.search.shortlist()["entries"] if e["listing_id"] == "bedford-annex:3c" for g in e["gates"] if g["key"] == f"commute:{goal['id']}")
         self.assertIsNone(gate())
-        way = {"building_id": "depot-flats", "destination_id": goal["id"], "looked_up_on": "2027-01-04", "legs": [{"mode": goal["allowed_modes"][0], "minutes": 5}], "worst_minutes": 6, "worst_basis": "observed_range"}
+        way = {"building_id": "bedford-annex", "destination_id": goal["id"], "looked_up_on": "2027-01-04", "legs": [{"mode": goal["allowed_modes"][0], "minutes": 5}], "worst_minutes": 6, "worst_basis": "observed_range"}
         [made] = self.search.add_trips({"trip": way})["added"]
         self.assertTrue(gate())
-        self.assertEqual(self.search.state()["trips"]["depot-flats"][goal["id"]]["mine"][made["option_id"]]["days"], 1)
+        self.assertEqual(self.search.state()["trips"]["bedford-annex"][goal["id"]]["mine"][made["option_id"]]["days"], 1)
         self.assertEqual(contracts.check_bundle(self.folder), [])
         self.assertTrue(Search(self.folder, self.bridge).saved_trips)
         self.search.remove_trip(made)
@@ -214,9 +214,9 @@ class SearchTests(Folder):
 
     def test_a_failed_save_changes_nothing(self):
         self.turn_on_drafts()
-        prefs, id_ = self.search.docs["preferences"], "quill-tower:5a"
+        prefs, id_ = self.search.docs["preferences"], "riverbend-tower:5a"
         answer = {"listing_id": id_, "field": "size.area", "value": 600, "basis": "seen", "learned_on": "2027-01-04"}
-        trip = {"building_id": "depot-flats", "destination_id": prefs["destinations"][0]["id"], "legs": [{"mode": "walk", "minutes": 5}]}
+        trip = {"building_id": "bedford-annex", "destination_id": prefs["destinations"][0]["id"], "legs": [{"mode": "walk", "minutes": 5}]}
         self.search.settle(answer)
         files = lambda: {p.name: p.read_bytes() for p in self.folder.rglob("*") if p.is_file()}
         before, state = files(), self.search.state()
@@ -255,13 +255,13 @@ class SearchTests(Folder):
         self.assertEqual(again.docs["resolutions"], [])
 
     def test_scene_follows_the_shortlist(self):
-        self.search.decide("lantern-court:3f", {"interest": "interested"})
-        looks = {b["building_id"]: b["emphasis"] for b in self.search.scene("quill-tower")["buildings"]}
-        self.assertEqual((looks["quill-tower"], looks["lantern-court"], looks["hilltop-house"]), ("focus", "interested", "muted"))
-        self.assertNotIn("depot-flats", looks)
+        self.search.decide("berry-court:3f", {"interest": "interested"})
+        looks = {b["building_id"]: b["emphasis"] for b in self.search.scene("riverbend-tower")["buildings"]}
+        self.assertEqual((looks["riverbend-tower"], looks["berry-court"], looks["northside-house"]), ("focus", "interested", "muted"))
+        self.assertNotIn("bedford-annex", looks)
 
     def test_reset_is_only_for_the_sample(self):
-        self.search.decide("quill-tower:5a", {"interest": "passed"})
+        self.search.decide("riverbend-tower:5a", {"interest": "passed"})
         self.search.reset()
         self.assertEqual(self.search.decisions, {})
         self.search.sample = None
@@ -276,7 +276,7 @@ class SearchTests(Folder):
         self.assertEqual(state["can"]["draft"], {"ok": False, "why": "Not here."})
         self.turn_on_drafts()
         with self.assertRaises(Refused):
-            self.search.add_draft("quill-tower:12c", "inquiry")
+            self.search.add_draft("riverbend-tower:12c", "inquiry")
         with self.assertRaises(Refused):
             self.search.scene()
 
@@ -340,29 +340,29 @@ class ServerTests(Folder):
 
     def test_other_hosts_and_sites_are_refused(self):
         self.assertEqual(self.ask("GET", "/api/state", Host="evil.example")[0], 403)
-        self.assertEqual(self.ask("PUT", "/api/decisions/quill-tower%3A5a", {"interest": "passed"}, Origin="https://evil.example")[0], 403)
-        self.assertEqual(self.ask("PUT", "/api/decisions/quill-tower%3A5a", {"interest": "passed"}, Origin="null")[0], 403)
-        self.assertEqual(self.ask("PUT", "/api/decisions/quill-tower%3A5a", b'{"interest":"passed"}', Content_Type="text/plain")[0], 415)
+        self.assertEqual(self.ask("PUT", "/api/decisions/riverbend-tower%3A5a", {"interest": "passed"}, Origin="https://evil.example")[0], 403)
+        self.assertEqual(self.ask("PUT", "/api/decisions/riverbend-tower%3A5a", {"interest": "passed"}, Origin="null")[0], 403)
+        self.assertEqual(self.ask("PUT", "/api/decisions/riverbend-tower%3A5a", b'{"interest":"passed"}', Content_Type="text/plain")[0], 415)
         self.assertEqual(self.search.decisions, {})
 
     def test_the_whole_way_round(self):
-        status, reply, _ = self.ask("PUT", "/api/decisions/quill-tower%3A5a", {"interest": "visiting"}, Origin=f"http://127.0.0.1:{self.port}")
-        self.assertEqual((status, reply["state"]["decisions"]["quill-tower:5a"]["interest"]), (200, "visiting"))
-        self.assertEqual(self.ask("POST", "/api/drafts", {"kind": "inquiry", "listing_id": "quill-tower:5a"})[0], 403)
+        status, reply, _ = self.ask("PUT", "/api/decisions/riverbend-tower%3A5a", {"interest": "visiting"}, Origin=f"http://127.0.0.1:{self.port}")
+        self.assertEqual((status, reply["state"]["decisions"]["riverbend-tower:5a"]["interest"]), (200, "visiting"))
+        self.assertEqual(self.ask("POST", "/api/drafts", {"kind": "inquiry", "listing_id": "riverbend-tower:5a"})[0], 403)
         prefs = reply["state"]["preferences"]
         self.assertEqual(self.ask("PUT", "/api/preferences", {**prefs, "contact": {**prefs["contact"], "drafts_enabled": True}})[0], 200)
-        status, reply, _ = self.ask("POST", "/api/drafts", {"kind": "inquiry", "listing_id": "quill-tower:5a"})
+        status, reply, _ = self.ask("POST", "/api/drafts", {"kind": "inquiry", "listing_id": "riverbend-tower:5a"})
         self.assertEqual((status, contracts.check("draft", reply["draft"])), (200, []))
         status, reply, _ = self.ask("PUT", f"/api/drafts/{reply['draft']['id']}", {"status": "sent_by_user"})
         self.assertEqual((status, reply["state"]["drafts"][0]["status"]), (200, "sent_by_user"))
-        self.assertEqual(self.ask("GET", "/api/scene?building=quill-tower")[0], 200)
+        self.assertEqual(self.ask("GET", "/api/scene?building=riverbend-tower")[0], 200)
         self.assertEqual(self.ask("POST", "/api/refresh", {"now": True})[0], 409)
-        answer = {"listing_id": "quill-tower:5a", "field": "size.area", "value": 600, "basis": "seen", "learned_on": "2027-01-04"}
+        answer = {"listing_id": "riverbend-tower:5a", "field": "size.area", "value": 600, "basis": "seen", "learned_on": "2027-01-04"}
         status, reply, _ = self.ask("POST", "/api/resolutions", answer)
-        self.assertEqual((status, reply["state"]["disputes"]["quill-tower:5a"]["size.area"]["answer"]["says"]), (200, "600 sq ft"))
+        self.assertEqual((status, reply["state"]["disputes"]["riverbend-tower:5a"]["size.area"]["answer"]["says"]), (200, "600 sq ft"))
         self.assertEqual(self.ask("POST", "/api/resolutions", {**answer, "value": "600-650"})[0], 409)
-        status, reply, _ = self.ask("POST", "/api/resolutions/remove", {"listing_id": "quill-tower:5a", "field": "size.area"})
-        self.assertEqual((status, reply["state"]["disputes"]["quill-tower:5a"]["size.area"]["answer"]), (200, None))
+        status, reply, _ = self.ask("POST", "/api/resolutions/remove", {"listing_id": "riverbend-tower:5a", "field": "size.area"})
+        self.assertEqual((status, reply["state"]["disputes"]["riverbend-tower:5a"]["size.area"]["answer"]), (200, None))
 
     def test_bad_requests_get_a_sentence(self):
         for method, path, body in (("GET", "/api/nothing", None), ("POST", "/api/nothing", {}), ("PUT", "/api/drafts/none", {"status": "ready"}), ("PUT", "/api/preferences", b"{"), ("PUT", "/api/preferences", b"[1]")):
@@ -531,12 +531,12 @@ class SetupTests(Folder):
 
     def test_the_guides_tour_of_the_sample_holds(self):
         verdict = lambda id_: next(e for e in self.search.shortlist()["entries"] if e["listing_id"] == id_)["verdict"]
-        self.assertEqual(verdict("orchard-mews:2"), "miss")
+        self.assertEqual(verdict("southside-mews:2"), "miss")
         prefs = json.loads(json.dumps(self.search.docs["preferences"]))
         prefs["destinations"][1]["max_worst_case_minutes"] = 45
         self.search.set_preferences(prefs)
-        self.assertNotEqual(verdict("orchard-mews:2"), "miss")
-        self.assertTrue(self.search.listing("lantern-court:3f")["conflicts"])
+        self.assertNotEqual(verdict("southside-mews:2"), "miss")
+        self.assertTrue(self.search.listing("berry-court:3f")["conflicts"])
 
     def test_report_is_valid_and_honest(self):
         report = checks.report(self.bridge, self.root, self.search)

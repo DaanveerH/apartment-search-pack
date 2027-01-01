@@ -36,7 +36,10 @@ export class Stage {
     city.setMatrix(matrixOf(cam, W, H), cam.ppm);
     gl.viewport(0, 0, w, h); gl.depthMask(true); gl.colorMask(true, true, true, true);
     gl.clearColor(...rgb(t.haze), 1); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    city.drawGround(gl); city.drawShadows(gl); gl.clear(gl.DEPTH_BUFFER_BIT); city.drawModel(gl); city.drawHomes(gl); city.onframe?.();
+    city.drawGround(gl);
+    // A single depth for all shadows avoids striping where many coplanar tiers overlap.
+    gl.depthRange(0.5, 0.5); city.drawShadows(gl); gl.depthRange(0, 1);
+    gl.clear(gl.DEPTH_BUFFER_BIT); city.drawModel(gl); city.drawHomes(gl); city.onframe?.();
     if (more) this.triggerRepaint();
   }
   move(change) {

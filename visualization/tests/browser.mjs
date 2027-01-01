@@ -45,35 +45,35 @@ const NO_GL = () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCa
 
 check('draws in 3D under a strict policy, with the scale notice and credit', {}, async (page) => {
   assert.equal(await page.evaluate(() => window.demo.mode), '3d');
-  assert.match(await page.textContent('.cv-note'), /true height.*30%/); assert.equal(await page.textContent('.cv-credit'), 'Made-up city, synthetic data');
+  assert.match(await page.textContent('.cv-note'), /true height.*70%/); assert.equal(await page.textContent('.cv-credit'), 'Illustrative geography · Fictional listings and journeys');
   const colours = await page.evaluate(() => new Promise((done) => { window.demo.setTheme('day'); requestAnimationFrame(() => { const c = document.createElement('canvas'); c.width = 160; c.height = 100; const g = c.getContext('2d'); g.drawImage(document.querySelector('.cv-canvas'), 0, 0, 160, 100); done(new Set(new Uint32Array(g.getImageData(0, 0, 160, 100).data.buffer)).size); }); }));
   assert.ok(colours > 200, `only ${colours} colours drawn`); await shot(page, 'shortlist-day');
 });
 check('adding to the shortlist raises a building to its true height, removing lowers it', {}, async (page) => {
-  assert.ok(Math.abs((await height(page, 'kestrel-house')) - 22.2) < 0.01);
-  await page.getByRole('button', { name: 'Shortlist Kestrel House' }).click(); assert.equal(await height(page, 'kestrel-house'), 74);
-  await shot(page, 'added'); await page.getByRole('button', { name: 'Shortlist Kestrel House' }).click(); assert.ok((await height(page, 'kestrel-house')) < 23);
+  assert.ok(Math.abs((await height(page, 'folio-house')) - 51.8) < 0.01);
+  await page.getByRole('button', { name: 'Shortlist Folio House' }).click(); assert.equal(await height(page, 'folio-house'), 74);
+  await shot(page, 'added'); await page.getByRole('button', { name: 'Shortlist Folio House' }).click(); assert.ok((await height(page, 'folio-house')) < 52);
 });
 check('true heights and spotlight can be switched, and the notice follows', {}, async (page) => {
-  await page.getByRole('button', { name: 'True heights' }).click(); assert.doesNotMatch(await page.textContent('.cv-note'), /30%/); assert.equal(await height(page, 'granite-point'), 118); await shot(page, 'true-heights');
-  await page.getByRole('button', { name: 'True heights' }).click(); await page.getByRole('button', { name: 'Spotlight shortlist' }).click(); assert.equal(await height(page, 'kestrel-house'), 74);
+  await page.getByRole('button', { name: 'True heights' }).click(); assert.doesNotMatch(await page.textContent('.cv-note'), /70%/); assert.equal(await height(page, 'glint-spire'), 118); await shot(page, 'true-heights');
+  await page.getByRole('button', { name: 'True heights' }).click(); await page.getByRole('button', { name: 'Spotlight shortlist' }).click(); assert.equal(await height(page, 'folio-house'), 74);
 });
 check('a click on a building selects it; a click on open water clears it', {}, async (page) => {
-  const at = await page.evaluate(() => { const v = window.demo, r = v.root.getBoundingClientRect(), b = v.root.querySelector('[data-site="tern-tower"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height + 45, r.x]; });
-  await page.mouse.click(at[0], at[1]); assert.equal(await page.evaluate(() => window.demo.model.selected), 'tern-tower'); await page.waitForTimeout(300); await shot(page, 'selected-day');
+  const at = await page.evaluate(() => { const v = window.demo, r = v.root.getBoundingClientRect(), b = v.root.querySelector('[data-site="harbor-wisp"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height + 45, r.x]; });
+  await page.mouse.click(at[0], at[1]); assert.equal(await page.evaluate(() => window.demo.model.selected), 'harbor-wisp'); await page.waitForTimeout(300); await shot(page, 'selected-day');
   await page.mouse.click(20, 470); assert.equal(await page.evaluate(() => window.demo.model.selected), null);
-  await page.locator('.cv-row[data-site="tern-tower"]').click(); assert.match(await page.textContent('#list'), /Route: Walk, then Ferry B, then Walk to Studio/);
+  await page.locator('.cv-row[data-site="harbor-wisp"]').click(); assert.match(await page.textContent('#list'), /Route: Walk, then NYC Ferry, then Walk to Greenpoint Clinic/);
 });
 check('works from the keyboard and keeps focus on the chosen sign', {}, async (page) => {
-  await page.locator('.cv-canvas').focus(); const x = await page.evaluate(() => window.demo.root.querySelector('[data-site="tern-tower"]').style.transform);
-  await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100); assert.notEqual(await page.evaluate(() => window.demo.root.querySelector('[data-site="tern-tower"]').style.transform), x);
-  await page.locator('.cv-sign[data-site="saltbox-lofts"]').focus(); await page.keyboard.press('Enter');
-  assert.deepEqual(await page.evaluate(() => [window.demo.model.selected, document.activeElement.dataset.site]), ['saltbox-lofts', 'saltbox-lofts']);
-  assert.match(await page.textContent('.cv-list [role="status"]'), /Saltbox Lofts/);
+  await page.locator('.cv-canvas').focus(); const x = await page.evaluate(() => window.demo.root.querySelector('[data-site="harbor-wisp"]').style.transform);
+  await page.keyboard.press('ArrowRight'); await page.waitForTimeout(100); assert.notEqual(await page.evaluate(() => window.demo.root.querySelector('[data-site="harbor-wisp"]').style.transform), x);
+  await page.locator('.cv-sign[data-site="kiln-paper-lofts"]').focus(); await page.keyboard.press('Enter');
+  assert.deepEqual(await page.evaluate(() => [window.demo.model.selected, document.activeElement.dataset.site]), ['kiln-paper-lofts', 'kiln-paper-lofts']);
+  assert.match(await page.textContent('.cv-list [role="status"]'), /Kiln Paper Lofts/);
 });
 check('no WebGL 2: the flat plan takes over and still selects', { init: NO_GL }, async (page) => {
   assert.deepEqual(await page.evaluate(() => [window.demo.mode, window.demo.available]), ['plan', false]); assert.match(await page.textContent('.cv-note'), /cannot draw the 3D map/);
-  await page.locator('.cv-lot[data-site="cooper-row"]').focus(); await page.keyboard.press('Enter'); assert.equal(await page.evaluate(() => window.demo.model.selected), 'cooper-row'); await shot(page, 'plan');
+  await page.locator('.cv-lot[data-site="sketchbook-row"]').focus(); await page.keyboard.press('Enter'); assert.equal(await page.evaluate(() => window.demo.model.selected), 'sketchbook-row'); await shot(page, 'plan');
 });
 check('a lost graphics context comes back', {}, async (page) => {
   const seen = await page.evaluate(async () => { const c = document.querySelector('.cv-canvas'), x = c.getContext('webgl2').getExtension('WEBGL_lose_context'), wait = (ms) => new Promise((r) => setTimeout(r, ms)); x.loseContext(); await wait(200); x.restoreContext(); await wait(500); window.demo.setTheme('day'); await new Promise((r) => requestAnimationFrame(r)); const o = document.createElement('canvas'); o.width = 160; o.height = 100; const g = o.getContext('2d'); g.drawImage(c, 0, 0, 160, 100); return [window.demo.mode, new Set(new Uint32Array(g.getImageData(0, 0, 160, 100).data.buffer)).size]; });
@@ -86,18 +86,36 @@ check('text in a scene is never treated as markup', {}, async (page) => {
   await page.evaluate(() => { const v = window.demo, s = structuredClone(v.model.scene), x = '<img src=x onerror=alert(1)>'; Object.assign(s.buildings[0], { name: x, label: x, badge: x }); s.places[0].name = x; s.attributions = [x]; v.update(s); });
   assert.equal(await page.locator('img').count(), 0);
 });
-check('dusk', { query: '?theme=dusk' }, (page) => shot(page, 'shortlist-dusk'));
+check('the landmark views and dusk switch preserve the shortlist', { query: '?theme=dusk' }, async (page) => {
+  const theme = () => page.locator('.cv').getAttribute('data-theme');
+  assert.equal(await theme(), 'dusk');
+  await shot(page, 'shortlist-dusk');
+  const tower = page.locator('.cv-sign[data-site="harbor-wisp"]');
+  await tower.waitFor({ state: 'visible' });
+  await page.locator('#refinery').click();
+  await tower.waitFor({ state: 'hidden' });
+  await shot(page, 'refinery-dusk');
+  await page.locator('#dusk').click();
+  assert.equal(await theme(), 'day');
+  await shot(page, 'refinery-day');
+  await page.locator('#bridge').click();
+  await shot(page, 'bridge');
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await tower.waitFor({ state: 'visible' });
+  assert.equal(await height(page, 'harbor-wisp'), 96);
+});
 check('phone width', { context: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } }, async (page) => {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const over = await page.evaluate(() => { const r = (n) => n.getBoundingClientRect(), panels = [...document.querySelectorAll('.cv-btn:not([hidden]), .cv-info')].map(r); return [...document.querySelectorAll('.cv-sign:not(.cv-dot), .cv-mark')].filter((n) => n.style.display !== 'none').filter((n) => { const a = r(n); return panels.some((b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top); }).map((n) => n.textContent); }); assert.deepEqual(over, []);
   await shot(page, 'phone'); });
 check('destroy leaves nothing behind', {}, async (page) => { await page.evaluate(() => window.demo.destroy()); assert.equal(await page.locator('#map *').count(), 0); });
 check('accessibility scan, 3D', noCsp, scan);
+check('accessibility scan, dusk', { ...noCsp, query: '?theme=dusk' }, scan);
 check('accessibility scan, plan', { ...noCsp, query: '?mode=plan' }, scan);
 check('with motion on, a building rises step by step', { context: { reducedMotion: 'no-preference' } }, async (page) => {
   const ys = await page.evaluate(() => new Promise((done) => {
-    const v = window.demo, sign = v.root.querySelector('.cv-sign[data-site="kestrel-house"]'), y = () => { const b = sign.getBoundingClientRect(); return b.y + b.height; }, seen = [], t0 = performance.now(); v.hover('kestrel-house');
-    v.setEmphasis('kestrel-house', 'interested'); const step = () => { seen.push(Math.round(y())); performance.now() - t0 < 1200 ? requestAnimationFrame(step) : done(seen); }; requestAnimationFrame(step);
+    const v = window.demo, sign = v.root.querySelector('.cv-sign[data-site="folio-house"]'), y = () => { const b = sign.getBoundingClientRect(); return b.y + b.height; }, seen = [], t0 = performance.now(); v.hover('folio-house');
+    v.setEmphasis('folio-house', 'interested'); const step = () => { seen.push(Math.round(y())); performance.now() - t0 < 1200 ? requestAnimationFrame(step) : done(seen); }; requestAnimationFrame(step);
   }));
   const steps = new Set(ys); assert.ok(steps.size > 5, `only ${steps.size} positions seen`); assert.ok(ys.at(-1) < ys[2] - 10, `went from ${ys[2]} to ${ys.at(-1)}`);
 });
@@ -119,7 +137,7 @@ check('framing asked for before the style sheet or a size arrives is done again'
   await page.route('**/city-view.css', async (r) => { await new Promise((ok) => setTimeout(ok, 500)); await r.continue(); });
   const got = await page.evaluate(async () => {
     const { mount } = await import('../src/index.js'), scene = window.demo.model.scene, wait = (ms) => new Promise((r) => setTimeout(r, ms)), out = {}, box = document.getElementById('map');
-    const signs = (v) => ['tern-tower', 'saltbox-lofts', 'pavilion-court'].map((id) => v.root.querySelector(`.cv-sign[data-site="${id}"]`).style.transform);
+    const signs = (v) => ['harbor-wisp', 'kiln-paper-lofts', 'cobalt-weave'].map((id) => v.root.querySelector(`.cv-sign[data-site="${id}"]`).style.transform);
     const near = (a, b) => a.every((t, i) => { const [p, q] = [t, b[i]].map((x) => x.match(/-?[\d.]+/g).map(Number)); return Math.hypot(p[0] - q[0], p[1] - q[1]) < 2; });
     const run = async (before, after) => { const v = mount(box, scene, {}); before?.(v); await after?.(); await wait(900); const early = signs(v); v.fit(); await wait(200); const late = signs(v); v.destroy(); return near(early, late); };
     window.demo.destroy();
