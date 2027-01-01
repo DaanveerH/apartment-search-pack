@@ -44,6 +44,18 @@ The [worst-case comparison](docs/media/commute-comparison.svg) models one missed
 
 The [3D viewer](visualization/README.md) reads a [map scene](visualization/demo/data/map-scene.json) with building outlines, places and routes — swap the scene to change cities. Highlighted homes stay at true height while surrounding blocks can be scaled down so shortlisted buildings stand out (illustrated in [city-focus.svg](docs/media/city-focus.svg)). The underlying heights stay intact, and a flat plan is available without WebGL 2.
 
+## Buildings authored in code
+
+![Code-modeled city in daylight: a brick industrial works with a tiered glass vault, rows of brick and plaster houses with cornices and water towers, glass towers, trees, lamps, piers and a rippled river, all generated from the sample footprints and heights.](modeling/demo/media/code-modeled-city-day.jpg)
+
+The [modeling module](modeling/README.md) builds detailed 3D architecture from code instead of flat footprints: a small geometry kernel (boxes, extrusions, lathes, sweeps, transforms, merge), per-corner vertex painting, projected UVs, baked vertex ambient occlusion, seeded procedural textures, and parametric generators for row houses, blocks, rooftop water towers, street trees, lamps, a tiered vault-dome works and a suspension bridge. Cities stay data: the generators take dimensions, materials and seeds, and the [demo scene](modeling/demo/scene.js) reads the same sample footprints and heights as the starter.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1    # then open http://127.0.0.1:8000/modeling/demo/
+```
+
+The demo renders a waterfront city of about 206,000 triangles in a self-contained WebGL 2 viewer with day and dusk lighting (lit windows and lamps glow at dusk), orbit and zoom, and no image files or network requests. The [Clay Engine notes](modeling/docs/clay-engine-notes.md) record how its code-first approach maps onto this module. Run `node --test modeling/tests/*.test.mjs` for the offline geometry, paint, generator, texture and scene checks.
+
 ## Try it
 
 ### Barebones setup
@@ -91,6 +103,7 @@ python3 -B -m unittest discover -s starter/tests
 python3 -B -m unittest discover -s cities/tests -t .
 python3 -B -m unittest discover -s adapters/tests -t .
 (cd visualization && node --test tests/*.test.mjs)
+(cd modeling && node --test tests/*.test.mjs)
 python3 -B -m aptsearch validate examples/harbor-city examples/lindenstadt docs/agents/examples starter/sample cities/new-york-city
 python3 -B starter/sample/build.py --check
 python3 -B starter/start.py --check

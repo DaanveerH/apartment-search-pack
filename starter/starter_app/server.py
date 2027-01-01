@@ -3,6 +3,7 @@
 Nothing here makes a network request. The page's security policy also stops the browser from loading or sending anything elsewhere.
 """
 import json
+import socketserver
 import sys
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -171,3 +172,10 @@ class Server(ThreadingHTTPServer):
     def __init__(self, search, setup, port):
         self.search, self.setup = search, setup
         super().__init__(("127.0.0.1", port), Handler)
+
+    def server_bind(self):
+        # HTTPServer looks up the bind address's hostname here. On machines with slow or broken
+        # local name resolution that lookup can stall for a long time before the server starts.
+        # Nothing here reads server_name, so bind directly and name the loopback address.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = "127.0.0.1", self.server_address[1]
