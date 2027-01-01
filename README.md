@@ -4,9 +4,9 @@
 
 This started as a dashboard for a search across a few neighborhoods. It checked individual buildings’ leasing pages, tracked asking rents and mapped each person’s trip door to door. The goal here is to make that workflow portable, one city at a time.
 
-![Concept art of a fictional city. From apartment A, a ferry crosses the river to the studio in 22 minutes door to door. From B, a tram follows the near bank in 28 minutes.](docs/media/two-routes.svg)
+![Interactive 3D view of Williamsburg, Brooklyn and the Domino Sugar Refinery in Day mode, showing the brick refinery shell, barrel-vaulted glass dome crown, Williamsburg Bridge, East River, transit route, and fictional shortlisted homes.](docs/media/brooklyn-domino-day.png)
 
-*Concept art with fictional homes and routes.* [Concept film (36 seconds, silent MP4, 7 MB)](docs/media/concept.mp4) · [Text version with scene descriptions](docs/media/concept.md)
+*Live 3D Williamsburg, Brooklyn & Domino Sugar Refinery sample (illustrative geography, fictional listings and journeys).* Also see the [concept route art](docs/media/two-routes.svg), [concept film (36 seconds, silent MP4, 7 MB)](docs/media/concept.mp4), and [text version with scene descriptions](docs/media/concept.md).
 
 **Available now** · [Run the local sample](#try-it) with fictional listings, ranked homes, precomputed trips and a 3D map. The original dashboard and its private records stay separate.
 
@@ -40,9 +40,9 @@ The [worst-case comparison](docs/media/commute-comparison.svg) models one missed
 
 ## A city view you can reuse
 
-![Concept illustration of the same district twice. At full height, towers hide parts of two shortlisted buildings. At 25% height, the surrounding blocks reveal both homes, which stay at full height.](docs/media/city-focus.svg)
+![Interactive 3D view of Williamsburg, Brooklyn and the Domino Sugar Refinery in Dusk mode, with illuminated skyline windows, glowing glass dome crown, Williamsburg Bridge, and shortlisted buildings raised to full height.](docs/media/brooklyn-domino-dusk.png)
 
-The [3D viewer](visualization/README.md) reads a [map scene](examples/harbor-city/map-scene.json) with building outlines, places and routes. Swap the scene to change cities. In this concept illustration, surrounding buildings appear at a quarter of their height so you can spot the two homes. The underlying heights stay intact. A flat plan is available without WebGL 2.
+The [3D viewer](visualization/README.md) reads a [map scene](visualization/demo/data/map-scene.json) with building outlines, places and routes — swap the scene to change cities. Highlighted homes stay at true height while surrounding blocks can be scaled down so shortlisted buildings stand out (illustrated in [city-focus.svg](docs/media/city-focus.svg)). The underlying heights stay intact, and a flat plan is available without WebGL 2.
 
 ## Try it
 
