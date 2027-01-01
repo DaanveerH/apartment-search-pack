@@ -332,6 +332,12 @@ class ServerTests(Folder):
     def test_listens_only_here(self):
         self.assertEqual(self.server.server_address[0], "127.0.0.1")
 
+    def test_start_does_not_wait_on_a_hostname_lookup(self):
+        with mock.patch("socket.getfqdn", side_effect=AssertionError("hostname lookup during bind")):
+            server = Server(self.search, lambda: checks.report(self.bridge, self.root, self.search), 0)
+            self.addCleanup(server.server_close)
+        self.assertEqual(server.server_name, "127.0.0.1")
+
     def test_state_has_what_the_architecture_promises(self):
         status, state, _ = self.ask("GET", "/api/state")
         self.assertEqual(status, 200)
